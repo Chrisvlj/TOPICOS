@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Ingresar | VulnStore{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel">
+    <p class="eyebrow eyebrow--light">[ TU CUENTA ]</p>
+    <h1>ENTRA.<br>ELIGE.<br>COMPRA.</h1>
+    <p class="auth-panel__lead">Inicia sesión para completar tu compra, seguir tus pedidos y comentar tus productos favoritos.</p>
+
+    <div class="auth-panel__bullets">
+      <p>{{ icon('check', 'icon icon--sm') }} Compra protegida</p>
+      <p>{{ icon('check', 'icon icon--sm') }} Seguimiento de pedidos</p>
+      <p>{{ icon('check', 'icon icon--sm') }} Devoluciones en 30 días</p>
+    </div>
+
+    <div class="auth-panel__note">
+      {{ icon('shield', 'icon icon--sm') }}
+      <span>Tus datos se mantienen privados.</span>
+    </div>
+    <span class="auth-panel__star" aria-hidden="true">✦</span>
+  </section>
+
+  <section class="auth-card" aria-labelledby="login-title">
+    <div class="auth-card__head">
+      <p class="eyebrow">[ SESIÓN ]</p>
+      <h2 id="login-title">Iniciar sesión</h2>
+      <p class="muted">Accede al catálogo y al historial de pedidos.</p>
+    </div>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field">
+        <span class="field__label">Correo</span>
+        <input type="email" name="email" autocomplete="username" required placeholder="tu@correo.com">
+      </label>
+      <label class="field">
+        <span class="field__label">Contraseña</span>
+        <input type="password" name="password" autocomplete="current-password" required placeholder="••••••••••">
+      </label>
+      <button class="btn btn--primary btn--lg btn--block" type="submit">{{ icon('arrow-right', 'icon icon--sm') }} Ingresar</button>
+    </form>
+    <p class="auth-switch">¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Crear cuenta</a></p>
+    <a class="auth-back" href="{{ url_for('store.index') }}">{{ icon('arrow-left', 'icon icon--xs') }} Volver a la tienda</a>
+  </section>
+</div>
+{% endblock %}

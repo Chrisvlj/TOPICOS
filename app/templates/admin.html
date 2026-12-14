@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, stock_badge, status_badge %}
+{% block title %}Administración | VulnStore{% endblock %}
+{% block content %}
+{% set ns = namespace(low=0) %}
+{% for product in products %}
+  {% if product.stock <= 5 %}{% set ns.low = ns.low + 1 %}{% endif %}
+{% endfor %}
+
+<section class="page-head">
+  <div>
+    <p class="eyebrow">[ ADMIN ]</p>
+    <h1>Panel de administración</h1>
+    <p class="lead">Gestiona el catálogo y revisa la actividad de la tienda.</p>
+  </div>
+  <p class="admin-stamp">MODO<br>ADMIN</p>
+</section>
+
+<section class="metrics" aria-label="Métricas del catálogo">
+  <article class="metric-card metric-card--lime">
+    <div class="metric-card__top">
+      <p class="meta">PRODUCTOS</p>
+      {{ icon('box', 'icon metric-card__icon') }}
+    </div>
+    <p class="metric-card__value">{{ products|length }}</p>
+    <p class="metric-card__label">referencias en catálogo</p>
+  </article>
+  <article class="metric-card metric-card--pink">
+    <div class="metric-card__top">
+      <p class="meta">UNIDADES</p>
+      {{ icon('package', 'icon metric-card__icon') }}
+    </div>
+    <p class="metric-card__value">{{ products|sum(attribute='stock') }}</p>
+    <p class="metric-card__label">unidades disponibles</p>
+  </article>
+  <article class="metric-card metric-card--butter">
+    <div class="metric-card__top">
+      <p class="meta">STOCK BAJO</p>
+      {{ icon('alert', 'icon metric-card__icon') }}
+    </div>
+    <p class="metric-card__value">{{ ns.low }}</p>
+    <p class="metric-card__label">productos con 5 unidades o menos</p>
+  </article>
+</section>
+
+<div class="admin-grid">
+  <section class="panel admin-form">
+    <div class="panel__head">
+      <p class="eyebrow">[ NUEVO PRODUCTO ]</p>
+      <h2>Crear producto</h2>
+    </div>
+    <form method="post" action="{{ url_for('admin.create_product') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field">
+        <span class="field__label">Nombre</span>
+        <input name="name" required maxlength="120" autocomplete="off" placeholder="Ej. Teclado silencioso">
+      </label>
+      <label class="field">
+        <span class="field__label">Descripción</span>
+        <textarea name="description" placeholder="Describe el producto en una o dos frases."></textarea>
+      </label>
+      <div class="field-grid">
+        <label class="field">
+          <span class="field__label">Precio</span>
+          <input type="number" name="price" min="0" step="0.01" required placeholder="0.00" inputmode="decimal">
+        </label>
+        <label class="field">
+          <span class="field__label">Inventario</span>
+          <input type="number" name="stock" min="0" required placeholder="0" inputmode="numeric">
+        </label>
+      </div>
+      <button class="btn btn--primary btn--lg btn--block" type="submit">{{ icon('plus', 'icon icon--xs') }} Crear producto</button>
+      <p class="field-hint">{{ icon('info', 'icon icon--xs') }} Los productos nuevos usan la ilustración de respaldo.</p>
+    </form>
+  </section>
+
+  <section class="panel admin-table-panel">
+    <div class="panel__head panel__head--row">
+      <div>
+        <p class="eyebrow">[ INVENTARIO ]</p>
+        <h2>Productos</h2>
+      </div>
+      <span class="count-badge">{{ products|length }}</span>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de inventario">
+      <table class="data-table">
+        <caption class="sr-only">Productos del catálogo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+            <tr>
+              <td data-label="Producto">
+                <strong>{{ product.name }}</strong>
+                <span class="table-sub">REF. VS-{{ "%03d"|format(product.id) }}</span>
+              </td>
+              <td data-label="Precio">${{ "%.2f"|format(product.price) }}</td>
+              <td data-label="Stock">{{ product.stock }}</td>
+              <td data-label="Estado">{{ stock_badge(product) }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="4" class="table-empty">No hay productos todavía.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section class="panel admin-orders">
+  <div class="panel__head panel__head--row">
+    <div>
+      <p class="eyebrow">[ ACTIVIDAD ]</p>
+      <h2>Pedidos recientes</h2>
+    </div>
+    <span class="count-badge">{{ orders|length }}</span>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de pedidos recientes">
+    <table class="data-table">
+      <caption class="sr-only">Pedidos recientes</caption>
+      <thead>
+        <tr>
+          <th scope="col">Pedido</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Fecha</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td data-label="Pedido"><strong>#{{ "%04d"|format(order.id) }}</strong></td>
+            <td data-label="Cliente">{{ order.user.email }}</td>
+            <td data-label="Fecha">{{ order.created_at.strftime('%d/%m/%Y') if order.created_at else '—' }}</td>
+            <td data-label="Estado">{{ status_badge(order.status) }}</td>
+            <td data-label="Total">${{ "%.2f"|format(order.total) }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5" class="table-empty">Todavía no hay pedidos.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

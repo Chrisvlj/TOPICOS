@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Carrito | VulnStore{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">[ CARRITO ]</p>
+    <h1>Tu carrito</h1>
+    <p class="lead">Revisa el pedido antes de confirmar. Envío calculado al confirmar.</p>
+  </div>
+  <p class="count-badge">{{ items|length }} línea{{ '' if items|length == 1 else 's' }}</p>
+</section>
+
+{% if items %}
+  <div class="cart-layout">
+    <div class="cart-lines">
+      {% for item in items %}
+        {% set image = product_images(item.product)[0] %}
+        <article class="cart-line">
+          <a class="cart-line__media" href="{{ url_for('store.product_detail', product_id=item.product.id) }}" aria-label="Ver {{ item.product.name }}">
+            <img src="{{ url_for('static', filename='img/products/' ~ image.filename) }}"
+                 alt="{{ item.product.name }}" width="1200" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="cart-line__info">
+            <p class="meta">REF. {{ "%03d"|format(item.product.id) }}</p>
+            <h2><a href="{{ url_for('store.product_detail', product_id=item.product.id) }}">{{ item.product.name }}</a></h2>
+            <p class="muted">{{ item.quantity }} × ${{ "%.2f"|format(item.product.price) }}</p>
+          </div>
+          <div class="cart-line__price">
+            <span class="meta">SUBTOTAL</span>
+            <strong>${{ "%.2f"|format(item.subtotal) }}</strong>
+          </div>
+        </article>
+      {% endfor %}
+      <a class="text-link cart-continue" href="{{ url_for('store.index') }}">{{ icon('arrow-left', 'icon icon--xs') }} Seguir comprando</a>
+    </div>
+
+    <aside class="summary-card" aria-label="Resumen del pedido">
+      <p class="eyebrow">[ RESUMEN ]</p>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong>${{ "%.2f"|format(total) }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Envío</span>
+        <span>Calculado al confirmar</span>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <strong>${{ "%.2f"|format(total) }}</strong>
+      </div>
+
+      {% if current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('orders.checkout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Confirmar pedido</button>
+        </form>
+      {% else %}
+        <div class="summary-login">
+          <p>Inicia sesión para confirmar tu pedido.</p>
+          <a class="btn btn--primary btn--lg btn--block" href="{{ url_for('auth.login') }}">Ingresar para confirmar</a>
+        </div>
+      {% endif %}
+
+      <p class="summary-note">{{ icon('shield', 'icon icon--xs') }} Compra protegida · Devoluciones en 30 días.</p>
+    </aside>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <div class="empty-state__icon">{{ icon('cart', 'icon icon--xl') }}</div>
+    <h2>Tu carrito está vacío</h2>
+    <p>Todavía no has añadido nada. Encuentra el hardware que estabas buscando.</p>
+    <a class="btn btn--primary btn--lg" href="{{ url_for('store.index') }}">Explorar el catálogo</a>
+  </div>
+{% endif %}
+{% endblock %}

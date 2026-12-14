@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Registro | VulnStore{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel auth-panel--pink">
+    <p class="eyebrow eyebrow--light">[ NUEVA CUENTA ]</p>
+    <h1>CREA.<br>COMPRA.<br>VUELVE.</h1>
+    <p class="auth-panel__lead">Crea tu cuenta para comprar más rápido, seguir tus pedidos y comentar tus productos favoritos.</p>
+    <div class="auth-panel__bullets">
+      <p>{{ icon('check', 'icon icon--sm') }} Carrito y pedidos</p>
+      <p>{{ icon('check', 'icon icon--sm') }} Comentarios en productos</p>
+      <p>{{ icon('check', 'icon icon--sm') }} Historial de compras</p>
+    </div>
+    <div class="auth-panel__note">
+      {{ icon('shield', 'icon icon--sm') }}
+      <span>Tus datos se mantienen privados.</span>
+    </div>
+    <span class="auth-panel__star" aria-hidden="true">✦</span>
+  </section>
+
+  <section class="auth-card" aria-labelledby="register-title">
+    <div class="auth-card__head">
+      <p class="eyebrow">[ REGISTRO ]</p>
+      <h2 id="register-title">Crear cuenta</h2>
+      <p class="muted">Solo necesitas un nombre, un correo y una contraseña.</p>
+    </div>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field">
+        <span class="field__label">Nombre</span>
+        <input name="name" maxlength="100" autocomplete="name" required placeholder="Tu nombre">
+      </label>
+      <label class="field">
+        <span class="field__label">Correo</span>
+        <input type="email" name="email" maxlength="150" autocomplete="email" required placeholder="tu@correo.com">
+      </label>
+      <label class="field">
+        <span class="field__label">Contraseña</span>
+        <input type="password" name="password" minlength="10" autocomplete="new-password" required placeholder="Mínimo 10 caracteres">
+        <span class="field-hint">{{ icon('info', 'icon icon--xs') }} La contraseña debe tener al menos 10 caracteres.</span>
+      </label>
+      <button class="btn btn--primary btn--lg btn--block" type="submit">{{ icon('arrow-right', 'icon icon--sm') }} Registrarme</button>
+    </form>
+    <p class="auth-switch">¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Iniciar sesión</a></p>
+    <a class="auth-back" href="{{ url_for('store.index') }}">{{ icon('arrow-left', 'icon icon--xs') }} Volver a la tienda</a>
+  </section>
+</div>
+{% endblock %}

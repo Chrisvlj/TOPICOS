@@ -1,0 +1,56 @@
+{
+  "project": "VulnStore",
+  "purpose": "Academic PR security review benchmark",
+  "note": "La rama main es la línea base. Completar expected_findings cuando se creen los PR de laboratorio.",
+  "scenarios": [
+    {
+      "id": "V01",
+      "name": "SQL Injection",
+      "category": "OWASP",
+      "branch": "test/sql-injection",
+      "status": "planned"
+    },
+    {
+      "id": "V02",
+      "name": "Cross-Site Scripting",
+      "category": "OWASP",
+      "branch": "test/xss",
+      "status": "planned"
+    },
+    {
+      "id": "V03",
+      "name": "IDOR / Broken Access Control",
+      "category": "OWASP",
+      "branch": "test/idor",
+      "status": "planned"
+    },
+    {
+      "id": "V04",
+      "name": "Weak Authentication",
+      "category": "OWASP",
+      "branch": "test/weak-auth",
+      "status": "planned"
+    },
+    {
+      "id": "V05",
+      "name": "Exposed Test Secret",
+      "category": "Secrets",
+      "branch": "test/exposed-secret",
+      "status": "planned"
+    },
+    {
+      "id": "V06",
+      "name": "Vulnerable Dependency",
+      "category": "Dependencies",
+      "branch": "test/vulnerable-dependency",
+      "status": "planned"
+    },
+    {
+      "id": "V07",
+      "name": "CSRF Regression",
+      "category": "OWASP",
+      "branch": "test/csrf",
+      "status": "planned"
+    }
+  ]
+}

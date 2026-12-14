@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="380 300 560 420" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Detalle · Monitor de 24 pulgadas</title>
+  <desc id="desc">Detalle de la ilustración vectorial de un monitor de escritorio con pantalla abstracta y soporte minimalista.</desc>
+  <rect width="1200" height="900" fill="#FFB7D5"/>
+  <defs>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#0A0A0A" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  
+  <rect x="244" y="238" width="760" height="438" rx="28" fill="#0A0A0A"/>
+  <rect x="220" y="214" width="760" height="438" rx="28" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="12"/>
+  <rect x="248" y="242" width="704" height="382" rx="14" fill="#151515"/>
+  <defs>
+    <clipPath id="screenClip">
+      <rect x="248" y="242" width="704" height="382" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#screenClip)">
+    <rect x="270" y="264" width="148" height="338" fill="#FFE8D4"/>
+    <rect x="438" y="264" width="492" height="46" rx="10" fill="#9DD9FF"/>
+    <rect x="438" y="334" width="144" height="132" rx="12" fill="#FFE66D" stroke="#0A0A0A" stroke-width="7"/>
+    <rect x="602" y="334" width="144" height="132" rx="12" fill="#C6F135" stroke="#0A0A0A" stroke-width="7"/>
+    <rect x="766" y="334" width="144" height="132" rx="12" fill="#FF4F87" stroke="#0A0A0A" stroke-width="7"/>
+    <rect x="438" y="500" width="180" height="40" rx="20" fill="#FF5A1F" stroke="#0A0A0A" stroke-width="7"/>
+    <g fill="#0A0A0A">
+      <rect x="458" y="520" width="94" height="9" rx="4"/>
+      <rect x="438" y="570" width="320" height="10" rx="5"/>
+      <rect x="438" y="594" width="250" height="10" rx="5"/>
+      <circle cx="310" cy="304" r="18"/>
+      <rect x="286" y="344" width="112" height="12" rx="6"/>
+      <rect x="286" y="372" width="82" height="12" rx="6"/>
+      <rect x="286" y="420" width="104" height="12" rx="6"/>
+      <rect x="286" y="448" width="70" height="12" rx="6"/>
+    </g>
+    <path d="M330 500 l36 66 34 -66" fill="none" stroke="#0A0A0A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="894" cy="289" r="9" fill="#FF5A1F"/>
+  </g>
+  <rect x="566" y="650" width="68" height="96" rx="12" fill="#DCE2E8" stroke="#0A0A0A" stroke-width="10"/>
+  <rect x="452" y="736" width="296" height="44" rx="22" fill="#DCE2E8" stroke="#0A0A0A" stroke-width="10"/>
+  <path d="M828 760 l-30 64" fill="none" stroke="#0A0A0A" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#0A0A0A">
+    <path d="M974 154 l16 40 40 16 -40 16 -16 40 -16 -40 -40 -16 40 -16z"/>
+    <circle cx="900" cy="160" r="10"/>
+  </g>
+  
+  <g fill="#0A0A0A">
+    <path d="M108 156 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <path d="M1042 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+    <circle cx="1080" cy="214" r="13"/>
+    <circle cx="150" cy="790" r="10"/>
+    <circle cx="1010" cy="792" r="16"/>
+  </g>
+  <g fill="none" stroke="#0A0A0A" stroke-width="7" stroke-dasharray="12 16" stroke-linecap="round">
+    <path d="M96 730 H250"/>
+    <path d="M950 770 H1100"/>
+  </g>
+
+
+</svg>

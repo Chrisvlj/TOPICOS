@@ -1,0 +1,99 @@
+{% macro icon(name, class_name='icon') -%}
+<svg class="{{ class_name }}" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='icons.svg') }}#icon-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro avatar(name) -%}
+{% set parts = name.split() if name else [] %}
+{% set initials = ((parts[0][0] if parts else '?') ~ (parts[1][0] if parts|length > 1 else ''))|upper %}
+<span class="avatar avatar--{{ (name|length) % 4 }}" aria-hidden="true">{{ initials }}</span>
+{%- endmacro %}
+
+{% macro stock_badge(product) -%}
+{% if product.stock <= 0 %}
+<span class="stock stock--sold">Agotado</span>
+{% elif product.stock <= 5 %}
+<span class="stock stock--low">Últimas {{ product.stock }}</span>
+{% else %}
+<span class="stock stock--ok">En stock</span>
+{% endif %}
+{%- endmacro %}
+
+{% macro status_badge(status) -%}
+{% set labels = {'pending': 'Pendiente', 'paid': 'Pagado', 'shipped': 'Enviado', 'delivered': 'Entregado', 'cancelled': 'Cancelado'} %}
+<span class="status status--{{ status }}">{{ labels.get(status, status|capitalize) }}</span>
+{%- endmacro %}
+
+{% macro product_card(product) -%}
+{% set image = product_images(product)[0] %}
+<article class="product-card">
+  <a class="product-card__media" href="{{ url_for('store.product_detail', product_id=product.id) }}" aria-label="Ver {{ product.name }}">
+    <img src="{{ url_for('static', filename='img/products/' ~ image.filename) }}"
+         alt="{{ image.alt }}" width="1200" height="900" loading="lazy" decoding="async">
+    <span class="sticker sticker--card">
+      {%- if product.stock <= 0 -%}Agotado
+      {%- elif product.stock <= 5 -%}Últimas {{ product.stock }}
+      {%- else -%}En stock
+      {%- endif -%}
+    </span>
+  </a>
+  <div class="product-card__body">
+    <p class="meta">REF. {{ "%03d"|format(product.id) }}</p>
+    <h3 class="product-card__title">
+      <a href="{{ url_for('store.product_detail', product_id=product.id) }}">{{ product.name }}</a>
+    </h3>
+    <p class="product-card__desc">{{ product.description }}</p>
+    <div class="product-card__bottom">
+      <p class="price">${{ "%.2f"|format(product.price) }}</p>
+      <div class="product-card__actions">
+        <a class="btn btn--ghost btn--small" href="{{ url_for('store.product_detail', product_id=product.id) }}">Ver</a>
+        <form method="post" action="{{ url_for('store.cart_add', product_id=product.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn--primary btn--small" type="submit"
+                  {% if product.stock <= 0 %}disabled{% endif %}
+                  aria-label="Añadir {{ product.name }} al carrito">
+            {{ icon('plus', 'icon icon--xs') }}<span>Añadir</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro product_gallery(product) -%}
+{% set images = product_images(product) %}
+{% set multi = images|length > 1 %}
+<div class="product-gallery {{ 'product-gallery--multi' if multi else '' }}"
+     role="group" aria-label="Galería de {{ product.name }}">
+  {% if multi %}
+    {% for image in images %}
+      <input class="gallery-input" type="radio"
+             name="product-gallery-{{ product.id }}"
+             id="gallery-{{ product.id }}-{{ loop.index }}"
+             {% if loop.first %}checked{% endif %}
+             aria-label="Ver imagen {{ loop.index }} de {{ images|length }}">
+    {% endfor %}
+  {% endif %}
+  <div class="gallery-stage">
+    {% for image in images %}
+      <figure class="gallery-frame">
+        <img src="{{ url_for('static', filename='img/products/' ~ image.filename) }}"
+             alt="{{ image.alt }}" width="1200" height="900"
+             {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+             decoding="async">
+      </figure>
+    {% endfor %}
+  </div>
+  {% if multi %}
+    <div class="gallery-thumbs">
+      {% for image in images %}
+        <label class="gallery-thumb" for="gallery-{{ product.id }}-{{ loop.index }}">
+          <img src="{{ url_for('static', filename='img/products/' ~ image.filename) }}"
+               alt="" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="sr-only">Ver imagen {{ loop.index }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{%- endmacro %}

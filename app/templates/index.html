@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, product_card %}
+{% block title %}Tienda | VulnStore{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero__copy">
+    <p class="eyebrow">[ NUEVA TEMPORADA · 2026 ]</p>
+    <h1 class="hero__title">HARDWARE QUE <span class="text-mark">HABLA CLARO.</span></h1>
+    <p class="lead">Teclados, pantallas y accesorios para un setup que funcione. Diseño cuidado, materiales duraderos y envío a todo el país.</p>
+
+    <form class="search-form" method="get" action="{{ url_for('store.index') }}" role="search">
+      <label class="sr-only" for="q">Buscar productos</label>
+      <div class="search-form__field">
+        {{ icon('search', 'icon search-form__icon') }}
+        <input id="q" name="q" type="search" value="{{ term }}" placeholder="Buscar teclado, monitor, hub…" autocomplete="off">
+        <button class="btn btn--primary" type="submit">Buscar</button>
+      </div>
+    </form>
+
+    <div class="hero__stats" aria-label="Datos de la tienda">
+      <span><strong>{{ products|length }}</strong> referencias</span>
+      <span><strong>24 h</strong> de despacho</span>
+      <span><strong>30 d</strong> de devolución</span>
+    </div>
+  </div>
+
+  <div class="hero__collage" aria-label="Productos destacados">
+    {% for product in products[:3] %}
+      {% set image = product_images(product)[0] %}
+      <figure class="collage-item collage-item--{{ loop.index }}">
+        <img src="{{ url_for('static', filename='img/products/' ~ image.filename) }}"
+             alt="{{ product.name }}" width="1200" height="900" decoding="async"
+             {% if loop.first %}fetchpriority="high"{% endif %}>
+        <figcaption>{{ product.name }}</figcaption>
+      </figure>
+    {% else %}
+      <figure class="collage-item collage-item--1">
+        <img src="{{ url_for('static', filename='img/products/placeholder.webp') }}"
+             alt="Selección de productos" width="1200" height="900">
+        <figcaption>Novedades</figcaption>
+      </figure>
+    {% endfor %}
+    <span class="sticker sticker--hero">NUEVO<br>2026</span>
+    <span class="hero__note">01 / SELECCIÓN 2026</span>
+  </div>
+</section>
+
+<section class="benefits-band" aria-label="Ventajas de comprar en VulnStore">
+  <article class="benefit">
+    {{ icon('package', 'benefit__icon') }}
+    <div>
+      <h2>Envío gratis</h2>
+      <p>En pedidos desde $50 a todo el país.</p>
+    </div>
+  </article>
+  <article class="benefit">
+    {{ icon('card', 'benefit__icon') }}
+    <div>
+      <h2>Pago seguro</h2>
+      <p>Checkout protegido en cada compra.</p>
+    </div>
+  </article>
+  <article class="benefit">
+    {{ icon('shield', 'benefit__icon') }}
+    <div>
+      <h2>30 días</h2>
+      <p>Devoluciones sencillas, sin complicaciones.</p>
+    </div>
+  </article>
+</section>
+
+{% if term %}
+  <div class="search-summary">
+    <p>Resultados para <strong>“{{ term }}”</strong> · {{ products|length }} producto{{ '' if products|length == 1 else 's' }}</p>
+    <a class="text-link" href="{{ url_for('store.index') }}">Limpiar búsqueda {{ icon('close', 'icon icon--xs') }}</a>
+  </div>
+{% endif %}
+
+<section class="section" id="catalogo">
+  <div class="section-head">
+    <div class="section-head__title">
+      <p class="section-index">[ 01 ]</p>
+      <h2>Catálogo</h2>
+    </div>
+    <p class="count-badge">{{ products|length }} producto{{ '' if products|length == 1 else 's' }}</p>
+  </div>
+
+  <div class="product-grid">
+    {% for product in products %}
+      {{ product_card(product) }}
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state__icon">{{ icon('search', 'icon icon--xl') }}</div>
+        <h3>Sin resultados</h3>
+        {% if term %}
+          <p>No encontramos nada para “{{ term }}”. Prueba con otra búsqueda o vuelve al catálogo completo.</p>
+          <a class="btn btn--primary" href="{{ url_for('store.index') }}">Ver todo el catálogo</a>
+        {% else %}
+          <p>Estamos preparando nuevas referencias. Vuelve pronto para descubrir la próxima selección.</p>
+          {% if current_user.is_authenticated and current_user.role == 'admin' %}
+            <a class="btn btn--primary" href="{{ url_for('admin.dashboard') }}">Ir a administración</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="lab-note">
+  <div class="lab-note__copy">
+    <p class="eyebrow eyebrow--light">[ SELECCIÓN VULNSTORE ]</p>
+    <h2>HARDWARE PARA<br>TU PRÓXIMO SETUP.</h2>
+    <p>Elegimos cada pieza por su rendimiento, su diseño y su durabilidad. Menos ruido y más tiempo haciendo lo que te gusta.</p>
+    <div class="lab-note__chips" aria-label="Categorías destacadas">
+      <span>Teclados</span>
+      <span>Audio</span>
+      <span>Accesorios</span>
+    </div>
+  </div>
+  <div class="lab-note__mark" aria-hidden="true">✦</div>
+</section>
+{% endblock %}

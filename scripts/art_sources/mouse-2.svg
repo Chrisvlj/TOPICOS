@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="400 270 500 375" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Detalle · Mouse inalámbrico ergonómico</title>
+  <desc id="desc">Detalle de la ilustración vectorial de un mouse inalámbrico ergonómico color cream con rueda naranja.</desc>
+  <rect width="1200" height="900" fill="#9DD9FF"/>
+  <defs>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#0A0A0A" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  
+  <path d="M600 244 C 722 244 766 326 766 420 L 766 566 C 766 678 692 742 600 742 C 508 742 434 678 434 566 L 434 420 C 434 326 478 244 600 244 Z" transform="translate(24 26)" fill="#0A0A0A"/>
+  <g transform="rotate(-5 600 500)">
+    <path d="M600 244 C 722 244 766 326 766 420 L 766 566 C 766 678 692 742 600 742 C 508 742 434 678 434 566 L 434 420 C 434 326 478 244 600 244 Z" fill="#FFF9F1" stroke="#0A0A0A" stroke-width="12"/>
+    <path d="M600 262 V 468" fill="none" stroke="#0A0A0A" stroke-width="8"/>
+    <rect x="582" y="310" width="36" height="92" rx="18" fill="#FF5A1F" stroke="#0A0A0A" stroke-width="8"/>
+    <path d="M592 330 V 382 M608 330 V 382" fill="none" stroke="#0A0A0A" stroke-width="5" stroke-linecap="round"/>
+    <rect x="438" y="376" width="34" height="58" rx="14" fill="#C6F135" stroke="#0A0A0A" stroke-width="7"/>
+    <rect x="438" y="448" width="34" height="70" rx="14" fill="#FF4F87" stroke="#0A0A0A" stroke-width="7"/>
+    <g fill="#0A0A0A">
+      <circle cx="600" cy="570" r="8"/>
+      <circle cx="600" cy="600" r="8"/>
+      <circle cx="600" cy="630" r="8"/>
+    </g>
+    <path d="M470 600 C 500 690 560 710 600 712" fill="none" stroke="#9DD9FF" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(884 236) rotate(12)">
+    <rect x="0" y="0" width="74" height="38" rx="14" fill="#FFF9F1" stroke="#0A0A0A" stroke-width="8"/>
+    <rect x="54" y="9" width="12" height="20" rx="6" fill="#0A0A0A"/>
+    <path d="M18 -8 C 4 -34 -18 -18 -8 2" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="M230 630 C 170 520 252 400 360 370" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-dasharray="14 18" stroke-linecap="round"/>
+  <g transform="rotate(8 930 690)">
+    <circle cx="930" cy="690" r="56" fill="#FFE66D" stroke="#0A0A0A" stroke-width="9"/>
+    <path d="M930 654 l10 25 25 10 -25 10 -10 25 -10 -25 -25 -10 25 -10z" fill="#0A0A0A"/>
+  </g>
+  
+  <g fill="#0A0A0A">
+    <path d="M108 156 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <path d="M1042 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+    <circle cx="1080" cy="214" r="13"/>
+    <circle cx="150" cy="790" r="10"/>
+    <circle cx="1010" cy="792" r="16"/>
+  </g>
+  <g fill="none" stroke="#0A0A0A" stroke-width="7" stroke-dasharray="12 16" stroke-linecap="round">
+    <path d="M96 730 H250"/>
+    <path d="M950 770 H1100"/>
+  </g>
+
+
+</svg>

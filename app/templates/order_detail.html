@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, status_badge %}
+{% block title %}Pedido #{{ order.id }} | VulnStore{% endblock %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Migas de pan">
+  <a href="{{ url_for('orders.mine') }}">Mis pedidos</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Pedido #{{ order.id }}</span>
+</nav>
+
+<section class="page-head page-head--compact">
+  <div>
+    <p class="eyebrow">[ TICKET DE PEDIDO ]</p>
+    <h1>Pedido #{{ "%04d"|format(order.id) }}</h1>
+    <p class="lead">Creado el {{ order.created_at.strftime('%d/%m/%Y') if order.created_at else '—' }}.</p>
+  </div>
+  {{ status_badge(order.status) }}
+</section>
+
+<section class="ticket order-detail">
+  <div class="ticket__top">
+    <p class="meta">VULNSTORE · TIENDA</p>
+    <p class="meta">REF. VS-{{ "%04d"|format(order.id) }}</p>
+  </div>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de productos del pedido">
+    <table class="data-table">
+      <caption class="sr-only">Productos del pedido {{ order.id }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Producto</th>
+          <th scope="col">Cantidad</th>
+          <th scope="col">Precio unitario</th>
+          <th scope="col">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in order.items %}
+          <tr>
+            <td data-label="Producto">{{ item.product.name }}</td>
+            <td data-label="Cantidad">{{ item.quantity }}</td>
+            <td data-label="Precio unitario">${{ "%.2f"|format(item.unit_price) }}</td>
+            <td data-label="Subtotal">${{ "%.2f"|format(item.unit_price * item.quantity) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="order-detail__total">
+    <span>Total del pedido</span>
+    <strong>${{ "%.2f"|format(order.total) }}</strong>
+  </div>
+
+  <div class="ticket__actions">
+    <a class="btn btn--ghost" href="{{ url_for('orders.mine') }}">{{ icon('arrow-left', 'icon icon--xs') }} Volver a mis pedidos</a>
+    <a class="btn btn--primary" href="{{ url_for('store.index') }}">Seguir comprando</a>
+  </div>
+</section>
+{% endblock %}

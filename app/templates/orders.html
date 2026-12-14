@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, status_badge %}
+{% block title %}Mis pedidos | VulnStore{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">[ HISTORIAL ]</p>
+    <h1>Mis pedidos</h1>
+    <p class="lead">Tus compras, con su estado y detalle.</p>
+  </div>
+  <p class="count-badge">{{ orders|length }} pedido{{ '' if orders|length == 1 else 's' }}</p>
+</section>
+
+{% if orders %}
+  <div class="order-list">
+    {% for order in orders %}
+      <article class="ticket order-ticket">
+        <div class="ticket__top">
+          <p class="meta">PEDIDO #{{ "%04d"|format(order.id) }}</p>
+          {{ status_badge(order.status) }}
+        </div>
+        <div class="order-ticket__body">
+          <div class="order-ticket__info">
+            <p class="order-ticket__date">{{ order.created_at.strftime('%d/%m/%Y') if order.created_at else 'Sin fecha' }}</p>
+            <p class="muted">{{ order.items|length }} artículo{{ '' if order.items|length == 1 else 's' }} en este pedido</p>
+          </div>
+          <div class="order-ticket__total">
+            <span class="meta">TOTAL</span>
+            <strong>${{ "%.2f"|format(order.total) }}</strong>
+          </div>
+          <a class="btn btn--ghost" href="{{ url_for('orders.detail', order_id=order.id) }}">
+            Ver pedido {{ icon('arrow-right', 'icon icon--xs') }}
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <div class="empty-state__icon">{{ icon('receipt', 'icon icon--xl') }}</div>
+    <h2>Todavía no tienes pedidos</h2>
+    <p>Cuando confirmes un carrito, el pedido aparecerá aquí con su ticket y detalle.</p>
+    <a class="btn btn--primary btn--lg" href="{{ url_for('store.index') }}">Ir al catálogo</a>
+  </div>
+{% endif %}
+{% endblock %}

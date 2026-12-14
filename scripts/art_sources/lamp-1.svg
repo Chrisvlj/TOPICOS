@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Lámpara de escritorio articulada</title>
+  <desc id="desc">Ilustración vectorial de una lámpara de escritorio con brazos articulados, pantalla naranja y luz cálida.</desc>
+  <rect width="1200" height="900" fill="#D9D2FF"/>
+  <defs>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#0A0A0A" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  
+  <path d="M 742 430 L 980 796 L 540 796 Z" fill="#FFE66D" opacity=".55"/>
+  <path d="M 742 430 L 980 796 M 742 430 L 540 796" fill="none" stroke="#0A0A0A" stroke-width="5" stroke-dasharray="12 16" stroke-linecap="round"/>
+  <rect x="454" y="720" width="296" height="48" rx="24" fill="#0A0A0A" transform="translate(22 18)"/>
+  <rect x="454" y="720" width="296" height="48" rx="24" fill="#FFF9F1" stroke="#0A0A0A" stroke-width="12"/>
+  <path d="M602 722 V 512" stroke="#0A0A0A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M602 722 V 512" stroke="#FFF9F1" stroke-width="11" stroke-linecap="round"/>
+  <path d="M602 512 L 754 342" stroke="#0A0A0A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M602 512 L 754 342" stroke="#FFF9F1" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="602" cy="512" r="34" fill="#FF5A1F" stroke="#0A0A0A" stroke-width="11"/>
+  <circle cx="602" cy="512" r="11" fill="#0A0A0A"/>
+  <circle cx="754" cy="342" r="30" fill="#9DD9FF" stroke="#0A0A0A" stroke-width="11"/>
+  <circle cx="754" cy="342" r="9" fill="#0A0A0A"/>
+  <g transform="translate(22 20)">
+    <path d="M 722 268 H 906 L 858 446 H 766 Z" fill="#0A0A0A"/>
+  </g>
+  <path d="M 722 268 H 906 L 858 446 H 766 Z" fill="#FF5A1F" stroke="#0A0A0A" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 770 430 H 852 L 838 446 H 784 Z" fill="#FFE66D" stroke="#0A0A0A" stroke-width="8"/>
+  <path d="M 742 470 l -28 52 M 786 470 l 0 58 M 830 470 l 28 52" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 12"/>
+  <path d="M 470 742 C 380 760 360 820 320 836" fill="none" stroke="#0A0A0A" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#0A0A0A">
+    <path d="M 250 250 l 14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <circle cx="964" cy="206" r="14"/>
+    <circle cx="324" cy="166" r="9"/>
+  </g>
+  
+  <g fill="#0A0A0A">
+    <path d="M108 156 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <path d="M1042 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+    <circle cx="1080" cy="214" r="13"/>
+    <circle cx="150" cy="790" r="10"/>
+    <circle cx="1010" cy="792" r="16"/>
+  </g>
+  <g fill="none" stroke="#0A0A0A" stroke-width="7" stroke-dasharray="12 16" stroke-linecap="round">
+    <path d="M96 730 H250"/>
+    <path d="M950 770 H1100"/>
+  </g>
+
+
+</svg>

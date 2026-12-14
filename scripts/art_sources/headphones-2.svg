@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 390 480 360" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Detalle · Auriculares studio</title>
+  <desc id="desc">Detalle de la ilustración vectorial de auriculares de estudio negros con almohadillas cream y acentos naranja.</desc>
+  <rect width="1200" height="900" fill="#C6F135"/>
+  <defs>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#0A0A0A" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  
+  <g transform="translate(24 28)">
+    <path d="M 372 500 C 372 218 828 218 828 500" fill="none" stroke="#0A0A0A" stroke-width="66" stroke-linecap="round"/>
+    <rect x="704" y="470" width="190" height="250" rx="74" fill="#0A0A0A" transform="rotate(8 799 595)"/>
+    <rect x="282" y="470" width="190" height="250" rx="74" fill="#0A0A0A" transform="rotate(-8 377 595)"/>
+  </g>
+  <g>
+    <path d="M 372 500 C 372 218 828 218 828 500" fill="none" stroke="#0A0A0A" stroke-width="64" stroke-linecap="round"/>
+    <path d="M 372 500 C 372 218 828 218 828 500" fill="none" stroke="#FFF9F1" stroke-width="34" stroke-linecap="round"/>
+    <rect x="700" y="456" width="190" height="250" rx="74" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="12" transform="rotate(8 795 581)"/>
+    <rect x="722" y="486" width="146" height="190" rx="58" fill="#FFF9F1" stroke="#0A0A0A" stroke-width="8" transform="rotate(8 795 581)"/>
+    <rect x="278" y="456" width="190" height="250" rx="74" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="12" transform="rotate(-8 373 581)"/>
+    <rect x="300" y="486" width="146" height="190" rx="58" fill="#FFF9F1" stroke="#0A0A0A" stroke-width="8" transform="rotate(-8 373 581)"/>
+    <circle cx="795" cy="581" r="30" fill="#FF5A1F" stroke="#0A0A0A" stroke-width="8"/>
+    <circle cx="373" cy="581" r="30" fill="#FF5A1F" stroke="#0A0A0A" stroke-width="8"/>
+    <path d="M392 700 C 392 804 470 844 560 850" fill="none" stroke="#0A0A0A" stroke-width="9" stroke-linecap="round"/>
+    <rect x="544" y="826" width="34" height="52" rx="12" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="6"/>
+  </g>
+  <g transform="rotate(-7 900 730)">
+    <rect x="846" y="690" width="108" height="82" rx="14" fill="#FFF9F1" stroke="#0A0A0A" stroke-width="9"/>
+    <path d="M870 718 h24 M870 736 h42" stroke="#0A0A0A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M916 690 v82" stroke="#0A0A0A" stroke-width="8"/>
+  </g>
+  
+  <g fill="#0A0A0A">
+    <path d="M108 156 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <path d="M1042 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+    <circle cx="1080" cy="214" r="13"/>
+    <circle cx="150" cy="790" r="10"/>
+    <circle cx="1010" cy="792" r="16"/>
+  </g>
+  <g fill="none" stroke="#0A0A0A" stroke-width="7" stroke-dasharray="12 16" stroke-linecap="round">
+    <path d="M96 730 H250"/>
+    <path d="M950 770 H1100"/>
+  </g>
+
+
+</svg>

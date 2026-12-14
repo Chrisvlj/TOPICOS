@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="400 400 480 360" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Detalle · Hub USB-C de aluminio</title>
+  <desc id="desc">Detalle de la ilustración vectorial de un hub USB-C compacto con puertos HDMI, USB-A, USB-C y lector de tarjetas.</desc>
+  <rect width="1200" height="900" fill="#FFE8D4"/>
+  <defs>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#0A0A0A" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  
+  <g transform="rotate(-4 600 470)">
+    <rect x="314" y="374" width="600" height="220" rx="40" fill="#0A0A0A"/>
+    <rect x="292" y="350" width="600" height="220" rx="40" fill="#DCE2E8" stroke="#0A0A0A" stroke-width="12"/>
+    <rect x="316" y="374" width="552" height="34" rx="17" fill="#F4F7FA" opacity=".75"/>
+    <g>
+      <rect x="356" y="444" width="102" height="46" rx="7" fill="#0A0A0A"/>
+      <rect x="368" y="458" width="52" height="18" rx="4" fill="#9DD9FF"/>
+      <rect x="482" y="444" width="102" height="46" rx="7" fill="#0A0A0A"/>
+      <rect x="494" y="458" width="52" height="18" rx="4" fill="#9DD9FF"/>
+      <rect x="606" y="452" width="64" height="30" rx="15" fill="#0A0A0A"/>
+      <rect x="614" y="461" width="48" height="12" rx="6" fill="#FFF9F1"/>
+      <path d="M694 444 H 786 L 774 490 H 706 Z" fill="#0A0A0A"/>
+      <rect x="710" y="454" width="60" height="22" rx="4" fill="#FFF9F1"/>
+      <rect x="808" y="452" width="66" height="28" rx="5" fill="#0A0A0A"/>
+      <rect x="818" y="462" width="46" height="8" rx="3" fill="#FFF9F1"/>
+    </g>
+    <g transform="rotate(-5 798 404)">
+      <rect x="758" y="374" width="82" height="56" rx="10" fill="#C6F135" stroke="#0A0A0A" stroke-width="8"/>
+      <path d="M792 392 l10 14 10 -22" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M292 462 C 220 462 190 536 142 548" fill="none" stroke="#0A0A0A" stroke-width="15" stroke-linecap="round"/>
+    <path d="M292 462 C 220 462 190 536 142 548" fill="none" stroke="#FFF9F1" stroke-width="7" stroke-linecap="round" stroke-dasharray="7 10"/>
+    <g transform="rotate(-18 126 566)">
+      <rect x="86" y="540" width="82" height="50" rx="16" fill="#0A0A0A"/>
+      <rect x="94" y="550" width="54" height="30" rx="10" fill="#FFF9F1"/>
+    </g>
+  </g>
+  <g fill="#0A0A0A">
+    <circle cx="972" cy="690" r="14"/>
+    <path d="M146 282 l12 30 30 12 -30 12 -12 30 -12 -30 -30 -12 30 -12z"/>
+  </g>
+  
+  <g fill="#0A0A0A">
+    <path d="M108 156 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <path d="M1042 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+    <circle cx="1080" cy="214" r="13"/>
+    <circle cx="150" cy="790" r="10"/>
+    <circle cx="1010" cy="792" r="16"/>
+  </g>
+  <g fill="none" stroke="#0A0A0A" stroke-width="7" stroke-dasharray="12 16" stroke-linecap="round">
+    <path d="M96 730 H250"/>
+    <path d="M950 770 H1100"/>
+  </g>
+
+
+</svg>

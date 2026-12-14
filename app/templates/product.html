@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, avatar, stock_badge, product_gallery %}
+{% block title %}{{ product.name }} | VulnStore{% endblock %}
+{% block meta_description %}{{ product.description }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Migas de pan">
+  <a href="{{ url_for('store.index') }}">Tienda</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ product.name }}</span>
+</nav>
+
+<section class="product-detail">
+  <div class="product-detail__media">
+    {{ product_gallery(product) }}
+    <p class="media-note">{{ icon('info', 'icon icon--xs') }} Ilustración de catálogo.</p>
+  </div>
+
+  <aside class="buy-box" aria-label="Compra de {{ product.name }}">
+    <p class="meta">[ REF. {{ "%03d"|format(product.id) }} ]</p>
+    <h1>{{ product.name }}</h1>
+    <p class="lead">{{ product.description }}</p>
+
+    <div class="buy-box__price-row">
+      <p class="price price--xl">${{ "%.2f"|format(product.price) }}</p>
+      {{ stock_badge(product) }}
+    </div>
+
+    <form method="post" action="{{ url_for('store.cart_add', product_id=product.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn--primary btn--lg btn--block" type="submit" {% if product.stock <= 0 %}disabled{% endif %}>
+        {{ icon('cart', 'icon icon--sm') }}
+        {{ 'Agotado' if product.stock <= 0 else 'Añadir al carrito' }}
+      </button>
+    </form>
+    <p class="buy-box__note">{{ icon('info', 'icon icon--xs') }} Se añade 1 unidad. Envío calculado al confirmar.</p>
+
+    <dl class="detail-list">
+      <div>
+        <dt>Disponibilidad</dt>
+        <dd>{{ product.stock }} unidades</dd>
+      </div>
+      <div>
+        <dt>Referencia</dt>
+        <dd>VS-{{ "%03d"|format(product.id) }}</dd>
+      </div>
+      <div>
+        <dt>Entrega</dt>
+        <dd>3–5 días hábiles</dd>
+      </div>
+      <div>
+        <dt>Garantía</dt>
+        <dd>2 años</dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section class="comments-section" id="comentarios">
+  <div class="section-head">
+    <div class="section-head__title">
+      <p class="section-index">[ 02 ]</p>
+      <h2>Comentarios</h2>
+    </div>
+    <p class="count-badge">{{ comments|length }} comentario{{ '' if comments|length == 1 else 's' }}</p>
+  </div>
+
+  <div class="comments-layout">
+    <div class="comment-form-card">
+      {% if current_user.is_authenticated %}
+        <h3>Deja tu opinión</h3>
+        <p class="muted">Máximo 1000 caracteres. Comparte tu experiencia con otros compradores.</p>
+        <form method="post" action="{{ url_for('store.add_comment', product_id=product.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label class="field">
+            <span class="field__label">Comentario</span>
+            <textarea name="body" maxlength="1000" required placeholder="¿Qué te parece este producto?"></textarea>
+          </label>
+          <button class="btn btn--primary" type="submit">Publicar comentario</button>
+        </form>
+      {% else %}
+        <div class="comment-form-card__locked">
+          {{ icon('lock', 'icon icon--lg') }}
+          <h3>Inicia sesión para comentar</h3>
+          <p class="muted">Necesitas una cuenta para dejar tu opinión en el catálogo.</p>
+          <a class="btn btn--primary" href="{{ url_for('auth.login') }}">Ingresar</a>
+          <a class="btn btn--ghost" href="{{ url_for('auth.register') }}">Crear cuenta</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="comments-list">
+      {% for comment in comments %}
+        <article class="comment">
+          <div class="comment__head">
+            {{ avatar(comment.user.name) }}
+            <div>
+              <p class="comment__author">{{ comment.user.name }}</p>
+              <p class="meta">{{ comment.created_at.strftime('%d/%m/%Y') if comment.created_at else 'Sin fecha' }}</p>
+            </div>
+          </div>
+          <p class="comment__body">{{ comment.body }}</p>
+        </article>
+      {% else %}
+        <div class="empty-state empty-state--compact">
+          <div class="empty-state__icon">{{ icon('receipt', 'icon icon--lg') }}</div>
+          <h3>Aún no hay comentarios</h3>
+          <p>Sé la primera persona en opinar sobre este producto.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

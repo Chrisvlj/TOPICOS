@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Imagen de referencia</title>
+  <desc id="desc">Ilustración vectorial de una caja de producto genérica para productos sin imagen asignada.</desc>
+  <rect width="1200" height="900" fill="#FFF9F1"/>
+  <defs>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#0A0A0A" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  
+  <rect x="92" y="92" width="1016" height="716" rx="24" fill="none" stroke="#0A0A0A" stroke-width="9" stroke-dasharray="20 18"/>
+  <path d="M 300 590 L 600 470 L 900 590 L 900 770 L 600 880 L 300 770 Z" fill="#FFE66D" stroke="#0A0A0A" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 300 590 L 600 710 L 900 590" fill="none" stroke="#0A0A0A" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 600 710 V 880" fill="none" stroke="#0A0A0A" stroke-width="12"/>
+  <path d="M 300 590 L 450 520 L 750 640 L 600 710 Z" fill="#FF5A1F" stroke="#0A0A0A" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 750 640 L 900 590 M 750 640 V 800" fill="none" stroke="#0A0A0A" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 560 330 C 560 260 680 250 700 330 C 716 396 620 406 620 454" fill="none" stroke="#0A0A0A" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="620" cy="500" r="20" fill="#0A0A0A"/>
+  <g transform="rotate(-9 900 240)">
+    <rect x="838" y="198" width="124" height="76" rx="12" fill="#C6F135" stroke="#0A0A0A" stroke-width="8"/>
+    <path d="M870 236 l12 16 24 -34" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <g fill="#0A0A0A">
+    <path d="M108 156 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+    <path d="M1042 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+    <circle cx="1080" cy="214" r="13"/>
+    <circle cx="150" cy="790" r="10"/>
+    <circle cx="1010" cy="792" r="16"/>
+  </g>
+  <g fill="none" stroke="#0A0A0A" stroke-width="7" stroke-dasharray="12 16" stroke-linecap="round">
+    <path d="M96 730 H250"/>
+    <path d="M950 770 H1100"/>
+  </g>
+
+
+</svg>
