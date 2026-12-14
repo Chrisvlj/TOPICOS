@@ -3,7 +3,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
+.env.devsecops
 instance/
 *.db
 .coverage
 htmlcov/
+devsecops/artifacts/

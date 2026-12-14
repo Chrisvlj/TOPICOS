@@ -1,0 +1,76 @@
+name: vulnstore-devsecops
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-devsecops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devsecops_local_change_me}
+      POSTGRES_DB: n8n
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - devsecops-pgdata:/var/lib/postgresql/data
+      - ./devsecops/db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-devsecops} -d n8n"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      # Base de datos interna de n8n (PostgreSQL)
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: ${POSTGRES_USER:-devsecops}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD:-devsecops_local_change_me}
+
+      # Configuración general y URL pública (actualizar al usar cloudflared/ngrok)
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: ${N8N_PROTOCOL:-http}
+      WEBHOOK_URL: ${N8N_PUBLIC_URL:-http://localhost:5678/}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-change-this-32-char-random-encryption-key}
+      GENERIC_TIMEZONE: America/Panama
+      TZ: America/Panama
+
+      # Acceso controlado a archivos del repo montados en /data (solo lectura) y variables del flujo
+      NODE_FUNCTION_ALLOW_BUILTIN: fs,path,crypto
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_RESTRICT_FILE_ACCESS_TO: /data
+
+      # Seguridad del webhook y control del flujo DevSecOps
+      DEVSECOPS_WEBHOOK_SECRET: ${DEVSECOPS_WEBHOOK_SECRET:-change-this-shared-webhook-secret}
+      DEVSECOPS_LLM_MODEL: ${DEVSECOPS_LLM_MODEL:-google/gemma-4-31b-it:free}
+      DEVSECOPS_EMBEDDING_MODEL: ${DEVSECOPS_EMBEDDING_MODEL:-nvidia/nemotron-3.5-embed-1b:free}
+      DEVSECOPS_POST_COMMENT_FROM_N8N: ${DEVSECOPS_POST_COMMENT_FROM_N8N:-false}
+    volumes:
+      - devsecops-n8n-data:/home/node/.n8n
+      - ./skills:/data/skills:ro
+      - ./devsecops/rag/owasp:/data/owasp:ro
+      - ./devsecops/schemas:/data/schemas:ro
+      - ./devsecops/workflows:/data/workflows:ro
+
+  # Túnel HTTPS gratuito de Cloudflare sin dominio propio (*.trycloudflare.com).
+  # Reenvía tráfico público HTTPS hacia n8n:5678 dentro de la red Docker.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      - n8n
+    command: tunnel --no-autoupdate --url http://n8n:5678
+
+volumes:
+  devsecops-pgdata:
+  devsecops-n8n-data:

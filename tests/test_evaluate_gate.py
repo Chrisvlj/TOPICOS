@@ -1,0 +1,122 @@
+"""Pruebas unitarias para el validador y Quality Gate (devsecops/scripts/evaluate_gate.py)."""
+
+import importlib.util
+from pathlib import Path
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "devsecops" / "scripts" / "evaluate_gate.py"
+SPEC = importlib.util.spec_from_file_location("evaluate_gate", MODULE_PATH)
+evaluate_gate = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(evaluate_gate)
+
+
+def test_validate_report_schema_accepts_valid_payload():
+    report = {
+        "schema_version": "1.0",
+        "gate_decision": "BLOCK",
+        "requires_manual_approval": True,
+        "summary": "Se detectó SQL Injection en búsqueda.",
+        "findings": [
+            {
+                "severity": "critical",
+                "category": "owasp",
+                "confidence": 0.96,
+                "evidence": ["app/routes/store.py:13", "semgrep: raw-sql"],
+                "suggested_fix": "Usar Product.query.filter(Product.name.ilike(...)).",
+                "requires_approval": True,
+            }
+        ],
+        "false_positives_filtered": [],
+        "metrics": {
+            "raw_scanner_findings": 1,
+            "confirmed_findings": 1,
+            "critical_high_findings": 1,
+            "false_positives_filtered": 0,
+            "duration_ms": 1450,
+        },
+    }
+    ok, errors = evaluate_gate.validate_report_schema(report)
+    assert ok is True
+    assert errors == []
+
+
+def test_validate_report_schema_rejects_invalid_severity_and_approval():
+    bad_report = {
+        "schema_version": "1.0",
+        "gate_decision": "PASS_WITH_MANUAL_APPROVAL",
+        "requires_manual_approval": False,
+        "summary": "Resumen",
+        "findings": [
+            {
+                "severity": "urgent",
+                "category": "owasp",
+                "confidence": 1.5,
+                "evidence": [],
+                "suggested_fix": "",
+                "requires_approval": False,
+            }
+        ],
+        "false_positives_filtered": [],
+        "metrics": {
+            "raw_scanner_findings": 1,
+            "confirmed_findings": 1,
+            "critical_high_findings": 0,
+            "false_positives_filtered": 0,
+            "duration_ms": 100,
+        },
+    }
+    ok, errors = evaluate_gate.validate_report_schema(bad_report)
+    assert ok is False
+    assert len(errors) >= 5
+
+
+def test_normalize_gitleaks_redacts_secret_value():
+    items = evaluate_gate.normalize_gitleaks(
+        [
+            {
+                "RuleID": "github-pat",
+                "File": "app/routes/auth.py",
+                "StartLine": 9,
+                "Secret": "ghp_1234567890abcdefghijklmnop",
+            }
+        ]
+    )
+    assert len(items) == 1
+    assert "1234567890" not in items[0]["match_redacted"]
+    assert items[0]["match_redacted"].startswith("ghp_")
+
+
+def test_deterministic_report_blocks_on_secret_or_cve_and_passes_clean_pr():
+    base_payload = {
+        "pr": {
+            "repo": "Chrisvlj/TOPICOS",
+            "number": 1,
+            "base_sha": "aaa",
+            "head_sha": "bbb",
+        },
+        "scanners": {"semgrep": [], "gitleaks": [], "pip_audit": []},
+    }
+    clean = evaluate_gate.build_deterministic_report(base_payload, "Sin hallazgos", False, 120)
+    assert clean["gate_decision"] == "PASS_WITH_MANUAL_APPROVAL"
+    assert clean["requires_manual_approval"] is True
+
+    vuln_payload = {
+        "pr": base_payload["pr"],
+        "scanners": {
+            "semgrep": [],
+            "gitleaks": [
+                {
+                    "rule_id": "generic-api-key",
+                    "file": "app/config.py",
+                    "start_line": 4,
+                    "match_redacted": "sk_t****99",
+                }
+            ],
+            "pip_audit": [],
+        },
+    }
+    blocked = evaluate_gate.build_deterministic_report(vuln_payload, "Secreto hallado", False, 150)
+    assert blocked["gate_decision"] == "BLOCK"
+    assert blocked["metrics"]["critical_high_findings"] == 1
+    ok, errors = evaluate_gate.validate_report_schema(blocked)
+    assert ok is True, errors

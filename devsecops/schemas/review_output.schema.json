@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vulnstore.local/schemas/review_output.schema.json",
+  "title": "PR Security Review Output",
+  "description": "Esquema estricto de validación para la salida consolidada del flujo de revisión de seguridad de Pull Requests en n8n.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "gate_decision",
+    "requires_manual_approval",
+    "summary",
+    "findings",
+    "false_positives_filtered",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "pr_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "repo": {
+      "type": "string"
+    },
+    "base_sha": {
+      "type": "string"
+    },
+    "head_sha": {
+      "type": "string"
+    },
+    "gate_decision": {
+      "type": "string",
+      "enum": ["BLOCK", "PASS_WITH_MANUAL_APPROVAL"]
+    },
+    "requires_manual_approval": {
+      "type": "boolean",
+      "const": true
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "category",
+          "confidence",
+          "evidence",
+          "suggested_fix",
+          "requires_approval"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owasp_reference": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"]
+          },
+          "category": {
+            "type": "string",
+            "enum": ["owasp", "secret", "dependency"]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "suggested_fix": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requires_approval": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "false_positives_filtered": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scanner", "reason"],
+        "properties": {
+          "scanner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "raw_scanner_findings",
+        "confirmed_findings",
+        "critical_high_findings",
+        "false_positives_filtered",
+        "duration_ms"
+      ],
+      "properties": {
+        "raw_scanner_findings": { "type": "integer", "minimum": 0 },
+        "confirmed_findings": { "type": "integer", "minimum": 0 },
+        "critical_high_findings": { "type": "integer", "minimum": 0 },
+        "false_positives_filtered": { "type": "integer", "minimum": 0 },
+        "duration_ms": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "comment_posted_by_n8n": {
+      "type": "boolean"
+    },
+    "pr_comment_markdown": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

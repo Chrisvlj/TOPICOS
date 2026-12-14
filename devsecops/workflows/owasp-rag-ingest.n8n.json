@@ -1,0 +1,324 @@
+{
+  "name": "VulnStore DevSecOps — [RAG] Indexación de Guías OWASP",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 📚 Componente Auxiliar RAG — Indexación de Guías OWASP (PGVector)\n**Propósito:** Alimenta la base vectorial `owasp_rag_documents` en PostgreSQL que consultan los 3 agentes del flujo principal (**Revisión de Seguridad de PRs**).\n**Cuándo ejecutar:** Manualmente una sola vez al iniciar o cada vez que se actualicen los archivos `.md` en `devsecops/rag/owasp/`.",
+        "height": 130,
+        "width": 1760,
+        "color": 7
+      },
+      "id": "10000000-0000-4000-8000-000000000090",
+      "name": "Nota: Encabezado RAG",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Lectura y Preparación de Guías OWASP\nLimpia el índice previo (idempotente), lee los archivos `.md` desde `/data/owasp/` y extrae texto + metadatos.",
+        "height": 340,
+        "width": 1220,
+        "color": 5
+      },
+      "id": "10000000-0000-4000-8000-000000000091",
+      "name": "Nota: Lectura OWASP",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Fragmentación y Vectorización (`pgvector`)\nDivide las guías en chunks (`900` chars), genera embeddings con OpenRouter y los guarda en PostgreSQL.",
+        "height": 640,
+        "width": 500,
+        "color": 6
+      },
+      "id": "10000000-0000-4000-8000-000000000092",
+      "name": "Nota: Vectorización PGVector",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1260,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "Ejecutar Indexación RAG",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "TRUNCATE TABLE owasp_rag_documents;",
+        "options": {}
+      },
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Limpiar Índice Previo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        300,
+        140
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_POSTGRES_DEVSECOPS_CREDENTIAL_ID",
+          "name": "Postgres DevSecOps (devsecops)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/data/owasp/*.md",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "id": "10000000-0000-4000-8000-000000000003",
+      "name": "Leer Guías OWASP (.md)",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        540,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "data",
+        "destinationKey": "text",
+        "options": {}
+      },
+      "id": "10000000-0000-4000-8000-000000000004",
+      "name": "Extraer Texto Markdown",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        780,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const indexedAt = new Date().toISOString();\nconst readItems = $('Leer Guías OWASP (.md)').all();\nreturn $input.all().map((item, idx) => {\n  const text = String(item.json.text || '').trim();\n  const srcItem = readItems[idx] || {};\n  const fileName = srcItem.binary?.data?.fileName || item.binary?.data?.fileName || item.json.fileName || `owasp-guide-${idx + 1}.md`;\n  const firstLine = (text.split('\\n').find((l) => l.startsWith('# ')) || fileName).replace(/^#\\s+/, '').trim();\n  return {\n    json: {\n      text,\n      source_file: fileName,\n      guide_title: firstLine,\n      indexed_at: indexedAt\n    }\n  };\n});"
+      },
+      "id": "10000000-0000-4000-8000-000000000005",
+      "name": "Preparar Metadatos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "owasp_rag_documents",
+        "options": {}
+      },
+      "id": "10000000-0000-4000-8000-000000000006",
+      "name": "Indexar en PGVector",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1,
+      "position": [
+        1420,
+        140
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_POSTGRES_DEVSECOPS_CREDENTIAL_ID",
+          "name": "Postgres DevSecOps (devsecops)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "={{ $env.DEVSECOPS_EMBEDDING_MODEL || 'nvidia/nemotron-3.5-embed-1b:free' }}",
+        "options": {}
+      },
+      "id": "10000000-0000-4000-8000-000000000007",
+      "name": "Embeddings OpenRouter",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1340,
+        360
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_LLM_API_CREDENTIAL_ID",
+          "name": "OpenRouter API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "source_file",
+                "value": "={{ $json.source_file }}"
+              },
+              {
+                "name": "guide_title",
+                "value": "={{ $json.guide_title }}"
+              },
+              {
+                "name": "indexed_at",
+                "value": "={{ $json.indexed_at }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "10000000-0000-4000-8000-000000000008",
+      "name": "Cargador de Documentos",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 900,
+        "chunkOverlap": 150,
+        "options": {}
+      },
+      "id": "10000000-0000-4000-8000-000000000009",
+      "name": "Divisor de Texto (Chunks)",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Ejecutar Indexación RAG": {
+      "main": [
+        [
+          {
+            "node": "Limpiar Índice Previo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpiar Índice Previo": {
+      "main": [
+        [
+          {
+            "node": "Leer Guías OWASP (.md)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer Guías OWASP (.md)": {
+      "main": [
+        [
+          {
+            "node": "Extraer Texto Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Texto Markdown": {
+      "main": [
+        [
+          {
+            "node": "Preparar Metadatos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Metadatos": {
+      "main": [
+        [
+          {
+            "node": "Indexar en PGVector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenRouter": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Indexar en PGVector",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargador de Documentos": {
+      "ai_document": [
+        [
+          {
+            "node": "Indexar en PGVector",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Divisor de Texto (Chunks)": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Cargador de Documentos",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "devsecops"
+    },
+    {
+      "name": "rag-owasp"
+    }
+  ]
+}
