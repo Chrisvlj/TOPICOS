@@ -1,137 +1,222 @@
 # VulnStore
 
-Aplicación web educativa de comercio electrónico para probar un sistema de revisión de seguridad de Pull Requests.
+VulnStore es una aplicación web de comercio electrónico desarrollada con Flask, SQLAlchemy y SQLite. El backend y el frontend se integran en un único servicio: las vistas se renderizan en el servidor mediante Jinja2 y los recursos estáticos se sirven desde la misma aplicación.
 
-## Estado inicial
+## Funcionalidades
 
-Esta primera versión es la **base funcional** que se sube a `main`. Está construida con Flask, SQLite y SQLAlchemy. Los escenarios vulnerables se incorporarán después en ramas independientes para crear Pull Requests controlados.
+- Catálogo de productos con búsqueda.
+- Ficha de producto con galería de dos vistas.
+- Registro, inicio y cierre de sesión.
+- Carrito de compra y confirmación de pedidos.
+- Historial y detalle de pedidos por usuario.
+- Comentarios en las fichas de producto.
+- Panel administrativo para crear productos, consultar inventario y revisar pedidos.
+- Control de acceso por rol de usuario.
+- Protección CSRF en formularios.
+- Contraseñas almacenadas con hash.
+- Interfaz responsive con recursos locales.
 
-> Uso exclusivamente académico. No desplegar en producción.
+## Tecnologías
 
-## Levantar con Docker
-
-Requiere Docker con el plugin Compose v2.
-
-```bash
-cp .env.example .env   # opcional: personaliza SECRET_KEY y APP_PORT
-docker compose up --build
-```
-
-Abre http://127.0.0.1:5000. La base SQLite se guarda en el volumen `vulnstore-data` y los datos de demostración se crean automáticamente al arrancar.
-
-```bash
-docker compose up -d --build          # en segundo plano
-docker compose logs -f web            # ver logs
-docker compose down                   # detener (conserva la base de datos)
-docker compose down -v                # detener y borrar la base de datos
-docker compose --profile test run --rm --build tests   # ejecutar pytest
-```
-
-Para desactivar la siembra de datos de demostración, define `SEED_DEMO=false` en `.env` antes de arrancar.
+- Python 3.10 o superior.
+- Flask, Flask-SQLAlchemy, Flask-Login y Flask-WTF.
+- SQLite como base de datos.
+- Jinja2, HTML y CSS para la interfaz.
+- Gunicorn como servidor WSGI en los contenedores.
 
 ## Requisitos
 
-- Python 3.10+
-- Git
-- (Opcional) GitHub CLI
+Para ejecutar la aplicación se necesita una de las siguientes opciones:
 
-## Instalación en Windows (PowerShell)
+- Docker con el plugin Compose v2.
+- Podman con `podman compose` o `podman-compose`.
+- Python 3.10 o superior para una ejecución local sin contenedores.
+
+El puerto predeterminado es `5000`. Puede cambiarse mediante la variable `APP_PORT`.
+
+## Variables de entorno
+
+El archivo `.env.example` contiene los valores de referencia:
+
+| Variable | Descripción |
+| --- | --- |
+| `SECRET_KEY` | Clave utilizada por Flask para firmar sesiones y formularios. |
+| `DATABASE_URL` | Dirección de la base de datos SQLite. |
+| `APP_PORT` | Puerto publicado por Docker Compose o Podman Compose. |
+| `SEED_DEMO` | Activa o desactiva la carga inicial de datos en contenedores. |
+
+Para crear el archivo de entorno local:
+
+```bash
+cp .env.example .env
+```
+
+En Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+## Ejecución con Docker
+
+Iniciar la aplicación en primer plano:
+
+```bash
+docker compose up --build
+```
+
+Iniciar en segundo plano:
+
+```bash
+docker compose up --build -d
+```
+
+Consultar los logs:
+
+```bash
+docker compose logs -f web
+```
+
+Detener los contenedores conservando la base de datos:
+
+```bash
+docker compose down
+```
+
+Detener los contenedores y eliminar la base de datos:
+
+```bash
+docker compose down -v
+```
+
+La aplicación queda disponible en:
+
+```text
+http://127.0.0.1:5000
+```
+
+La base de datos se conserva en el volumen definido por Compose. Los datos iniciales se cargan automáticamente al iniciar el contenedor.
+
+## Ejecución con Podman
+
+En Windows y macOS, Podman requiere una máquina virtual. La primera vez:
+
+```bash
+podman machine init
+podman machine start
+```
+
+Iniciar la aplicación:
+
+```bash
+podman compose up --build -d
+```
+
+Si la instalación no incluye el comando `podman compose`, utilizar `podman-compose`:
+
+```bash
+podman-compose up --build -d
+```
+
+Consultar los logs:
+
+```bash
+podman compose logs -f web
+```
+
+Detener los contenedores:
+
+```bash
+podman compose down
+```
+
+Detener los contenedores y eliminar la base de datos:
+
+```bash
+podman compose down -v
+```
+
+La aplicación queda disponible en:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Ejecución local sin Docker ni Podman
+
+### Windows
+
+Desde PowerShell, en la raíz del proyecto:
 
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 flask --app run.py init-db
 flask --app run.py seed-demo
 flask --app run.py run --debug
 ```
 
-Abre http://127.0.0.1:5000
+### Linux y macOS
 
-## Instalación en Linux/macOS
+Desde una terminal, en la raíz del proyecto:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 cp .env.example .env
 flask --app run.py init-db
 flask --app run.py seed-demo
 flask --app run.py run --debug
 ```
 
-## Cuentas de demostración
+La aplicación queda disponible en:
 
-Después de ejecutar `seed-demo`:
-
-- Administrador: `admin@vulnstore.local` / `AdminDemo123!`
-- Cliente: `cliente@vulnstore.local` / `ClienteDemo123!`
-
-Son credenciales ficticias para el entorno local.
-
-## Funcionalidades
-
-- Interfaz neo-retail responsive, con fuentes WOFF2 e ilustraciones WebP locales.
-- Seis productos de demostración con galería de dos vistas sin JavaScript.
-- Registro, inicio y cierre de sesión.
-- Catálogo y búsqueda de productos.
-- Carrito en sesión y creación de pedidos.
-- Historial de pedidos del usuario autenticado.
-- Comentarios de productos.
-- Panel administrativo básico para crear productos y consultar pedidos.
-- Protección CSRF en formularios.
-- Contraseñas con hash.
-- Consultas ORM parametrizadas.
-- Control de acceso por rol y propiedad del pedido.
-
-Los productos creados desde el panel administrativo usan una ilustración de
-respaldo. El mapeo de imágenes es estático y no modifica el modelo `Product`.
-
-### Recursos visuales
-
-Los WebP de `app/static/img/products/` se generan a partir de las fuentes SVG
-de `scripts/art_sources/`:
-
-```bash
-python scripts/generate_product_art.py
-python scripts/build_product_webp.py
+```text
+http://127.0.0.1:5000
 ```
 
-El segundo comando requiere Pillow y Microsoft Edge (o `EDGE_PATH`). El runtime
-no necesita ninguna de las dos cosas ni realiza peticiones externas.
+El comando `init-db` crea las tablas y `seed-demo` carga los productos y las cuentas de ejemplo. Ambos comandos son idempotentes. La base de datos local se almacena en `instance/vulnstore.db`.
 
-## Subir la base a GitHub
+Para detener el servidor local, utilizar `Ctrl+C`.
 
-Crea un repositorio vacío en GitHub y ejecuta desde esta carpeta:
+## Cuentas de ejemplo
+
+Las cuentas se crean al ejecutar `seed-demo` o al iniciar los contenedores con `SEED_DEMO=true`.
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | `admin@vulnstore.local` | `AdminDemo123!` |
+| Cliente | `cliente@vulnstore.local` | `ClienteDemo123!` |
+
+## Ejecución de pruebas
+
+Las pruebas utilizan una base de datos SQLite aislada y no modifican la base de datos local.
+
+### Docker
 
 ```bash
-git init
-git add .
-git commit -m "chore: add VulnStore baseline"
-git branch -M main
-git remote add origin https://github.com/USUARIO/vulnstore.git
-git push -u origin main
+docker compose --profile test run --rm --build tests
 ```
 
-## Cómo preparar los Pull Requests de evaluación
-
-No introduzcas todos los errores en `main`. Mantén `main` como referencia funcional y crea una rama por escenario:
-
-1. `test/sql-injection`
-2. `test/xss`
-3. `test/idor`
-4. `test/weak-auth`
-5. `test/exposed-secret`
-6. `test/vulnerable-dependency`
-7. `test/csrf-regression`
-
-Cada rama debe partir de `main`, introducir **un cambio intencional principal** y abrir un PR separado. Así puedes saber qué debía detectar el sistema y medir falsos positivos con ramas seguras.
-
-Consulta `docs/PR_SCENARIOS.md` para el plan de escenarios. Los escenarios peligrosos deben permanecer en ramas de laboratorio y nunca combinarse en `main`.
-
-## Comandos útiles
+### Podman
 
 ```bash
-pytest
+podman compose --profile test run --rm --build tests
+```
+
+Si se utiliza `podman-compose`:
+
+```bash
+podman-compose --profile test run --rm --build tests
+```
+
+### Ejecución local
+
+Con el entorno virtual activado:
+
+```bash
+python -m pytest
 ```
