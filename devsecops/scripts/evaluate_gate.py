@@ -318,60 +318,98 @@ def call_n8n_webhook(url: str, secret: str, payload: dict[str, Any], timeout: in
         return parsed
 
 
+def _escape_table_cell(value: str) -> str:
+    return str(value).replace("|", "\\|").replace("\n", " ").strip()
+
+
+def _extract_location(evidence: list[str]) -> str:
+    if not evidence:
+        return "N/A"
+    first = str(evidence[0]).strip()
+    return first[:80] if first else "N/A"
+
+
 def render_pr_comment(report: dict[str, Any], mode_label: str, validation_errors: list[str]) -> str:
+    """Genera un comentario Markdown formal, sin emojis y orientado a entornos empresariales."""
     blocked = report["gate_decision"] == "BLOCK"
-    status_badge = (
-        "🚫 **BLOQUEADO — Quality Gate fallido (hallazgos críticos/altos o error de validación)**"
-        if blocked
-        else "⚠️ **PENDIENTE DE APROBACIÓN MANUAL — Sin hallazgos críticos ni altos**"
-    )
+    status_label = "BLOQUEADO" if blocked else "APROBADO (PENDIENTE REVISION MANUAL)"
     metrics = report["metrics"]
+    findings = report["findings"]
+
+    sev_counts = {"critical": 0, "high": 0, "medium": 0, "low": 0}
+    for f in findings:
+        sev = f.get("severity", "low")
+        if sev in sev_counts:
+            sev_counts[sev] += 1
+
+    crit_cell = f"**{sev_counts['critical']}**" if sev_counts["critical"] else "0"
+    high_cell = f"**{sev_counts['high']}**" if sev_counts["high"] else "0"
+    head_short = (report.get("head_sha") or "local")[:12]
+    duration_s = f"{metrics['duration_ms'] / 1000.0:.2f} s"
+
     lines = [
         COMMENT_MARKER,
-        "## 🛡️ Revisión Automatizada de Seguridad del Pull Request",
+        "## Reporte de Seguridad — Quality Gate",
         "",
-        f"**Estado del Quality Gate:** {status_badge}",
-        f"**Modo de análisis:** `{mode_label}`",
-        f"**Commit analizado:** `{report.get('head_sha', '')[:12]}`",
+        f"**Estado:** `{status_label}` | **Commit:** `{head_short}` | **Modo:** `{mode_label}` | **Duración:** `{duration_s}`",
         "",
-        "### Resumen ejecutivo",
-        report["summary"],
+        f"> **Resumen:** {report['summary']}",
         "",
-        "### Métricas de la ejecución",
-        "| Indicador | Valor |",
-        "| --- | ---: |",
-        f"| Hallazgos crudos de escáneres (Semgrep + Gitleaks + pip-audit) | {metrics['raw_scanner_findings']} |",
-        f"| Hallazgos confirmados | {metrics['confirmed_findings']} |",
-        f"| Hallazgos críticos / altos (bloqueantes) | {metrics['critical_high_findings']} |",
-        f"| Falsos positivos filtrados por agentes IA | {metrics['false_positives_filtered']} |",
-        f"| Duración de la revisión | {metrics['duration_ms'] / 1000.0:.2f} s |",
+        "### Resumen de severidades",
+        "",
+        "| Crítica | Alta | Media | Baja | Escáneres (crudo) | FP filtrados | Política |",
+        "| :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+        f"| {crit_cell} | {high_cell} | {sev_counts['medium']} | {sev_counts['low']} "
+        f"| {metrics['raw_scanner_findings']} | {metrics['false_positives_filtered']} "
+        "| Bloquear en `CRITICAL` / `HIGH` |",
         "",
     ]
 
     if validation_errors:
-        lines.append("> [!CAUTION]")
-        lines.append("> **Error de validación del esquema JSON (fail-closed activo):**")
+        lines.extend(
+            [
+                "> [!CAUTION]",
+                "> **Validación fallida (política fail-closed activa):**",
+            ]
+        )
         for err in validation_errors:
             lines.append(f"> - {err}")
         lines.append("")
 
-    findings = report["findings"]
     if findings:
-        lines.append("### Hallazgos detectados")
-        for idx, f in enumerate(findings, start=1):
-            sev_emoji = {
-                "critical": "🔴",
-                "high": "🟠",
-                "medium": "🟡",
-                "low": "🔵",
-            }.get(f["severity"], "⚪")
-            title = f.get("title") or f"{f['category'].upper()} ({f['severity']})"
-            owasp_ref = f.get("owasp_reference", "")
+        sev_rank = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+        ordered = sorted(findings, key=lambda item: sev_rank.get(item["severity"], 9))
+        lines.extend(
+            [
+                f"### Hallazgos ({len(ordered)})",
+                "",
+                "| # | Severidad | Categoría | Ubicación | Referencia | Confianza |",
+                "| :---: | :--- | :--- | :--- | :--- | :---: |",
+            ]
+        )
+        for idx, f in enumerate(ordered, start=1):
+            sev_up = f["severity"].upper()
+            sev_fmt = f"**{sev_up}**" if sev_up in ("CRITICAL", "HIGH") else sev_up
+            loc = _escape_table_cell(_extract_location(f["evidence"]))
+            ref = _escape_table_cell(f.get("owasp_reference") or f.get("title") or "-")
+            lines.append(
+                f"| {idx} | {sev_fmt} | `{f['category']}` | `{loc}` | `{ref}` | `{f['confidence']:.2f}` |"
+            )
+        lines.append("")
+
+        for idx, f in enumerate(ordered, start=1):
+            sev_up = f["severity"].upper()
+            title = f.get("title") or f"{f['category'].upper()} ({sev_up})"
+            loc = _extract_location(f["evidence"])
+            owasp_ref = f.get("owasp_reference") or "-"
+            open_attr = " open" if sev_up in ("CRITICAL", "HIGH") else ""
             lines.extend(
                 [
-                    f"#### {idx}. {sev_emoji} [{f['severity'].upper()}] {title}",
-                    f"- **Categoría:** `{f['category']}` | **Confianza:** `{f['confidence']:.2f}`"
-                    + (f" | **Referencia:** {owasp_ref}" if owasp_ref else ""),
+                    f"<details{open_attr}>",
+                    f"<summary><strong>[{idx}] {sev_up} — {title} (<code>{loc}</code>)</strong></summary>",
+                    "",
+                    f"- **Categoría:** `{f['category']}` | **Referencia:** `{owasp_ref}` "
+                    f"| **Confianza:** `{f['confidence']:.2f}` | **Aprobación manual:** `requerida`",
                     "- **Evidencia:**",
                 ]
             )
@@ -379,17 +417,20 @@ def render_pr_comment(report: dict[str, Any], mode_label: str, validation_errors
                 lines.append(f"  - `{ev}`")
             lines.extend(
                 [
-                    "- **Corrección propuesta:**",
+                    "- **Corrección sugerida:**",
                     "",
                     f["suggested_fix"],
+                    "",
+                    "</details>",
                     "",
                 ]
             )
     else:
         lines.extend(
             [
-                "### Hallazgos detectados",
-                "No se detectaron vulnerabilidades OWASP, secretos expuestos ni dependencias inseguras en los cambios analizados.",
+                "### Hallazgos (0)",
+                "",
+                "No se detectaron vulnerabilidades OWASP, secretos expuestos ni dependencias vulnerables en el alcance analizado.",
                 "",
             ]
         )
@@ -399,21 +440,25 @@ def render_pr_comment(report: dict[str, Any], mode_label: str, validation_errors
         lines.extend(
             [
                 "<details>",
-                f"<summary>Falsos positivos filtrados por los agentes de IA ({len(fps)})</summary>",
+                f"<summary>Falsos positivos filtrados ({len(fps)})</summary>",
                 "",
+                "| Escáner | Regla | Ubicación | Motivo |",
+                "| :--- | :--- | :--- | :--- |",
             ]
         )
         for fp in fps:
-            loc = fp.get("location", "")
-            rule = fp.get("rule_id", "")
-            lines.append(f"- **{fp['scanner']}** `{rule}` `{loc}`: {fp['reason']}")
+            scanner = _escape_table_cell(fp.get("scanner", "-"))
+            rule = _escape_table_cell(fp.get("rule_id") or "-")
+            loc = _escape_table_cell(fp.get("location") or "-")
+            reason = _escape_table_cell(fp.get("reason", ""))
+            lines.append(f"| `{scanner}` | `{rule}` | `{loc}` | {reason} |")
         lines.extend(["", "</details>", ""])
 
     lines.extend(
         [
             "---",
-            "> **Principio de control:** *el agente propone, las herramientas verifican y la persona decide.* "
-            "Ningún Pull Request puede integrarse sin aprobación manual explícita en GitHub.",
+            "<sub>Revisión automatizada (`Semgrep`, `Gitleaks`, `pip-audit` y agentes IA con RAG OWASP). "
+            "El merge requiere Quality Gate aprobado y revisión manual explícita.</sub>",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -554,9 +599,8 @@ def main() -> int:
     if crit_high > 0:
         report["gate_decision"] = "BLOCK"
 
-    comment_md = report.get("pr_comment_markdown") or render_pr_comment(
-        report, mode_label, validation_errors
-    )
+    # Renderizado unificado desde el template empresarial (sin emojis, estructurado)
+    comment_md = render_pr_comment(report, mode_label, validation_errors)
     if COMMENT_MARKER not in comment_md:
         comment_md = f"{COMMENT_MARKER}\n{comment_md}"
 

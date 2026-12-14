@@ -139,3 +139,42 @@ def test_normalize_pip_audit_deduplicates_advisories():
     assert len(items) == 1
     assert items[0]["vuln_id"] == "PYSEC-2026-1845"
 
+
+def test_render_pr_comment_enterprise_format_without_emojis():
+    report = {
+        "schema_version": "1.0",
+        "head_sha": "db5f14d96bb50000",
+        "gate_decision": "BLOCK",
+        "requires_manual_approval": True,
+        "summary": "Se detectó inyección SQL en búsqueda de productos.",
+        "findings": [
+            {
+                "title": "SQL Injection en búsqueda de productos",
+                "owasp_reference": "OWASP A03:2021 - Injection",
+                "severity": "critical",
+                "category": "owasp",
+                "confidence": 0.95,
+                "evidence": ["app/routes/store.py:14-15", "semgrep: tainted-sql-string"],
+                "suggested_fix": "Usar Product.query.filter(Product.name.ilike(...)).",
+                "requires_approval": True,
+            }
+        ],
+        "false_positives_filtered": [],
+        "metrics": {
+            "raw_scanner_findings": 2,
+            "confirmed_findings": 1,
+            "critical_high_findings": 1,
+            "false_positives_filtered": 0,
+            "duration_ms": 18200,
+        },
+    }
+    md = evaluate_gate.render_pr_comment(report, "n8n-multiagent-rag", [])
+    assert "## Reporte de Seguridad — Quality Gate" in md
+    assert "`BLOQUEADO`" in md
+    assert "### Resumen de severidades" in md
+    assert "<details open>" in md
+    assert "Falsos positivos filtrados" not in md
+    for forbidden in ("🛡️", "🚫", "⚠️", "🔴", "🟠", "🟡", "🔵"):
+        assert forbidden not in md
+
+
