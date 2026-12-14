@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from flask_login import current_user, login_required
+from sqlalchemy import or_
 from app import db
 from app.models import Product, Comment
 
@@ -10,7 +11,10 @@ def index():
     term = request.args.get("q", "").strip()
     query = Product.query.filter_by(active=True)
     if term:
-        query = query.filter(Product.name.ilike(f"%{term}%"))
+        pattern = f"%{term}%"
+        query = query.filter(
+            or_(Product.name.ilike(pattern), Product.description.ilike(pattern))
+        )
     products = query.order_by(Product.name).all()
     return render_template("index.html", products=products, term=term)
 
