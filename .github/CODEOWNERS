@@ -1,0 +1,9 @@
+# Asignación automática de revisores para áreas críticas de seguridad (práctica empresarial)
+/.github/ @Chrisvlj
+/devsecops/ @Chrisvlj
+/skills/ @Chrisvlj
+/requirements.txt @Chrisvlj
+/app/__init__.py @Chrisvlj
+/app/routes/auth.py @Chrisvlj
+/app/routes/admin.py @Chrisvlj
+/app/routes/orders.py @Chrisvlj

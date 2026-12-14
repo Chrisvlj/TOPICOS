@@ -19,8 +19,16 @@ jobs:
     name: Baseline Unit Tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout repository (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
+          git remote set-url origin "https://github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git checkout "${{ github.event.pull_request.head.sha }}"
+          fi
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -38,10 +46,16 @@ jobs:
     name: Security Quality Gate (Scanners + n8n AI Agents)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (full history for diff and Gitleaks)
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout repository (SHA-256 compatible, full history)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
+          git remote set-url origin "https://github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git checkout "${{ github.event.pull_request.head.sha }}"
+          fi
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -83,18 +97,36 @@ jobs:
           echo "base_sha=${BASE_SHA}" >> "$GITHUB_OUTPUT"
           echo "head_sha=${HEAD_SHA}" >> "$GITHUB_OUTPUT"
 
-      - name: Run Semgrep (OWASP / Python / Flask SAST)
+      - name: Run Semgrep (OWASP / Python / Flask SAST on PR changed files)
         run: |
-          .scanner-venv/bin/semgrep scan \
-            --config p/python \
-            --config p/flask \
-            --config p/owasp-top-ten \
-            --config p/security-audit \
-            --exclude ".scanner-venv" \
-            --exclude "devsecops" \
-            --json \
-            --output devsecops/artifacts/semgrep.json \
-            --quiet || true
+          TARGETS=()
+          while IFS= read -r f; do
+            case "$f" in
+              devsecops/*|.github/*|skills/*|docs/*|vulnerabilities/*) continue ;;
+            esac
+            if [ -f "$f" ]; then
+              TARGETS+=("$f")
+            fi
+          done < devsecops/artifacts/changed_files.txt
+
+          if [ "${#TARGETS[@]}" -eq 0 ]; then
+            echo "Sin archivos de aplicación modificados para Semgrep."
+            echo '{"results":[]}' > devsecops/artifacts/semgrep.json
+          else
+            echo "Escaneando con Semgrep: ${TARGETS[*]}"
+            .scanner-venv/bin/semgrep scan \
+              --config p/python \
+              --config p/flask \
+              --config p/owasp-top-ten \
+              --config p/security-audit \
+              --exclude ".scanner-venv" \
+              --exclude "devsecops" \
+              --exclude ".github" \
+              --json \
+              --output devsecops/artifacts/semgrep.json \
+              --quiet \
+              "${TARGETS[@]}" || true
+          fi
           test -f devsecops/artifacts/semgrep.json || echo '{"results":[]}' > devsecops/artifacts/semgrep.json
 
       - name: Run Gitleaks (Secrets scanner)

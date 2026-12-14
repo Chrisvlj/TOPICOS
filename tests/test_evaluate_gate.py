@@ -120,3 +120,22 @@ def test_deterministic_report_blocks_on_secret_or_cve_and_passes_clean_pr():
     assert blocked["metrics"]["critical_high_findings"] == 1
     ok, errors = evaluate_gate.validate_report_schema(blocked)
     assert ok is True, errors
+
+
+def test_normalize_pip_audit_deduplicates_advisories():
+    raw = {
+        "dependencies": [
+            {
+                "name": "pytest",
+                "version": "8.4.2",
+                "vulns": [
+                    {"id": "PYSEC-2026-1845", "aliases": ["CVE-2025-71176"], "fix_versions": ["9.0.3"]},
+                    {"id": "PYSEC-2026-1845", "aliases": ["CVE-2025-71176"], "fix_versions": ["9.0.3"]},
+                ],
+            }
+        ]
+    }
+    items = evaluate_gate.normalize_pip_audit(raw)
+    assert len(items) == 1
+    assert items[0]["vuln_id"] == "PYSEC-2026-1845"
+

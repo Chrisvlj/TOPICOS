@@ -97,16 +97,24 @@ def normalize_gitleaks(raw: Any) -> list[dict[str, Any]]:
 def normalize_pip_audit(raw: Any) -> list[dict[str, Any]]:
     deps = raw.get("dependencies", []) if isinstance(raw, dict) else []
     normalized = []
+    seen: set[tuple[str, str, str]] = set()
     for dep in deps:
         if not isinstance(dep, dict):
             continue
+        pkg = str(dep.get("name", ""))
+        ver = str(dep.get("version", ""))
         vulns = dep.get("vulns") or []
         for vuln in vulns:
+            vid = str(vuln.get("id", ""))
+            key = (pkg.lower(), ver, vid)
+            if key in seen:
+                continue
+            seen.add(key)
             normalized.append(
                 {
-                    "package": str(dep.get("name", "")),
-                    "version": str(dep.get("version", "")),
-                    "vuln_id": str(vuln.get("id", "")),
+                    "package": pkg,
+                    "version": ver,
+                    "vuln_id": vid,
                     "aliases": vuln.get("aliases", []),
                     "fix_versions": vuln.get("fix_versions", []),
                     "description": str(vuln.get("description", ""))[:600],
@@ -457,9 +465,16 @@ def main() -> int:
     pr_number_raw = os.getenv("PR_NUMBER", "0").strip()
     pr_number = int(pr_number_raw) if pr_number_raw.isdigit() else 0
 
+    repo_full = os.getenv("GITHUB_REPOSITORY", "local/vulnstore")
+    repo_parts = repo_full.split("/", 1)
+    repo_owner = repo_parts[0] if len(repo_parts) == 2 else ""
+    repo_name = repo_parts[1] if len(repo_parts) == 2 else repo_full
+
     payload = {
         "pr": {
-            "repo": os.getenv("GITHUB_REPOSITORY", "local/vulnstore"),
+            "repo": repo_full,
+            "owner": repo_owner,
+            "repo_name": repo_name,
             "number": pr_number,
             "title": os.getenv("PR_TITLE", "")[:300],
             "body": os.getenv("PR_BODY", "")[:2000],
