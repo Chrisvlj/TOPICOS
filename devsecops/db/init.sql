@@ -60,6 +60,7 @@ SELECT
     critical_high_findings,
     false_positives_filtered,
     ROUND(duration_ms / 1000.0, 2) AS duration_seconds,
+    COALESCE((validated_report->'metrics'->>'estimated_cost_usd')::numeric, 0.0) AS estimated_cost_usd,
     model_used,
     created_at
 FROM pr_review_runs

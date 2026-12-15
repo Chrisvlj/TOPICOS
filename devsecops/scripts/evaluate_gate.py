@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 import time
@@ -194,6 +195,15 @@ def validate_report_schema(report: Any) -> tuple[bool, list[str]]:
             val = metrics.get(key)
             if isinstance(val, bool) or not isinstance(val, int) or val < 0:
                 errors.append(f"metrics.{key} debe ser un entero >= 0.")
+        if "estimated_cost_usd" in metrics:
+            cost = metrics["estimated_cost_usd"]
+            if (
+                isinstance(cost, bool)
+                or not isinstance(cost, (int, float))
+                or not math.isfinite(float(cost))
+                or float(cost) < 0
+            ):
+                errors.append("metrics.estimated_cost_usd debe ser un número >= 0.")
 
     return len(errors) == 0, errors
 
@@ -291,6 +301,7 @@ def build_deterministic_report(
             "critical_high_findings": crit_high,
             "false_positives_filtered": 0,
             "duration_ms": duration_ms,
+            "estimated_cost_usd": 0.0,
         },
         "comment_posted_by_n8n": False,
     }
@@ -595,6 +606,7 @@ def main() -> int:
     crit_high = sum(1 for f in report["findings"] if f["severity"] in ("critical", "high"))
     report["metrics"]["critical_high_findings"] = crit_high
     report["metrics"]["confirmed_findings"] = len(report["findings"])
+    report["metrics"].setdefault("estimated_cost_usd", 0.0)
     report["requires_manual_approval"] = True
     if crit_high > 0:
         report["gate_decision"] = "BLOCK"

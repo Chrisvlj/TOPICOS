@@ -10,49 +10,54 @@
 
 ---
 
-## 1. Estructura exacta de las 5 láminas (límite estricto: 5 diapositivas)
+## 1. Estructura exacta de las 5 láminas (límite estricto: 5 diapositivas · v0.7.0 Swiss International `ikb`)
 
-> **Regla de oro visual:** poco texto por lámina (máximo 4–5 viñetas cortas), letra grande (`>= 18 pt`) y apoyo visual con tus diagramas `.drawio` exportados a PNG desde [app.diagrams.net](https://app.diagrams.net/).
+> **Regla de oro visual:** diseño **Swiss International (`ikb` `#002FA7`)** sobrio en `16:9`, tipografía limpia sin ruido visual, diagramas vectoriales/PNG de 6 carriles sin cruces y respaldo offline en `docs/presentation/index.html`, `Presentacion_Final_DevSecOps_PRs.pdf` y `Presentacion_Final_DevSecOps_PRs.pptx`.
 
-### Lámina 1 — Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA (`0:00 – 0:30` | 30 s)
-- **Subtítulo:** *Cómo acelerar el ciclo de desarrollo con sistemas multiagente sin comprometer la calidad ni el control humano*
-- **Metadatos:** Autor *(editable en PowerPoint)* | Docente: Prof. Regis Rivera | Caso de Estudio: Aplicación Web VulnStore
-- **3 pilares ejecutivos:**
-  - **El Desafío:** La generación asistida de código acelera entregas, pero expone la rama principal a fallos OWASP, credenciales filtradas y librerías vulnerables si la revisión manual es inconsistente.
-  - **La Propuesta:** Flujo híbrido que combina análisis estático determinista con tres agentes especializados de IA para auditar cada cambio, explicar el impacto técnico y proponer código seguro.
-  - **Gobernanza y Alcance:** Cobertura acotada a código, secretos y dependencias con trazabilidad en base de datos, bloqueo preventivo automático y aprobación humana obligatoria.
-- **Principio de diseño:** *"El agente propone, las herramientas verifican y la persona decide."*
+### Lámina 1 — Seguridad automatizada en *Pull Requests* con agentes de IA (`0:00 – 0:30` | 30 s)
+- **Encabezado:** `UTP · FISC · TÓPICOS ESPECIALES II` · `DEVSECOPS · 2026 · 01 / 05`
+- **Kicker:** `PROYECTO FINAL · SISTEMAS MULTIAGENTE + CI/CD`
+- **Título principal (IKB `#002FA7` + campo ASCII):** *Seguridad automatizada en **Pull Requests** con agentes de IA.*
+- **Mensaje central / Principio de diseño:** *Acelerando el desarrollo asistido por IA sobre **VulnStore** sin sacrificar calidad: el agente propone, las herramientas verifican y la persona decide.*
+- **Metadatos:** **Christian Valdespino (`8-1014-2353`)** | **Docente:** Prof. Regis Rivera
 
-### Lámina 2 — Del Diseño Inicial a un Pipeline Híbrido de Seguridad (`0:30 – 1:15` | 45 s)
-- **Comparativa visual sobria (2 colores + neutros, sin cruces de líneas):**
-  - **Arriba (Diseño Inicial):** Flujo lineal centralizado en el orquestador local (*Pull Request → Orquestador Local → Escáneres en Host → Agentes IA + RAG → Revisión Manual*).
-  - **Centro (Arquitectura Final):** Pipeline híbrido (*Pull Request → Escaneo en CI → Túnel HTTPS → Orquestación Multiagente Secuencial en n8n [1. Agente OWASP → 2. Secretos y CVEs → 3. Remediación]* conectado sin cruces a *GitHub MCP*, *RAG OWASP*, *LLM + Skills* y *Auditoría SQL*, con retorno *JSON validado → Quality Gate Fail-Closed → Decisión Humana*).
-- **3 cambios clave y por qué:**
-  1. **Escaneo aislado sobre el diff:** Semgrep solo sobre líneas modificadas, Gitleaks y `pip-audit` en CI eliminaron fallos locales y ruido en código legado.
-  2. **Conectividad híbrida segura:** Túnel cifrado que vincula GitHub con el orquestador local en contenedores sin abrir puertos ni comprar dominio.
-  3. **Datos y contexto unificados:** Una sola instancia PostgreSQL integra el índice vectorial OWASP (`pgvector`) y la auditoría junto con lectura contextual vía GitHub MCP.
+### Lámina 2 — Evolución de la arquitectura del sistema (`0:30 – 1:15` | 45 s)
+- **Encabezado:** `01 · EVOLUCIÓN ARQUITECTÓNICA` · `ORIGINAL VS. FINAL · 02 / 05`
+- **Subtítulo técnico:** `ESCÁNERES A CI · TÚNEL HTTPS · PGVECTOR + MCP`
+- **Comparativa visual full-width apilada (mismo diseño de 6 carriles):**
+  - **Bloque `01 · DISEÑO ORIGINAL ENVIADO` (`images/02-arch-original.png`):** n8n local invocaba directamente los escáneres (`Semgrep`, `Gitleaks`, `npm/pip-audit`) en el host tras recibir el webhook de GitHub.
+  - **Bloque `02 · ARQUITECTURA FINAL ACTUALIZADA` (`images/02-arch-final.png`):** pipeline híbrido *Nube + Docker local* — `1. GitHub (Branch Protection)` → `2. GitHub Actions CI (Checkout SHA-256 + pytest + Semgrep diff-aware + Gitleaks + pip-audit + Quality Gate Fail-Closed)` → `3. Túnel Cloudflare HTTPS y n8n (Docker) + GitHub Remote MCP` → `4. 3 Agentes IA secuenciales (OWASP, Secretos/CVEs, Remediación) con OpenRouter` → `5. Validación JSON Schema + RAG OWASP (pgvector) + Auditoría PostgreSQL` → `6. Decisión Humana (Dictamen formal + Aprobación obligatoria)`.
+- **Pie de diagrama:** *Línea continua: flujo principal · Línea punteada: MCP, RAG OWASP o auditoría | Híbrido · Nube + Docker local.*
 
-### Lámina 3 — Base Técnica: Especificaciones, Datos, Trazabilidad y Pruebas (`1:15 – 2:00` | 45 s)
-- **4 elementos elegidos de la entrega en cuadrícula limpia 2×2:**
-  1. **01 · Especificaciones y Reglas de Negocio (`Specs`):** Documentación formal, política *Fail-Closed* y defensa contra *Prompt Injection* con bloqueo determinista.
-  2. **02 · Modelo de Datos Dual (`Modelo de datos`):** Base transaccional relacional de la tienda (SQLite) más memoria semántica OWASP y bitácora auditable en PostgreSQL.
-  3. **03 · Trazabilidad Humano-Agente y Skills (`Git · Issues · Skills`):** Ramas protegidas, tareas, PRs y commits identificables, 3 archivos *Skills* versionados y dictamen técnico sin ruido visual.
-  4. **04 · Pruebas Unitarias y Automatizadas (`Pruebas y Quality Gate`):** Pruebas unitarias de la aplicación y del validador, escaneo continuo en cada PR y rama principal protegida incluso para administradores.
+### Lámina 3 — Specs, datos, trazabilidad y pruebas (`1:15 – 2:00` | 45 s)
+- **Encabezado:** `02 · ELEMENTOS CLAVE DE LA ENTREGA` · `INGENIERÍA · 03 / 05`
+- **4 tarjetas horizontales (3 neutras + foco único IKB en pruebas/gate):**
+  1. **`01 / SPECS` — Reglas de negocio fail-closed:** Outcome, arquitectura, API y criterios formalizados; diff encapsulado contra *prompt injection* y regla determinista que calcula el bloqueo (`CONTRATO JSON VERIFICADO`).
+  2. **`02 / MODELO DE DATOS` — Esquema dual relacional y vectorial:** SQLite soporta usuarios, catálogo y órdenes de VulnStore; PostgreSQL almacena guías OWASP en `pgvector` y la bitácora de auditoría por PR (`SQLITE + POSTGRESQL PGVECTOR`).
+  3. **`03 / GIT · PRS · SKILLS` — Autoría trazable y roles versionados:** Ramas, Issues, PRs y commits identifican autoría humana o de agente; 3 archivos `SKILL.md` gobiernan cada agente auditor (`HUMANO · AGENTE · 3 SKILLS`).
+  4. **`04 / PRUEBAS Y GATE` *(foco IKB)* — Pruebas unitarias y CI automático:** Suite unitaria de la aplicación y del validador, escaneo automático en cada PR y protección estricta de `main` con aprobación manual (`BRANCH PROTECTION ACTIVA`).
 
-### Lámina 4 — Dirección Humana, Roles de Agentes y Retos Resueltos en Vivo (`2:00 – 2:35` | 35 s)
-- **Izquierda (40 %) — Jefe / Director del Proyecto y Roles Multiagente:**
-  - **Control Humano y Criterio:** Definió problema, alcance acotado, arquitectura inicial, infraestructura híbrida gratuita, credenciales mínimas y estándar visual.
-  - **Roles Definidos por Fase:** Agente de ingeniería en desarrollo + 3 agentes en operación (auditor OWASP + RAG, auditor de secretos/CVEs y proponente de parche seguro).
-- **Derecha (60 %) — 4 decisiones técnicas ante retos reales de integración:**
-  1. **Compatibilidad Git SHA-256 en CI** mediante clonado nativo autenticado y limpieza inmediata de credenciales temporales.
-  2. **Aislamiento del entorno de ejecución en el orquestador** con configuración controlada y comparación criptográfica en tiempo constante.
-  3. **Latencia y límites de tasa bajo inferencia gratuita** estabilizados entre `16 y 58 s` encadenando agentes con reintentos.
-  4. **Contención Fail-Closed frente a código anidado en JSON** impidiendo falsos aprobados hasta validar el objeto directamente.
+### Lámina 4 — Decisiones de ingeniería ante retos reales (`2:00 – 2:35` | 35 s)
+- **Encabezado:** `03 · BITÁCORA DE DESARROLLO CON IA` · `AI DEV LOG · 04 / 05`
+- **Bloque Izquierdo (negro) — Dirección Humana y Roles de Agentes:**
+  - **Director Humano · C. Valdespino:** Alcance, criterio de riesgo y control final (arquitectura gratuita, privilegio mínimo en credenciales, claridad del flujo y estándar ejecutivo de dictámenes sin ruido).
+  - **Roles de Agentes IA:** *Desarrollo* (pipelines CI, contratos, guías OWASP y tests) y *Operación* (auditor OWASP, auditor de secretos/CVEs y proponente de parches).
+- **Columna Derecha — 3 tarjetas numeradas de retos resueltos en vivo:**
+  1. **`01` · Compatibilidad Git SHA-256 y entorno seguro:** clonado nativo en CI con limpieza inmediata de credenciales y migración del orquestador a variables aisladas (`$env`) con validación en tiempo constante.
+  2. **`02` · Latencia y límites de tasa en modelos gratuitos:** encadenar los 3 agentes secuencialmente con reintentos estabilizó la auditoría entre `16 y 58 s` (superando los timeouts de `> 100 s`).
+  3. **`03` · Contención fail-closed ante código dentro de JSON:** cuando bloques de código sugerido rompían el extractor, la política *fail-closed* bloqueó el PR y evitó falsos aprobados hasta validar el objeto estructurado directamente.
 
-### Lámina 5 — Validación en Pull Requests Reales: Detección Semántica sin Ruido (`2:35 – 4:00` | 1 min 25 s)
-- **4 indicadores destacados:** **`100 % (4/4)`** cambios vulnerables contenidos | **`0`** falsos positivos | **`38.2 s`** tiempo promedio | **`0 → 1 Alto`** falla lógica IDOR detectada donde el escáner estático dio cero.
-- **Tabla comparativa sobria de los 5 Pull Requests evaluados:** PR #1 Inyección SQL (`40.0 s`), PR #11 Credenciales Expuestas (`50.3 s`), PR #12 Librería Vulnerable (`57.8 s`), **PR #13 Acceso Indebido IDOR (`26.5 s`, `0 alertas` → `1 Alto` por Agentes + RAG)** y PR #2 Búsqueda Segura (`16.4 s`, `REVISIÓN HUMANA`).
-- **Franja inferior — Paso a Pantalla · Demo en Vivo (~80 s):** `1. Flujo en n8n` · `2. Bloqueo Preventivo` · `3. Control Humano` · `4. Trazabilidad SQL`.
+### Lámina 5 — Resultados verificados y transición a evidencia operativa (`2:35 – 4:00` | 1 min 25 s)
+- **Mitad Izquierda (IKB `#002FA7` + ASCII) — `04 · RESULTADOS VERIFICADOS (05 / 05)`:**
+  - Titular: **`5 PULL REQUESTS AUDITADOS EN VIVO` → "4 de 4 bloqueados. Cero falsos positivos."**
+  - Resumen: Auditoría promedio en **`38.2 s`** frente a 15–30 min manuales, manteniendo control humano total sobre la rama principal.
+  - **3 KPIs destacados:** **`100%`** (`RIESGOS CONTENIDOS`) · **`38.2s`** (`LATENCIA MEDIA`) · **`0→1`** (`IDOR SEMÁNTICO`).
+- **Mitad Derecha (papel) — `EVIDENCIA OPERATIVA` (3 bloques numerados):**
+  1. **`01` · Contención comprobada en 4 categorías de riesgo:** Inyección SQL (`40 s`), credenciales redactadas (`50 s`), librería con CVEs (`58 s`) y acceso indebido IDOR detectado con Semgrep en cero (`26 s`).
+  2. **`02` · Flujo sin fricción bajo aprobación humana:** Cambio seguro con consultas ORM parametrizadas aprueba los controles en `16.4 s` con cero hallazgos, sujeto siempre a revisión manual final.
+  3. **`03` · Trazabilidad completa del ciclo operativo:** Orquestación en n8n con 3 agentes, Skills, RAG OWASP y GitHub MCP, conectada a dictámenes formales en GitHub y métricas en PostgreSQL.
+  - Pie: `CHRISTIAN VALDESPINO · 8-1014-2353 · UTP FISC 2026`.
+  - *(Transición natural a pestañas en vivo al cerrar el punto `03`: n8n → PRs en GitHub → PostgreSQL `v_pr_review_metrics`.)*
 
 ---
 
@@ -67,11 +72,11 @@
 - **`2:00 – 2:35` (Lámina 4):**
   > "En el AI Development Log documento mi rol como director: tomé las decisiones de arquitectura, seguridad y calidad, mientras los agentes ejecutaron la implementación y auditoría. Lo más valioso fueron los fallos reales resueltos: incompatibilidad de Git SHA-256 en Actions, `$env` en n8n v3, timeouts y límites `429` en modelos gratuitos que optimizamos a 16 segundos, y un bug del parser JSON donde la política *fail-closed* demostró que nunca deja pasar un PR si falla la validación."
 - **`2:35 – 4:00` (Lámina 5 + DEMO):**
-  > *(Cambia a las pestañas ya abiertas — 80 segundos exactos)*
+  > *(Antes de iniciar la sesión: asegúrate de tener **Docker Desktop encendido** con el stack levantado y ejecutar `.\devsecops\scripts\sync_tunnel_url.ps1` si el túnel de Cloudflare cambió de URL. Cambia a las pestañas ya abiertas — 80 segundos exactos)*
   1. *(15 s)* En **n8n (`localhost:5678`)**: señala las 4 zonas de color: recepción + `X-Webhook-Secret` + carga de `SKILL.md`, los 3 agentes secuenciales con RAG `pgvector` y GitHub MCP, validación JSON + PostgreSQL y respuesta al Quality Gate.
-  2. *(25 s)* En **GitHub PR #1 (`test/sql-injection`)**: muestra el template empresarial, el comentario estructurado sin emojis detectando SQLi en `app/routes/store.py:14-15` con remediación ORM, y al final el botón **Merge bloqueado** (Quality Gate fallido + Branch Protection).
+  2. *(25 s)* En **GitHub PR #1 (`test/sql-injection`) y PR #13 (`test/idor`)** *(ejemplos principales en formato empresarial sin emojis)*: muestra el comentario estructurado detectando SQLi en `app/routes/store.py:14-15` con remediación ORM y el hallazgo semántico IDOR en `app/routes/orders.py:45` (donde Semgrep dio `0`), más el botón **Merge bloqueado** (Quality Gate fallido + Branch Protection).
   3. *(20 s)* En **GitHub PR #2 (`test/safe-query`)**: muestra ambos checks en verde (`16.43 s`, `0` hallazgos) y señala que aun en verde GitHub exige **aprobación manual** (`Review required`).
-  4. *(20 s)* En **PowerShell**: muestra la salida de `SELECT * FROM v_pr_review_metrics;` en PostgreSQL como evidencia trazable.
+  4. *(20 s)* En **PowerShell**: muestra la salida de `SELECT * FROM v_pr_review_metrics;` en PostgreSQL como evidencia trazable (incluyendo latencia y `estimated_cost_usd`).
   > "Con esto cerramos el ciclo con revisiones en segundos, cero vulnerabilidades críticas integradas sin aprobación humana y trazabilidad completa. Quedo atento a sus preguntas."
 
 ---
@@ -113,6 +118,7 @@ Antes de salir hacia la UTP el 16 de diciembre:
 - [x] **Nombre y cédula completados (`Christian Valdespino · 8-1014-2353`):** integrados en la Lámina 1, Lámina 4, Lámina 5, `README.md`, `specs/outcome.md` y `specs/ai-log.md`.
 - [x] **Presentación definitiva de 5 láminas consolidada (Swiss International `ikb`):** disponible en `docs/presentation/index.html` (con Modo Presentador `P` y `motion.min.js` offline), `docs/presentation/Presentacion_Final_DevSecOps_PRs.pdf` y `docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx`.
 - [x] **Benchmark en vivo completado (5/5 PRs):** PR #1, #11, #12, #13 y #2 verificados en GitHub y registrados en PostgreSQL (`v_pr_review_metrics`).
+- [ ] **Preparación previa a la demo en vivo:** encender **Docker Desktop**, verificar que los contenedores de `docker-compose.devsecops.yml` estén saludables (`n8n`, `postgres`, `tunnel`) y ejecutar `.\devsecops\scripts\sync_tunnel_url.ps1` para sincronizar la URL del túnel en GitHub Actions; dejar listas las pestañas de **n8n**, **PR #1** y **PR #13** (ejemplos principales en formato empresarial sin emojis), **PR #2** (control seguro con `Review required`) y terminal con `SELECT * FROM v_pr_review_metrics;`.
 - [ ] **Acceso al repositorio `Chrisvlj/TOPICOS`:** actualmente es privado; antes de las 5:30 PM del 16 de diciembre, agrega al Prof. Regis Rivera como colaborador (o hazlo público tras rotar tus credenciales de prueba).
 - [ ] **Rotar tus credenciales de prueba** (clave de OpenRouter y PAT de GitHub usados durante las pruebas) y actualizarlas en `.env.devsecops` / n8n si decides hacer el repo público.
 - [ ] **Ensayar con cronómetro** para cerrar en **3:45 – 4:00 min** exactos.

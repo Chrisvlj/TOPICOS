@@ -2,6 +2,18 @@
 
 Todos los cambios relevantes de este proyecto se documentan siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.7.1] - 2026-12-15
+### Seguridad y Trazabilidad
+- **Endurecimiento *fail-closed* del webhook en n8n (`devsecops/workflows/pr-security-review.n8n.json`):** el nodo `Autenticar y Cargar Skills` ahora exige `Boolean(expectedSecret) && safeEqual(expectedSecret, receivedSecret)`, rechazando con `HTTP 401` si `DEVSECOPS_WEBHOOK_SECRET` no está configurado.
+- **Sanitización contra *prompt injection* en n8n:** agregada `sanitizeUntrusted()` para neutralizar cualquier etiqueta `<UNTRUSTED_PR_DATA>` o `</UNTRUSTED_PR_DATA>` (case-insensitive) en `title`, `changed_files`, `diff`, `requirements_txt` y el payload serializado antes de construir los prompts de los Agentes 1 y 2.
+- **Trazabilidad de costo por ejecución (`estimated_cost_usd`):** registrada en `validated_report.metrics.estimated_cost_usd` (`$0.00` en modelos `:free` o valor configurable vía `DEVSECOPS_ESTIMATED_COST_USD`), documentada en `devsecops/schemas/review_output.schema.json`, validada en `devsecops/scripts/evaluate_gate.py` (con prueba unitaria en `tests/test_evaluate_gate.py`) y proyectada en `v_pr_review_metrics` (`devsecops/db/init.sql`) sin alterar columnas de `pr_review_runs`.
+- **Especificaciones actualizadas (`specs/data-model.md`, `specs/business-rules.md`, `specs/api.md`):** documentados el endurecimiento *fail-closed*, la sanitización de delimitadores, la trazabilidad de costo y la separación por principio de privilegio mínimo entre GitHub Remote MCP (solo lectura contextual en Agentes 1 y 2) y la publicación de comentarios en PRs desde GitHub Actions (`actions/github-script`).
+
+### Corregido
+- Ocultos controles interactivos (`#hint`, `#nav`, overlays) en `@media print` dentro de `docs/presentation/index.html` y regenerado `docs/presentation/Presentacion_Final_DevSecOps_PRs.pdf` con 5 páginas `16:9` limpias sin elementos de UI del navegador.
+- Sincronizado `docs/PRESENTACION_5_LAMINAS.md` con el contenido definitivo v0.7.0 (autor `Christian Valdespino · 8-1014-2353`, 3 tarjetas en Lámina 4, 3 bloques + KPIs en Lámina 5, PR `#1` y PR `#13` como ejemplos principales en formato empresarial y recordatorio de Docker Desktop + `sync_tunnel_url.ps1`).
+- Corregidos los cuerpos Markdown de los Issues `#3`–`#9` (secuencias escapadas por PowerShell), la cuenta de pruebas en la descripción de PR `#14` (`19 pruebas unitarias`) y sincronizado `origin/main` tras el merge de PR `#14` (cierre automático de Issue `#10`) preservando Branch Protection.
+
 ## [0.7.0] - 2026-12-15
 ### Agregado
 - Presentación final oficial de **5 láminas `16:9`** en estilo **Swiss International (`ikb` `#002FA7`)** construida con `guizang-ppt-skill` y consolidada en `docs/presentation/`:
@@ -15,12 +27,12 @@ Todos los cambios relevantes de este proyecto se documentan siguiendo el formato
 
 ## [0.6.0] - 2026-12-15
 ### Agregado
-- Benchmark completo en vivo cubriendo los 3 tipos de hallazgo + caso lógico puro + control negativo (todos con `schema_valid = true` y comentario empresarial sin emojis):
+- Benchmark completo en vivo cubriendo los 3 tipos de hallazgo + caso lógico puro + control negativo (todos con `schema_valid = true`; PR `#1`, `#11`, `#12`, `#13` y `#14` con el formato empresarial sin emojis, mientras PR `#2` conservó el comentario previo a `edb8fea` para preservar su corrida verificada de `16.43 s` en el benchmark):
   - **PR #1 (`test/sql-injection`, V01):** `BLOCK` (`39.96 s`, `CRITICAL` OWASP A03).
   - **PR #11 (`test/exposed-secret`, V05):** `BLOCK` (`50.26 s`, Gitleaks redactado `AKIA****1X` + 2ª clave detectada por Agente Secretos, OWASP A02).
   - **PR #12 (`test/vulnerable-dependency`, V06):** `BLOCK` (`57.77 s`, `pip-audit` detecta 3 CVEs en `requests==2.31.0`, OWASP A06).
   - **PR #13 (`test/idor`, V03):** `BLOCK` (`26.48 s`, Semgrep `0` → Agente OWASP + RAG detecta IDOR semántico en `app/routes/orders.py:45`, OWASP A01).
-  - **PR #2 (`test/safe-query`, N01):** `PASS_WITH_MANUAL_APPROVAL` (`16.43 s`, `0` hallazgos, `0` FP).
+  - **PR #2 (`test/safe-query`, N01):** `PASS_WITH_MANUAL_APPROVAL` (`16.43 s`, `0` hallazgos, `0` FP; conservó el comentario previo a `edb8fea` para no sobrescribir su corrida verificada en el benchmark).
 - Actualización de métricas reales en `specs/outcome.md`, `specs/acceptance-criteria.md`, `vulnerabilities/manifest.json` y `docs/PRESENTACION_5_LAMINAS.md` (cierre de Issue `#9`).
 
 ## [0.5.0] - 2026-12-14

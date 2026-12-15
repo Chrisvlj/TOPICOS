@@ -5,7 +5,8 @@
 ### Endpoint
 - **Método y ruta:** `POST /webhook/pr-security-review`
 - **URL pública actual (Cloudflare Quick Tunnel):** `https://<subdominio>.trycloudflare.com/webhook/pr-security-review`
-- **Autenticación:** Header obligatorio `X-Webhook-Secret: <DEVSECOPS_WEBHOOK_SECRET>`
+- **Autenticación (*fail-closed*):** Header obligatorio `X-Webhook-Secret: <DEVSECOPS_WEBHOOK_SECRET>`, validado en tiempo constante. Si `DEVSECOPS_WEBHOOK_SECRET` falta o está vacío en el entorno de n8n, el webhook rechaza la petición con `HTTP 401` (`Boolean(expectedSecret) && safeEqual(...)`).
+- **Sanitización contra *prompt injection*:** Antes de construir los prompts de los Agentes 1 y 2, `sanitizeUntrusted()` neutraliza cualquier etiqueta `<UNTRUSTED_PR_DATA>` o `</UNTRUSTED_PR_DATA>` (case-insensitive) en `title`, `changed_files`, `diff`, `requirements_txt` y el bloque JSON serializado.
 
 ### Payload de entrada (`application/json`)
 
@@ -80,22 +81,25 @@
     "confirmed_findings": 1,
     "critical_high_findings": 1,
     "false_positives_filtered": 0,
-    "duration_ms": 27400
+    "duration_ms": 27400,
+    "estimated_cost_usd": 0.0
   },
   "comment_posted_by_n8n": false
 }
 ```
 
-- **`401 Unauthorized`:** `{ "error": "Unauthorized: invalid X-Webhook-Secret" }` cuando el secreto no coincide.
+- **Trazabilidad de costo:** `metrics.estimated_cost_usd` registra un valor numérico `>= 0` (`$0.00` automáticamente para modelos `:free`, o el costo configurado en `DEVSECOPS_ESTIMATED_COST_USD` para modelos de pago), almacenado en `pr_review_runs.validated_report` y expuesto en la vista `v_pr_review_metrics`.
+- **`401 Unauthorized`:** `{ "error": "Unauthorized: invalid X-Webhook-Secret" }` cuando el secreto no está configurado o no coincide.
 
 ---
 
-## 2. Integración MCP (n8n → GitHub Remote MCP)
+## 2. Integración MCP (n8n → GitHub Remote MCP) y Separación de Escritura
 
 - **Endpoint:** `https://api.githubcopilot.com/mcp/`
 - **Transporte:** Streamable HTTP (`httpStreamable` en `@n8n/n8n-nodes-langchain.mcpClientTool`)
 - **Autenticación:** `Authorization: Bearer <GITHUB_FINE_GRAINED_PAT>`
-- **Uso por los agentes:** inspección de contexto completo de archivos del repositorio (`get_file_contents`, listado de archivos/PR) durante el análisis de `Agente OWASP` y `Agente Secretos y Dependencias`.
+- **Uso por los agentes (solo lectura contextual):** inspección de contexto completo de archivos del repositorio (`get_file_contents`, listado de archivos/PR) durante el análisis de `Agente OWASP` y `Agente Secretos y Dependencias` con permisos mínimos (`Contents: Read`, `Metadata: Read`, `Pull requests: Read`).
+- **Publicación de comentarios en el PR (privilegio mínimo):** por separación de responsabilidades, n8n mantiene `DEVSECOPS_POST_COMMENT_FROM_N8N=false` por defecto y retorna el reporte validado a GitHub Actions; el job `security-quality-gate` publica o actualiza el comentario oficial en el PR mediante `actions/github-script` usando el `GITHUB_TOKEN` efímero del workflow (`pull-requests: write`), evitando otorgar permisos de escritura al PAT almacenado en n8n.
 
 ---
 

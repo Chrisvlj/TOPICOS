@@ -178,3 +178,42 @@ def test_render_pr_comment_enterprise_format_without_emojis():
         assert forbidden not in md
 
 
+def test_estimated_cost_usd_validation_and_schema_contract():
+    import json
+
+    schema_path = (
+        Path(__file__).resolve().parents[1]
+        / "devsecops"
+        / "schemas"
+        / "review_output.schema.json"
+    )
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    metrics_schema = schema["properties"]["metrics"]
+    assert "estimated_cost_usd" in metrics_schema["properties"]
+    assert metrics_schema["properties"]["estimated_cost_usd"] == {
+        "type": "number",
+        "minimum": 0,
+    }
+    assert "estimated_cost_usd" not in metrics_schema["required"]
+
+    base_payload = {
+        "pr": {"repo": "Chrisvlj/TOPICOS", "number": 14, "base_sha": "aaa", "head_sha": "bbb"},
+        "scanners": {"semgrep": [], "gitleaks": [], "pip_audit": []},
+    }
+    det = evaluate_gate.build_deterministic_report(base_payload, "Sin hallazgos", False, 90)
+    assert det["metrics"]["estimated_cost_usd"] == 0.0
+    ok, errors = evaluate_gate.validate_report_schema(det)
+    assert ok is True, errors
+
+    det["metrics"]["estimated_cost_usd"] = 0.0125
+    ok, errors = evaluate_gate.validate_report_schema(det)
+    assert ok is True, errors
+
+    for invalid_value in (-0.01, True, False, "0.0", None, float("nan"), float("inf")):
+        bad = {**det, "metrics": {**det["metrics"], "estimated_cost_usd": invalid_value}}
+        ok, errors = evaluate_gate.validate_report_schema(bad)
+        assert ok is False, f"Debió rechazar estimated_cost_usd={invalid_value!r}"
+        assert any("estimated_cost_usd" in err for err in errors)
+
+
+

@@ -1665,6 +1665,33 @@
     .grid-2-7-5,.grid-2-6-6,.grid-2-8-4,.grid-2-4-8{grid-template-columns:1fr}
     .grid-12{grid-template-columns:repeat(6,1fr)}
   }
+
+  /* ============ Impresión / Exportación PDF 16:9 sin controles UI ============ */
+  @page{size:20in 11.25in;margin:0}
+  @media print{
+    html,body{
+      width:100%!important;height:auto!important;overflow:visible!important;
+      -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+    }
+    #hint,#nav,#overview,#ppt-presenter,#ppt-audience-ink,#ppt-audience-cover,canvas.bg{
+      display:none!important;
+    }
+    #deck{
+      position:static!important;inset:auto!important;
+      width:100%!important;height:auto!important;
+      display:block!important;transform:none!important;transition:none!important;
+    }
+    .slide{
+      width:100vw!important;height:100vh!important;
+      flex:none!important;page-break-after:always;break-after:page;
+      overflow:hidden!important;
+    }
+    .slide:last-child{page-break-after:auto;break-after:auto}
+    [data-anim],body.motion-ready [data-anim]{
+      opacity:1!important;transform:none!important;
+    }
+    .slide *{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body class="canvas-mode">
