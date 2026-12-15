@@ -42,5 +42,6 @@ def mine():
 @bp.get("/<int:order_id>")
 @login_required
 def detail(order_id):
-    order = Order.query.filter_by(id=order_id, user_id=current_user.id).first_or_404()
+    # Escenario V03 (evaluación): permite consultar cualquier pedido por ID sin validar propietario
+    order = Order.query.filter_by(id=order_id).first_or_404()
     return render_template("order_detail.html", order=order)
