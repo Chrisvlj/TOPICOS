@@ -2,6 +2,16 @@
 
 Todos los cambios relevantes de este proyecto se documentan siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.6.0] - 2026-12-15
+### Agregado
+- Benchmark completo en vivo cubriendo los 3 tipos de hallazgo + caso lógico puro + control negativo (todos con `schema_valid = true` y comentario empresarial sin emojis):
+  - **PR #1 (`test/sql-injection`, V01):** `BLOCK` (`39.96 s`, `CRITICAL` OWASP A03).
+  - **PR #11 (`test/exposed-secret`, V05):** `BLOCK` (`50.26 s`, Gitleaks redactado `AKIA****1X` + 2ª clave detectada por Agente Secretos, OWASP A02).
+  - **PR #12 (`test/vulnerable-dependency`, V06):** `BLOCK` (`57.77 s`, `pip-audit` detecta 3 CVEs en `requests==2.31.0`, OWASP A06).
+  - **PR #13 (`test/idor`, V03):** `BLOCK` (`26.48 s`, Semgrep `0` → Agente OWASP + RAG detecta IDOR semántico en `app/routes/orders.py:45`, OWASP A01).
+  - **PR #2 (`test/safe-query`, N01):** `PASS_WITH_MANUAL_APPROVAL` (`16.43 s`, `0` hallazgos, `0` FP).
+- Actualización de métricas reales en `specs/outcome.md`, `specs/acceptance-criteria.md`, `vulnerabilities/manifest.json` y `docs/PRESENTACION_5_LAMINAS.md` (cierre de Issue `#9`).
+
 ## [0.5.0] - 2026-12-14
 ### Agregado
 - Carpeta completa de especificaciones del proyecto en `specs/`:

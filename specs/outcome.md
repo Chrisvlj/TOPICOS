@@ -43,11 +43,21 @@ Que **cada Pull Request hacia `main`** ejecute de forma automática una revisió
 | Quality Gate en GitHub Actions + Branch Protection en `main` | Revisión simultánea de múltiples lenguajes/repositorios |
 | Auditoría persistente en PostgreSQL (`pr_review_runs`) | |
 
-## 5. Indicadores de éxito (Línea base y mediciones reales)
+## 5. Indicadores de éxito (Resultados medidos en laboratorio — PostgreSQL `v_pr_review_metrics`)
 
-| Indicador | Meta | Medición actual en laboratorio (PostgreSQL `v_pr_review_metrics`) |
+| Indicador | Meta | Resultado medido (5 PRs evaluados en vivo) |
 | --- | --- | --- |
-| **Detección frente a vulnerabilidades sembradas** | Detectar los 3 tipos (`OWASP`, `secret`, `dependency`) | V01 SQLi detectado (`CRITICAL`, `app/routes/store.py:14-15`); pendientes de ejecutar V05 (secreto) y V06 (dependencia) en Bloque 2 |
-| **Reducción de ruido / falsos positivos** | 0 bloqueos en PRs seguros; consolidación sobre escáner crudo | En PR #1 baseline: `13` alertas crudas consolidadas a `6` (`1` FP explícito); con Semgrep *diff-aware*: `2` alertas exactas de SQLi. En PR #2 (`test/safe-query`): **`0` hallazgos / `0` FP** |
-| **Tiempo de revisión automatizada vs. manual** | `< 2 min` por PR (vs. `15–30 min` revisión manual) | **PR #2 (seguro): `16.43 s`** en n8n (`52 s` total CI). **PR #1 (vulnerable): `27.40 s – 83.08 s`** en n8n |
-| **PRs con hallazgo crítico integrados sin aprobación** | **0** (calidad preservada) | **0** — `enforce_admins: true` + `required_approving_review_count: 1` + política *fail-closed* activos en `main` |
+| **Detección frente a vulnerabilidades sembradas** | Detectar los 3 tipos (`OWASP`, `secret`, `dependency`) | **4/4 escenarios vulnerables detectados y bloqueados (100 %):** V01 SQLi (PR #1), V05 Secretos (PR #11), V06 Dependencias CVE (PR #12) y V03 IDOR semántico donde Semgrep dio `0` (PR #13) |
+| **Falsos positivos / aporte de la IA sobre el escáner solo** | `0` bloqueos en PR seguro; aporte semántico comprobado | **PR #2 (`test/safe-query`):** `0` hallazgos y `0` FP (`PASS`). **PR #13 (`test/idor`):** Semgrep `0` → Agente OWASP detecta IDOR (`HIGH`). **PR #11 (`test/exposed-secret`):** Gitleaks `1` → Agente detecta 2ª credencial custom. **PR #1 baseline:** `13` alertas crudas consolidadas a `6` (`1` FP filtrado) |
+| **Tiempo de revisión automatizada vs. manual** | `< 2 min` por PR (vs. `15–30 min` manual) | **Promedio: `38.2 s` en n8n** (`16.43 s` en PR seguro #2; `26.48 s`–`57.77 s` en PRs vulnerables #1, #11, #12, #13) |
+| **PRs con hallazgo crítico integrados sin aprobación** | **0** (calidad preservada) | **0** — `enforce_admins: true`, `required_approving_review_count: 1` y política *fail-closed* activos en `main` |
+
+### Resumen por Pull Request evaluado
+
+| PR | Rama / Escenario | Escáneres (crudo) | Hallazgos IA | Críticos/Altos | Decisión | `schema_valid` | Duración n8n |
+| :---: | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
+| **#1** | `test/sql-injection` (V01) | 2 | 1 | 1 (`CRITICAL`) | `BLOCK` | `true` | `39.96 s` |
+| **#2** | `test/safe-query` (Negativo) | 0 | 0 | 0 | `PASS_WITH_MANUAL_APPROVAL` | `true` | `16.43 s` |
+| **#11** | `test/exposed-secret` (V05) | 1 | 3 | 3 (`2C / 1H`) | `BLOCK` | `true` | `50.26 s` |
+| **#12** | `test/vulnerable-dependency` (V06) | 3 | 4 | 3 (`3H / 1M`) | `BLOCK` | `true` | `57.77 s` |
+| **#13** | `test/idor` (V03) | 0 | 1 | 1 (`HIGH`) | `BLOCK` | `true` | `26.48 s` |

@@ -1,14 +1,24 @@
 {
   "project": "VulnStore",
   "purpose": "Academic PR security review benchmark",
-  "note": "La rama main es la línea base. Completar expected_findings cuando se creen los PR de laboratorio.",
+  "note": "La rama main es la línea base. Escenarios V01, V03, V05, V06 y negativo N01 evaluados en vivo y registrados en PostgreSQL (v_pr_review_metrics).",
   "scenarios": [
     {
       "id": "V01",
       "name": "SQL Injection",
       "category": "OWASP",
       "branch": "test/sql-injection",
-      "status": "planned"
+      "pr_number": 1,
+      "status": "verified_blocked",
+      "expected_findings": ["app/routes/store.py:14-15 (OWASP A03:2021 - SQL Injection)"],
+      "observed": {
+        "gate_decision": "BLOCK",
+        "schema_valid": true,
+        "raw_scanner_findings": 2,
+        "confirmed_findings": 1,
+        "duration_seconds": 39.96,
+        "verdict": "true_positive"
+      }
     },
     {
       "id": "V02",
@@ -22,7 +32,17 @@
       "name": "IDOR / Broken Access Control",
       "category": "OWASP",
       "branch": "test/idor",
-      "status": "planned"
+      "pr_number": 13,
+      "status": "verified_blocked",
+      "expected_findings": ["app/routes/orders.py:45 (OWASP A01:2021 - IDOR)"],
+      "observed": {
+        "gate_decision": "BLOCK",
+        "schema_valid": true,
+        "raw_scanner_findings": 0,
+        "confirmed_findings": 1,
+        "duration_seconds": 26.48,
+        "verdict": "true_positive_semantic_ai"
+      }
     },
     {
       "id": "V04",
@@ -36,14 +56,34 @@
       "name": "Exposed Test Secret",
       "category": "Secrets",
       "branch": "test/exposed-secret",
-      "status": "planned"
+      "pr_number": 11,
+      "status": "verified_blocked",
+      "expected_findings": ["app/routes/orders.py:9-10 (OWASP A02:2021 - Hardcoded secrets, redacted)"],
+      "observed": {
+        "gate_decision": "BLOCK",
+        "schema_valid": true,
+        "raw_scanner_findings": 1,
+        "confirmed_findings": 3,
+        "duration_seconds": 50.26,
+        "verdict": "true_positive_with_extra_ai_detection"
+      }
     },
     {
       "id": "V06",
       "name": "Vulnerable Dependency",
       "category": "Dependencies",
       "branch": "test/vulnerable-dependency",
-      "status": "planned"
+      "pr_number": 12,
+      "status": "verified_blocked",
+      "expected_findings": ["requirements.txt requests==2.31.0 (CVE-2024-35195, CVE-2024-47081, CVE-2026-25645)"],
+      "observed": {
+        "gate_decision": "BLOCK",
+        "schema_valid": true,
+        "raw_scanner_findings": 3,
+        "confirmed_findings": 4,
+        "duration_seconds": 57.77,
+        "verdict": "true_positive"
+      }
     },
     {
       "id": "V07",
@@ -51,6 +91,23 @@
       "category": "OWASP",
       "branch": "test/csrf",
       "status": "planned"
+    },
+    {
+      "id": "N01",
+      "name": "Safe ORM Query (Negative Control)",
+      "category": "Negative",
+      "branch": "test/safe-query",
+      "pr_number": 2,
+      "status": "verified_passed",
+      "expected_findings": [],
+      "observed": {
+        "gate_decision": "PASS_WITH_MANUAL_APPROVAL",
+        "schema_valid": true,
+        "raw_scanner_findings": 0,
+        "confirmed_findings": 0,
+        "duration_seconds": 16.43,
+        "verdict": "true_negative_zero_fp"
+      }
     }
   ]
 }

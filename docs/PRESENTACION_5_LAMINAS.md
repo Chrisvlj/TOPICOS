@@ -36,9 +36,10 @@
   1. **Specs y Reglas de Negocio (`specs/`):** `outcome`, `architecture`, `business-rules` (política *fail-closed*, defensa `<UNTRUSTED_PR_DATA>` contra *prompt injection*), `api` y `acceptance-criteria`.
   2. **Modelo de Datos (`specs/data-model.md`):** SQLite `VulnStore` (5 tablas: `user`, `product`, `order`, `order_item`, `comment`) + PostgreSQL `pgvector` (`owasp_rag_documents`, `pr_review_runs`, vista `v_pr_review_metrics`).
   3. **Skills, Issues, PRs y Commits Identificables:** 3 `SKILL.md` versionados como código + etiquetas `author:human` / `author:agent` / `author:human+agent` + `Co-authored-by` + template empresarial de PR y comentario sin emojis.
-  4. **Pruebas Automatizadas y Métricas Reales:** `pytest` + Semgrep + Gitleaks + `pip-audit` + Branch Protection (`enforce_admins: true`).
-     - PR #2 (`test/safe-query`): **PASS en `16.43 s`**, `0` hallazgos, `0` falsos positivos.
-     - PR #1 (`test/sql-injection`): **BLOCK**, SQLi `CRITICAL` detectado, **`0` PRs críticos integrados**.
+  4. **Pruebas Automatizadas y Métricas Reales (`5/5` PRs verificados, `schema_valid = true`):**
+     - **4/4 vulnerables bloqueados (`BLOCK`):** PR #1 SQLi (`39.96 s`), PR #11 Secretos (`50.26 s`, redactado `AKIA****1X`), PR #12 Dependencias (`57.77 s`, 3 CVEs en `requests==2.31.0`), **PR #13 IDOR (`26.48 s`, Semgrep `0` → detectado semánticamente por Agente OWASP + RAG)**.
+     - **1/1 seguro aprobado (`PASS_WITH_MANUAL_APPROVAL`):** PR #2 `test/safe-query` (`16.43 s`, `0` hallazgos, `0` falsos positivos).
+     - **0 PRs críticos integrados sin aprobación** (`enforce_admins: true`).
 
 ### Lámina 4 — AI Development Log (`2:00 – 2:35` | 35 s)
 *(Cumple explícitamente: "AI Development Log")*
@@ -52,11 +53,11 @@
   4. **Bloques ```` ```python ````** dentro del JSON de remediación → *fail-closed* mantuvo bloqueado el PR hasta corregir el parser.
 
 ### Lámina 5 — Indicadores de Éxito y DEMO en Vivo (`2:35 – 4:00` | 1 min 25 s)
-- **Parte superior:** tabla breve de resultados (Tiempo: `16–27 s` vs. `15–30 min` manual | Falsos positivos en PR seguro: `0` | PRs críticos integrados sin aprobación: `0`).
+- **Parte superior:** tabla de resultados reales (`5 PRs`: **4/4 vulnerables bloqueados**, **1/1 seguro con 0 FP**, **PR #13 IDOR detectado con Semgrep = 0**, tiempo promedio **`38.2 s`** vs. `15–30 min` manual, **`0`** críticos integrados).
 - **Parte inferior:** **"Pasamos a la DEMO en vivo"** con los 4 puntos que mostrarás en pantalla:
   1. Workflow ordenado en n8n (3 agentes + Skills + RAG `pgvector` + GitHub MCP).
-  2. PR #1 vulnerable (`test/sql-injection`) bloqueado por Quality Gate y Branch Protection.
-  3. PR #2 seguro (`test/safe-query`) en verde pero esperando aprobación humana.
+  2. PRs vulnerables bloqueados (**PR #1 SQLi**, **PR #11 Secretos redactado**, **PR #12 Dependencias CVE** y **PR #13 IDOR semántico**) con comentario empresarial sin emojis y botón de merge bloqueado.
+  3. PR #2 seguro (`test/safe-query`) en verde (`16.43 s`, `0` hallazgos) pero esperando aprobación humana.
   4. Registro auditable en PostgreSQL (`SELECT * FROM v_pr_review_metrics;`).
 
 ---
