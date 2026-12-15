@@ -1,155 +1,84 @@
-# VulnStore
+# VulnStore — Revisión Automatizada de Seguridad en Pull Requests con Agentes de IA
 
-VulnStore es una aplicación web de comercio electrónico desarrollada con Flask, SQLAlchemy y SQLite. El backend y el frontend se integran en un único servicio: las vistas se renderizan en el servidor mediante Jinja2 y los recursos estáticos se sirven desde la misma aplicación.
+**Proyecto Final — Tópicos Especiales II (U.T.P. – F.I.S.C., `1GS-241 II 2026`)**  
+**Docente:** Prof. Regis Rivera  
+**Principio de diseño:** *el agente propone, las herramientas verifican y la persona decide.*
 
-## Funcionalidades
+---
 
-- Catálogo de productos con búsqueda.
-- Ficha de producto con galería de dos vistas.
-- Registro, inicio y cierre de sesión.
-- Carrito de compra y confirmación de pedidos.
-- Historial y detalle de pedidos por usuario.
-- Comentarios en las fichas de producto.
-- Panel administrativo para crear productos, consultar inventario y revisar pedidos.
-- Control de acceso por rol de usuario.
-- Protección CSRF en formularios.
-- Contraseñas almacenadas con hash.
-- Interfaz responsive con recursos locales.
+## Descripción del proyecto
 
-## Tecnologías
+Este repositorio implementa un flujo DevSecOps automatizado que revisa cada **Pull Request** hacia `main` sobre la aplicación web de laboratorio **VulnStore** (Python / Flask / SQLAlchemy / SQLite / Jinja2) para detectar:
+1. **Vulnerabilidades OWASP** (SQL Injection, XSS, IDOR, autenticación débil, CSRF).
+2. **Secretos y credenciales expuestas** en el código o historial del PR.
+3. **Dependencias Python vulnerables** (`requirements.txt`).
 
-- Python 3.10 o superior.
-- Flask, Flask-SQLAlchemy, Flask-Login y Flask-WTF.
-- SQLite como base de datos.
-- Jinja2, HTML y CSS para la interfaz.
-- Gunicorn como servidor WSGI en los contenedores.
+El flujo combina **escáneres deterministas sin IA** (**Semgrep** *diff-aware*, **Gitleaks** y **`pip-audit`** en GitHub Actions) con **3 agentes especializados en n8n** —cada uno gobernado por su propio `SKILL.md`—, apoyados en **RAG sobre guías OWASP** (`PostgreSQL 16 + pgvector`) y **GitHub Remote MCP** (`https://api.githubcopilot.com/mcp/`). La salida se valida contra un **JSON Schema estricto** bajo política *fail-closed*, queda auditada en PostgreSQL y **bloquea el merge** en GitHub hasta corregir los hallazgos críticos/altos y contar con **aprobación manual humana**.
 
-## Requisitos
+---
 
-Para ejecutar la aplicación se necesita una de las siguientes opciones:
+## Mapa de entregables y documentación
 
-- Docker con el plugin Compose v2.
-- Podman con `podman compose` o `podman-compose`.
-- Python 3.10 o superior para una ejecución local sin contenedores.
-
-El puerto predeterminado es `5000`. Puede cambiarse mediante la variable `APP_PORT`.
-
-## Variables de entorno
-
-El archivo `.env.example` contiene los valores de referencia:
-
-| Variable | Descripción |
+| Entregable | Ubicación en el repositorio |
 | --- | --- |
-| `SECRET_KEY` | Clave utilizada por Flask para firmar sesiones y formularios. |
-| `DATABASE_URL` | Dirección de la base de datos SQLite. |
-| `APP_PORT` | Puerto publicado por Docker Compose o Podman Compose. |
-| `SEED_DEMO` | Activa o desactiva la carga inicial de datos en contenedores. |
+| **Specs — Outcome e indicadores** | [specs/outcome.md](specs/outcome.md) |
+| **Specs — Arquitectura (original vs. final)** | [specs/architecture.md](specs/architecture.md) |
+| **Specs — Reglas de negocio y seguridad** | [specs/business-rules.md](specs/business-rules.md) |
+| **Specs — Contratos API y MCP** | [specs/api.md](specs/api.md) |
+| **Specs — Criterios de aceptación** | [specs/acceptance-criteria.md](specs/acceptance-criteria.md) |
+| **Modelo de datos (ER SQLite + PostgreSQL)** | [specs/data-model.md](specs/data-model.md) |
+| **AI Development Log** | [specs/ai-log.md](specs/ai-log.md) |
+| **Diagrama arquitectura original (`.drawio`)** | [docs/diagrams/arquitectura_original.drawio](docs/diagrams/arquitectura_original.drawio) |
+| **Diagrama arquitectura final (`.drawio`)** | [docs/diagrams/arquitectura_final.drawio](docs/diagrams/arquitectura_final.drawio) |
+| **Historial de cambios** | [CHANGELOG.md](CHANGELOG.md) |
+| **Guía de despliegue DevSecOps** | [docs/DEVSECOPS_SETUP.md](docs/DEVSECOPS_SETUP.md) |
+| **Plan de escenarios de PR** | [docs/PR_SCENARIOS.md](docs/PR_SCENARIOS.md) y [vulnerabilities/manifest.json](vulnerabilities/manifest.json) |
+| **Skills de los 3 agentes** | [skills/secure-code-review/SKILL.md](skills/secure-code-review/SKILL.md), [skills/secrets-and-deps/SKILL.md](skills/secrets-and-deps/SKILL.md), [skills/fix-proposal/SKILL.md](skills/fix-proposal/SKILL.md) |
+| **Workflows de n8n** | [pr-security-review.n8n.json](devsecops/workflows/pr-security-review.n8n.json) y [owasp-rag-ingest.n8n.json](devsecops/workflows/owasp-rag-ingest.n8n.json) |
+| **Quality Gate (GitHub Actions)** | [.github/workflows/security-quality-gate.yml](.github/workflows/security-quality-gate.yml) y [evaluate_gate.py](devsecops/scripts/evaluate_gate.py) |
+| **Template empresarial de PR y Comentario** | [.github/pull_request_template.md](.github/pull_request_template.md), [.github/CODEOWNERS](.github/CODEOWNERS) y [pr_review_comment.md](devsecops/templates/pr_review_comment.md) |
+| **Base RAG OWASP y SQL** | [devsecops/rag/owasp/](devsecops/rag/owasp/) y [devsecops/db/init.sql](devsecops/db/init.sql) |
+| **Pruebas unitarias** | [tests/test_smoke.py](tests/test_smoke.py), [tests/test_catalog_media.py](tests/test_catalog_media.py), [tests/test_evaluate_gate.py](tests/test_evaluate_gate.py) |
 
-Para crear el archivo de entorno local:
+---
 
-```bash
-cp .env.example .env
+## Convención de trazabilidad Humano vs. Agente
+
+- **Issues y Pull Requests:** etiquetados con `author:human`, `author:agent` o `author:human+agent`.
+- **Commits:** prefijo explícito (`[Human]`, `[Agent]`, `[Human+Agent]`) y trailer `Co-authored-by:` cuando participa un agente de IA. Ver detalle completo en [specs/ai-log.md](specs/ai-log.md).
+
+---
+
+## Puesta en marcha rápida
+
+### 1. Stack DevSecOps (n8n + PostgreSQL `pgvector` + Cloudflare Quick Tunnel)
+
+```powershell
+Copy-Item .env.devsecops.example .env.devsecops
+docker compose --env-file .env.devsecops -f docker-compose.devsecops.yml up -d
+.\devsecops\scripts\sync_tunnel_url.ps1
 ```
 
-En Windows PowerShell:
+Consulta los pasos detallados de credenciales, importación de workflows e indexación RAG en [docs/DEVSECOPS_SETUP.md](docs/DEVSECOPS_SETUP.md).
 
+Consultar métricas de auditoría en PostgreSQL:
+
+```powershell
+docker compose --env-file .env.devsecops -f docker-compose.devsecops.yml exec postgres psql -U devsecops -d devsecops -c "SELECT * FROM v_pr_review_metrics;"
+```
+
+### 2. Aplicación base `VulnStore` (Docker o local)
+
+**Con Docker:**
 ```powershell
 Copy-Item .env.example .env
-```
-
-## Ejecución con Docker
-
-Iniciar la aplicación en primer plano:
-
-```bash
-docker compose up --build
-```
-
-Iniciar en segundo plano:
-
-```bash
 docker compose up --build -d
 ```
+Disponible en `http://127.0.0.1:5000`.
 
-Consultar los logs:
-
-```bash
-docker compose logs -f web
-```
-
-Detener los contenedores conservando la base de datos:
-
-```bash
-docker compose down
-```
-
-Detener los contenedores y eliminar la base de datos:
-
-```bash
-docker compose down -v
-```
-
-La aplicación queda disponible en:
-
-```text
-http://127.0.0.1:5000
-```
-
-La base de datos se conserva en el volumen definido por Compose. Los datos iniciales se cargan automáticamente al iniciar el contenedor.
-
-## Ejecución con Podman
-
-En Windows y macOS, Podman requiere una máquina virtual. La primera vez:
-
-```bash
-podman machine init
-podman machine start
-```
-
-Iniciar la aplicación:
-
-```bash
-podman compose up --build -d
-```
-
-Si la instalación no incluye el comando `podman compose`, utilizar `podman-compose`:
-
-```bash
-podman-compose up --build -d
-```
-
-Consultar los logs:
-
-```bash
-podman compose logs -f web
-```
-
-Detener los contenedores:
-
-```bash
-podman compose down
-```
-
-Detener los contenedores y eliminar la base de datos:
-
-```bash
-podman compose down -v
-```
-
-La aplicación queda disponible en:
-
-```text
-http://127.0.0.1:5000
-```
-
-## Ejecución local sin Docker ni Podman
-
-### Windows
-
-Desde PowerShell, en la raíz del proyecto:
-
+**Ejecución local sin Docker (Windows PowerShell):**
 ```powershell
-py -3 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
@@ -158,65 +87,18 @@ flask --app run.py seed-demo
 flask --app run.py run --debug
 ```
 
-### Linux y macOS
-
-Desde una terminal, en la raíz del proyecto:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-cp .env.example .env
-flask --app run.py init-db
-flask --app run.py seed-demo
-flask --app run.py run --debug
-```
-
-La aplicación queda disponible en:
-
-```text
-http://127.0.0.1:5000
-```
-
-El comando `init-db` crea las tablas y `seed-demo` carga los productos y las cuentas de ejemplo. Ambos comandos son idempotentes. La base de datos local se almacena en `instance/vulnstore.db`.
-
-Para detener el servidor local, utilizar `Ctrl+C`.
-
-## Cuentas de ejemplo
-
-Las cuentas se crean al ejecutar `seed-demo` o al iniciar los contenedores con `SEED_DEMO=true`.
-
+**Cuentas de ejemplo (`SEED_DEMO=true`):**
 | Rol | Correo | Contraseña |
 | --- | --- | --- |
 | Administrador | `admin@vulnstore.local` | `AdminDemo123!` |
 | Cliente | `cliente@vulnstore.local` | `ClienteDemo123!` |
 
-## Ejecución de pruebas
+### 3. Ejecución de pruebas unitarias
 
-Las pruebas utilizan una base de datos SQLite aislada y no modifican la base de datos local.
-
-### Docker
-
-```bash
+```powershell
+# Con Docker
 docker compose --profile test run --rm --build tests
-```
 
-### Podman
-
-```bash
-podman compose --profile test run --rm --build tests
-```
-
-Si se utiliza `podman-compose`:
-
-```bash
-podman-compose --profile test run --rm --build tests
-```
-
-### Ejecución local
-
-Con el entorno virtual activado:
-
-```bash
-python -m pytest
+# Local (con .venv activado)
+python -m pytest -q
 ```

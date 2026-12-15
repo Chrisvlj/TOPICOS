@@ -1,0 +1,53 @@
+# Historial de Cambios (CHANGELOG)
+
+Todos los cambios relevantes de este proyecto se documentan siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## [0.5.0] - 2026-12-14
+### Agregado
+- Carpeta completa de especificaciones del proyecto en `specs/`:
+  - `specs/outcome.md` (problema, resultado esperado e indicadores medidos).
+  - `specs/architecture.md` (comparativa arquitectura original vs. final y ADRs).
+  - `specs/business-rules.md` (reglas del Quality Gate, seguridad del sistema y reglas de VulnStore).
+  - `specs/api.md` (contrato del webhook n8n, GitHub Remote MCP y endpoints Flask).
+  - `specs/acceptance-criteria.md` (criterios Given/When/Then verificables).
+  - `specs/data-model.md` (diagramas ER de SQLite VulnStore y PostgreSQL `pgvector` DevSecOps).
+  - `specs/ai-log.md` (AI Development Log completo con retos técnicos y trazabilidad Humano/Agente).
+- Diagramas editables en `docs/diagrams/`: `arquitectura_original.drawio` y `arquitectura_final.drawio`.
+- `CHANGELOG.md` y actualización integral de `README.md` cubriendo todo el sistema DevSecOps.
+- Etiquetas de autoría (`author:human`, `author:agent`, `author:human+agent`) y backlog de Issues en GitHub.
+
+## [0.4.0] - 2026-12-14
+### Agregado
+- Plantilla empresarial de Pull Requests en `.github/pull_request_template.md` y `.github/CODEOWNERS`.
+- Plantilla empresarial sin emojis para el comentario automatizado de revisión (`devsecops/templates/pr_review_comment.md`) integrada en `evaluate_gate.py` y `pr-security-review.n8n.json`.
+- Prueba unitaria `test_render_pr_comment_enterprise_format_without_emojis` y `test_normalize_pip_audit_deduplicates_advisories` (6 pruebas en `tests/test_evaluate_gate.py`).
+- Pruebas en vivo de extremo a extremo sobre PR #1 (`test/sql-injection` → `BLOCK`) y PR #2 (`test/safe-query` → `PASS_WITH_MANUAL_APPROVAL`, `16.43 s`, `0` hallazgos).
+
+### Cambiado
+- Checkout en `.github/workflows/security-quality-gate.yml` migrado a `git clone` nativo compatible con repositorios **Git SHA-256**.
+- Semgrep configurado en modo *diff-aware* (solo analiza archivos de aplicación modificados en el PR).
+- Actualizado `pytest>=9.0.3,<10.0` en `requirements.txt` para corregir `CVE-2025-71176`.
+- Corregido el parser JSON en `pr-security-review.n8n.json` para priorizar `JSON.parse(raw)` directo antes de buscar bloques Markdown.
+
+## [0.3.0] - 2026-12-14
+### Agregado
+- Servicio `tunnel` (`cloudflare/cloudflared:latest`) en `docker-compose.devsecops.yml` para HTTPS gratuito sin dominio propio (`*.trycloudflare.com`) y script `devsecops/scripts/sync_tunnel_url.ps1`.
+- Rediseño visual de ambos workflows n8n con *Sticky Notes* por etapa, títulos sin numeración `1`/`2` y sub-nodos alineados simétricamente.
+- Soporte para modelos gratuitos de OpenRouter (`nvidia/nemotron-3.5-embed-1b:free` para RAG y `nvidia/nemotron-3.5-lightning:free` / `google/gemma-4-31b-it:free` para chat).
+
+### Corregido
+- Compatibilidad con el *JS Task Runner* de n8n v3.5.8 reemplazando `process.env` por `$env` en `Autenticar y Cargar Skills`.
+- Activación de Branch Protection en `main` (`Baseline Unit Tests`, `Security Quality Gate`, `1` aprobación manual, `enforce_admins: true`).
+
+## [0.2.0] - 2026-12-14
+### Agregado
+- Workflows de n8n (`devsecops/workflows/owasp-rag-ingest.n8n.json` y `devsecops/workflows/pr-security-review.n8n.json`).
+- Skills versionados por agente en `skills/` (`secure-code-review`, `secrets-and-deps`, `fix-proposal`).
+- Base de conocimiento RAG OWASP en `devsecops/rag/owasp/` (5 guías Markdown indexadas en `pgvector`).
+- Esquema PostgreSQL + `pgvector` (`devsecops/db/init.sql`) con tablas `owasp_rag_documents`, `pr_review_runs` y vista `v_pr_review_metrics`.
+- Quality Gate en GitHub Actions (`.github/workflows/security-quality-gate.yml`), validador `devsecops/scripts/evaluate_gate.py`, JSON Schema (`devsecops/schemas/review_output.schema.json`) y guía `docs/DEVSECOPS_SETUP.md`.
+
+## [0.1.0] - 2026-12-14
+### Agregado
+- Aplicación web base `VulnStore` (Flask, SQLAlchemy, Flask-Login, Flask-WTF, SQLite, Docker/Podman).
+- Pruebas base (`tests/test_smoke.py`, `tests/test_catalog_media.py`) y plan de evaluación (`docs/PR_SCENARIOS.md`, `vulnerabilities/manifest.json`).
