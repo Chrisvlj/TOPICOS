@@ -21,36 +21,36 @@
   - **Gobernanza y Alcance:** Cobertura acotada a código, secretos y dependencias con trazabilidad en base de datos, bloqueo preventivo automático y aprobación humana obligatoria.
 - **Principio de diseño:** *"El agente propone, las herramientas verifican y la persona decide."*
 
-### Lámina 2 — Del Concepto Inicial a un Pipeline Híbrido de Seguridad (`0:30 – 1:15` | 45 s)
-- **Comparativa visual limpia (sin ruido de rutas ni puertos):**
+### Lámina 2 — Del Diseño Inicial a un Pipeline Híbrido de Seguridad (`0:30 – 1:15` | 45 s)
+- **Comparativa visual sobria (2 colores + neutros, sin cruces de líneas):**
   - **Arriba (Diseño Inicial):** Flujo lineal centralizado en el orquestador local (*Pull Request → Orquestador Local → Escáneres en Host → Agentes IA + RAG → Revisión Manual*).
-  - **Centro (Arquitectura Implementada):** Pipeline híbrido (*Pull Request → Escaneo en CI → Túnel HTTPS → Orquestación Multiagente Secuencial en n8n [1. Agente OWASP → 2. Secretos y CVEs → 3. Remediación]* conectado sin cruces a *GitHub MCP*, *RAG OWASP*, *LLM + Skills* y *Auditoría SQL*, con retorno *JSON validado → Quality Gate Fail-Closed → Decisión Humana*).
-- **3 decisiones de evolución:**
-  1. **Escaneo aislado sobre el cambio:** Semgrep sobre el diff, Gitleaks y `pip-audit` en integración continua eliminaron límites locales y ruido en archivos antiguos.
-  2. **Conectividad híbrida sin exposición:** Túnel HTTPS cifrado y autenticado hacia contenedores locales sin abrir puertos ni requerir dominio propio.
-  3. **Memoria y auditoría consolidadas:** Una sola instancia PostgreSQL integra guías vectorizadas OWASP (`pgvector`) y bitácora de corridas junto con lectura contextual vía MCP.
+  - **Centro (Arquitectura Final):** Pipeline híbrido (*Pull Request → Escaneo en CI → Túnel HTTPS → Orquestación Multiagente Secuencial en n8n [1. Agente OWASP → 2. Secretos y CVEs → 3. Remediación]* conectado sin cruces a *GitHub MCP*, *RAG OWASP*, *LLM + Skills* y *Auditoría SQL*, con retorno *JSON validado → Quality Gate Fail-Closed → Decisión Humana*).
+- **3 cambios clave y por qué:**
+  1. **Escaneo aislado sobre el diff:** Semgrep solo sobre líneas modificadas, Gitleaks y `pip-audit` en CI eliminaron fallos locales y ruido en código legado.
+  2. **Conectividad híbrida segura:** Túnel cifrado que vincula GitHub con el orquestador local en contenedores sin abrir puertos ni comprar dominio.
+  3. **Datos y contexto unificados:** Una sola instancia PostgreSQL integra el índice vectorial OWASP (`pgvector`) y la auditoría junto con lectura contextual vía GitHub MCP.
 
-### Lámina 3 — Defensa en Profundidad: Reglas, Memoria Vectorial y Gobernanza (`1:15 – 2:00` | 45 s)
-- **Cuadrícula ejecutiva 2×2 (cubre los 4 entregables clave sin sobrecargar con nombres de archivos):**
-  1. **01 · Especificaciones y Reglas Deterministas:** Política *Fail-Closed*, blindaje contra *Prompt Injection* y veredicto determinista.
-  2. **02 · Arquitectura de Datos Dual:** Dominio transaccional de la tienda web + índice vectorial OWASP y bitácora auditable en PostgreSQL.
-  3. **03 · Gobernanza y Trazabilidad Humano-IA:** Roles codificados (*Skills*), autoría identificable Humano/Agente y dictamen técnico ejecutivo sin emojis.
-  4. **04 · Verificación Continua y Protección de Rama:** Pruebas unitarias automatizadas, cobertura complementaria estática + semántica y protección estricta de `main`.
+### Lámina 3 — Base Técnica: Especificaciones, Datos, Trazabilidad y Pruebas (`1:15 – 2:00` | 45 s)
+- **4 elementos elegidos de la entrega en cuadrícula limpia 2×2:**
+  1. **01 · Especificaciones y Reglas de Negocio (`Specs`):** Documentación formal, política *Fail-Closed* y defensa contra *Prompt Injection* con bloqueo determinista.
+  2. **02 · Modelo de Datos Dual (`Modelo de datos`):** Base transaccional relacional de la tienda (SQLite) más memoria semántica OWASP y bitácora auditable en PostgreSQL.
+  3. **03 · Trazabilidad Humano-Agente y Skills (`Git · Issues · Skills`):** Ramas protegidas, tareas, PRs y commits identificables, 3 archivos *Skills* versionados y dictamen técnico sin ruido visual.
+  4. **04 · Pruebas Unitarias y Automatizadas (`Pruebas y Quality Gate`):** Pruebas unitarias de la aplicación y del validador, escaneo continuo en cada PR y rama principal protegida incluso para administradores.
 
-### Lámina 4 — Dirección Humana sobre Agentes y Decisiones en Entorno Real (`2:00 – 2:35` | 35 s)
-- **Izquierda — División de responsabilidades:**
-  - **Dirección de Ingeniería (Humano):** Definición de alcance, política de aprobación manual, infraestructura híbrida sin costos comerciales, privilegio mínimo y estándar visual/corporativo.
-  - **Ejecución Asistida (Agentes de IA):** Instrumentación de CI, contratos JSON, corpus OWASP y pruebas en desarrollo; correlación de alertas y propuesta de parches seguros en operación.
-- **Derecha — 4 decisiones técnicas ante retos reales de integración:**
-  1. **Compatibilidad con repositorios Git SHA-256** mediante clonado nativo autenticado en CI.
-  2. **Aislamiento del entorno de ejecución** en el orquestador con validación criptográfica en tiempo constante.
-  3. **Control de latencia y límites de tasa** encadenando agentes secuenciales con reintentos (`16–58 s`).
-  4. **Contención Fail-Closed** ante bloques de código anidados hasta incorporar análisis estructural JSON directo.
+### Lámina 4 — Dirección Humana, Roles de Agentes y Retos Resueltos en Vivo (`2:00 – 2:35` | 35 s)
+- **Izquierda (40 %) — Jefe / Director del Proyecto y Roles Multiagente:**
+  - **Control Humano y Criterio:** Definió problema, alcance acotado, arquitectura inicial, infraestructura híbrida gratuita, credenciales mínimas y estándar visual.
+  - **Roles Definidos por Fase:** Agente de ingeniería en desarrollo + 3 agentes en operación (auditor OWASP + RAG, auditor de secretos/CVEs y proponente de parche seguro).
+- **Derecha (60 %) — 4 decisiones técnicas ante retos reales de integración:**
+  1. **Compatibilidad Git SHA-256 en CI** mediante clonado nativo autenticado y limpieza inmediata de credenciales temporales.
+  2. **Aislamiento del entorno de ejecución en el orquestador** con configuración controlada y comparación criptográfica en tiempo constante.
+  3. **Latencia y límites de tasa bajo inferencia gratuita** estabilizados entre `16 y 58 s` encadenando agentes con reintentos.
+  4. **Contención Fail-Closed frente a código anidado en JSON** impidiendo falsos aprobados hasta validar el objeto directamente.
 
-### Lámina 5 — Detección Semántica Comprobada sin Falsos Positivos (`2:35 – 4:00` | 1 min 25 s)
-- **4 indicadores destacados:** **`100 % (4/4)`** cambios vulnerables bloqueados | **`0`** falsos positivos | **`38.2 s`** tiempo promedio | **`0 → 1 Alto`** falla lógica IDOR detectada sin alerta previa del escáner.
-- **Tabla comparativa limpia de los 5 Pull Requests evaluados:** PR #1 Inyección SQL (`40.0 s`), PR #11 Credenciales Expuestas (`50.3 s`), PR #12 Librería Vulnerable (`57.8 s`), **PR #13 Acceso Indebido IDOR (`26.5 s`, `0 alertas` estáticas → `1 Alto` por Agentes + RAG)** y PR #2 Búsqueda Segura (`16.4 s`, `REVISIÓN HUMANA`).
-- **Franja inferior — Recorrido de Demostración en Vivo (~80 s):** `1. Orquestador n8n` → `2. Bloqueo Preventivo` → `3. Control Humano` → `4. Evidencia Auditable`.
+### Lámina 5 — Validación en Pull Requests Reales: Detección Semántica sin Ruido (`2:35 – 4:00` | 1 min 25 s)
+- **4 indicadores destacados:** **`100 % (4/4)`** cambios vulnerables contenidos | **`0`** falsos positivos | **`38.2 s`** tiempo promedio | **`0 → 1 Alto`** falla lógica IDOR detectada donde el escáner estático dio cero.
+- **Tabla comparativa sobria de los 5 Pull Requests evaluados:** PR #1 Inyección SQL (`40.0 s`), PR #11 Credenciales Expuestas (`50.3 s`), PR #12 Librería Vulnerable (`57.8 s`), **PR #13 Acceso Indebido IDOR (`26.5 s`, `0 alertas` → `1 Alto` por Agentes + RAG)** y PR #2 Búsqueda Segura (`16.4 s`, `REVISIÓN HUMANA`).
+- **Franja inferior — Paso a Pantalla · Demo en Vivo (~80 s):** `1. Flujo en n8n` · `2. Bloqueo Preventivo` · `3. Control Humano` · `4. Trazabilidad SQL`.
 
 ---
 
