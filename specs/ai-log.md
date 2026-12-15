@@ -1,6 +1,7 @@
 # AI Development Log (`ai-log.md`)
 
 **Proyecto:** Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA (`VulnStore`)  
+**Estudiante / Director:** Christian Valdespino (`8-1014-2353`, `@Chrisvlj`)  
 **Curso:** Tópicos Especiales II — U.T.P. F.I.S.C. (`1GS-241 II 2026`) — Prof. Regis Rivera
 
 ---
@@ -10,11 +11,11 @@
 Siguiendo la guía del curso (*"Usted es el jefe / director del proyecto, los agentes apoyan en diferentes aspectos"*), la participación se divide en dos capas claras:
 
 ### A. Participación en el desarrollo del proyecto
-- **Director del proyecto (Humano — `@Chrisvlj`):**
+- **Director del proyecto (Humano — Christian Valdespino, `@Chrisvlj`):**
   - Definió el problema, alcance (sin pentesting ni despliegue), arquitectura de alto nivel inicial (`arquitectura_original.drawio`) y los escenarios de evaluación (`docs/PR_SCENARIOS.md`).
   - Seleccionó las decisiones de arquitectura (LLM en la nube con modelos gratuitos de OpenRouter, escáneres en GitHub Actions Ubuntu, PostgreSQL + `pgvector` en Docker Desktop).
   - Gestionó las cuentas, tokens mínimos (OpenRouter API Key, GitHub Fine-Grained PAT), configuración de credenciales en n8n y publicación de workflows.
-  - Dirigió iteraciones de calidad y UX: solicitó eliminar la numeración `1`/`2` entre flujo principal y flujo auxiliar RAG, reorganizar el lienzo de n8n por etapas, adoptar un template empresarial de PR y eliminar emojis/relleno del comentario automatizado.
+  - Dirigió iteraciones de calidad y UX: solicitó eliminar la numeración `1`/`2` entre flujo principal y flujo auxiliar RAG, reorganizar el lienzo de n8n por etapas, adoptar un template empresarial de PR, eliminar emojis/relleno del comentario automatizado y refinar la presentación de 5 láminas bajo el sistema tipográfico **Swiss International (`ikb`)** de `guizang-ppt-skill` conservando la simetría visual de 6 carriles entre el diagrama original y el final.
   - Validó cada entregable contra la rúbrica del curso.
 - **Agente asistente de ingeniería (IA — Antigravity):**
   - Auditó el entorno local Windows (Docker Desktop, Python, Git, `gh` CLI).

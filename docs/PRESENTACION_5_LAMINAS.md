@@ -1,7 +1,9 @@
 # Guía de Presentación y Defensa — Proyecto Final (Máx. 5 Láminas / 4 Minutos)
 
 **Curso:** Tópicos Especiales II — U.T.P. F.I.S.C. (`1GS-241 II 2026`)  
+**Estudiante:** Christian Valdespino (`8-1014-2353`)  
 **Docente:** Prof. Regis Rivera  
+**Archivos oficiales:** [index.html](presentation/index.html) (Modo Presentador `P`) · [PDF](presentation/Presentacion_Final_DevSecOps_PRs.pdf) · [PPTX](presentation/Presentacion_Final_DevSecOps_PRs.pptx)  
 **Entrega MS Teams:** Máximo **16 de diciembre, 5:30 PM**  
 **Exposición:** **16 de diciembre, 6:30 PM – 8:30 PM, Salón 3-320**  
 **Ponderación:** `40 %` Repo/Issues/Commits/Specs/App + **`60 %` Presentación y Respuestas a Dudas**
@@ -108,10 +110,10 @@ Antes de salir hacia la UTP el 16 de diciembre:
 
 ## 5. Checklist antes de entregar en MS Teams (16 de diciembre, 5:30 PM)
 
-- [ ] **Completar tu nombre y cédula** directamente en el cuadro editable `Autor: [Tu Nombre y Cédula]` de la Lámina 1 en `docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx` y exportar el PDF final si deseas adjuntar ambos.
-- [x] **Presentación de 5 láminas generada y depurada:** disponible en `docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx` (100 % editable con notas del orador), `.pdf` y `.html`.
-- [ ] **Acceso al repositorio `Chrisvlj/TOPICOS`:** actualmente es privado; antes de las 5:30 PM del 16 de diciembre, agrega al Prof. Regis Rivera como colaborador (o hazlo público tras verificar que `.env.devsecops` NO está subido).
-- [ ] **Rotar tus credenciales de prueba** (clave de OpenRouter y PAT de GitHub que fueron compartidos durante las pruebas) y actualizarlas en n8n antes de la exposición si vas a mostrar el repo público.
+- [x] **Nombre y cédula completados (`Christian Valdespino · 8-1014-2353`):** integrados en la Lámina 1, Lámina 4, Lámina 5, `README.md`, `specs/outcome.md` y `specs/ai-log.md`.
+- [x] **Presentación definitiva de 5 láminas consolidada (Swiss International `ikb`):** disponible en `docs/presentation/index.html` (con Modo Presentador `P` y `motion.min.js` offline), `docs/presentation/Presentacion_Final_DevSecOps_PRs.pdf` y `docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx`.
 - [x] **Benchmark en vivo completado (5/5 PRs):** PR #1, #11, #12, #13 y #2 verificados en GitHub y registrados en PostgreSQL (`v_pr_review_metrics`).
+- [ ] **Acceso al repositorio `Chrisvlj/TOPICOS`:** actualmente es privado; antes de las 5:30 PM del 16 de diciembre, agrega al Prof. Regis Rivera como colaborador (o hazlo público tras rotar tus credenciales de prueba).
+- [ ] **Rotar tus credenciales de prueba** (clave de OpenRouter y PAT de GitHub usados durante las pruebas) y actualizarlas en `.env.devsecops` / n8n si decides hacer el repo público.
 - [ ] **Ensayar con cronómetro** para cerrar en **3:45 – 4:00 min** exactos.
 - [ ] **Subir la entrega en MS Teams antes de las 5:30 PM** del 16 de diciembre y llegar puntual a las **6:30 PM al Salón 3-320**.

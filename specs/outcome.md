@@ -1,6 +1,7 @@
 # Spec: Outcome (Problema, Resultado Esperado e Indicadores)
 
 **Proyecto:** Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA  
+**Estudiante:** Christian Valdespino (`8-1014-2353`)  
 **Curso:** Tópicos Especiales II — U.T.P. F.I.S.C. (`1GS-241 II 2026`)  
 **Docente:** Prof. Regis Rivera  
 **Repositorio:** `Chrisvlj/TOPICOS` (`VulnStore`)
