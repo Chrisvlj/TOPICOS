@@ -33,6 +33,7 @@ El flujo combina **escáneres deterministas sin IA** (**Semgrep** *diff-aware*, 
 | **Historial de cambios** | [CHANGELOG.md](CHANGELOG.md) |
 | **Guía de despliegue DevSecOps** | [docs/DEVSECOPS_SETUP.md](docs/DEVSECOPS_SETUP.md) |
 | **Guía de presentación y defensa (5 láminas / 4 min)** | [docs/PRESENTACION_5_LAMINAS.md](docs/PRESENTACION_5_LAMINAS.md) |
+| **Presentación final (5 láminas 16:9: PPTX, PDF y HTML)** | [Presentacion_Final_DevSecOps_PRs.pptx](docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx) · [PDF](docs/presentation/Presentacion_Final_DevSecOps_PRs.pdf) |
 | **Plan de escenarios de PR** | [docs/PR_SCENARIOS.md](docs/PR_SCENARIOS.md) y [vulnerabilities/manifest.json](vulnerabilities/manifest.json) |
 | **Skills de los 3 agentes** | [skills/secure-code-review/SKILL.md](skills/secure-code-review/SKILL.md), [skills/secrets-and-deps/SKILL.md](skills/secrets-and-deps/SKILL.md), [skills/fix-proposal/SKILL.md](skills/fix-proposal/SKILL.md) |
 | **Workflows de n8n** | [pr-security-review.n8n.json](devsecops/workflows/pr-security-review.n8n.json) y [owasp-rag-ingest.n8n.json](devsecops/workflows/owasp-rag-ingest.n8n.json) |
