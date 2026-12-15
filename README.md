@@ -32,6 +32,7 @@ El flujo combina **escáneres deterministas sin IA** (**Semgrep** *diff-aware*, 
 | **Diagrama arquitectura final (`.drawio`)** | [docs/diagrams/arquitectura_final.drawio](docs/diagrams/arquitectura_final.drawio) |
 | **Historial de cambios** | [CHANGELOG.md](CHANGELOG.md) |
 | **Guía de despliegue DevSecOps** | [docs/DEVSECOPS_SETUP.md](docs/DEVSECOPS_SETUP.md) |
+| **Guía de presentación y defensa (5 láminas / 4 min)** | [docs/PRESENTACION_5_LAMINAS.md](docs/PRESENTACION_5_LAMINAS.md) |
 | **Plan de escenarios de PR** | [docs/PR_SCENARIOS.md](docs/PR_SCENARIOS.md) y [vulnerabilities/manifest.json](vulnerabilities/manifest.json) |
 | **Skills de los 3 agentes** | [skills/secure-code-review/SKILL.md](skills/secure-code-review/SKILL.md), [skills/secrets-and-deps/SKILL.md](skills/secrets-and-deps/SKILL.md), [skills/fix-proposal/SKILL.md](skills/fix-proposal/SKILL.md) |
 | **Workflows de n8n** | [pr-security-review.n8n.json](devsecops/workflows/pr-security-review.n8n.json) y [owasp-rag-ingest.n8n.json](devsecops/workflows/owasp-rag-ingest.n8n.json) |
