@@ -2,6 +2,17 @@
 
 Todos los cambios relevantes de este proyecto se documentan siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.7.0] - 2026-12-15
+### Agregado
+- Presentación final oficial de **5 láminas `16:9`** en estilo **Swiss International (`ikb` `#002FA7`)** construida con `guizang-ppt-skill` y consolidada en `docs/presentation/`:
+  - `docs/presentation/index.html` (con Modo Presentador `P`, notas cronometradas de `3.6 min`, índice `ESC`, modo estático `B` y `assets/motion.min.js` offline).
+  - `docs/presentation/Presentacion_Final_DevSecOps_PRs.pdf` (5 páginas exactas) y `docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx` (con notas del orador).
+  - Diagramas de alta resolución `docs/presentation/images/02-arch-original.png` y `02-arch-final.png` conservando el mismo diseño de 6 carriles del diagrama original enviado al docente.
+
+### Cambiado
+- Sincronizado `docs/diagrams/arquitectura_final.drawio` al mismo diseño depurado de 6 carriles de la Lámina 2.
+- Actualizados `README.md`, `specs/outcome.md`, `specs/ai-log.md` y `docs/PRESENTACION_5_LAMINAS.md` con datos del estudiante (`Christian Valdespino · 8-1014-2353`), tabla de resultados del benchmark y enlaces definitivos de presentación (cierre de Issue `#10`).
+
 ## [0.6.0] - 2026-12-15
 ### Agregado
 - Benchmark completo en vivo cubriendo los 3 tipos de hallazgo + caso lógico puro + control negativo (todos con `schema_valid = true` y comentario empresarial sin emojis):

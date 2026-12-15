@@ -1,6 +1,7 @@
 # VulnStore — Revisión Automatizada de Seguridad en Pull Requests con Agentes de IA
 
 **Proyecto Final — Tópicos Especiales II (U.T.P. – F.I.S.C., `1GS-241 II 2026`)**  
+**Estudiante:** Christian Valdespino (`8-1014-2353`)  
 **Docente:** Prof. Regis Rivera  
 **Principio de diseño:** *el agente propone, las herramientas verifican y la persona decide.*
 
@@ -33,7 +34,7 @@ El flujo combina **escáneres deterministas sin IA** (**Semgrep** *diff-aware*, 
 | **Historial de cambios** | [CHANGELOG.md](CHANGELOG.md) |
 | **Guía de despliegue DevSecOps** | [docs/DEVSECOPS_SETUP.md](docs/DEVSECOPS_SETUP.md) |
 | **Guía de presentación y defensa (5 láminas / 4 min)** | [docs/PRESENTACION_5_LAMINAS.md](docs/PRESENTACION_5_LAMINAS.md) |
-| **Presentación final (5 láminas 16:9: PPTX, PDF y HTML)** | [Presentacion_Final_DevSecOps_PRs.pptx](docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx) · [PDF](docs/presentation/Presentacion_Final_DevSecOps_PRs.pdf) |
+| **Presentación final (5 láminas 16:9: HTML interactivo, PDF y PPTX)** | [index.html](docs/presentation/index.html) (Modo Presentador `P`) · [PDF](docs/presentation/Presentacion_Final_DevSecOps_PRs.pdf) · [PPTX](docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx) |
 | **Plan de escenarios de PR** | [docs/PR_SCENARIOS.md](docs/PR_SCENARIOS.md) y [vulnerabilities/manifest.json](vulnerabilities/manifest.json) |
 | **Skills de los 3 agentes** | [skills/secure-code-review/SKILL.md](skills/secure-code-review/SKILL.md), [skills/secrets-and-deps/SKILL.md](skills/secrets-and-deps/SKILL.md), [skills/fix-proposal/SKILL.md](skills/fix-proposal/SKILL.md) |
 | **Workflows de n8n** | [pr-security-review.n8n.json](devsecops/workflows/pr-security-review.n8n.json) y [owasp-rag-ingest.n8n.json](devsecops/workflows/owasp-rag-ingest.n8n.json) |
@@ -41,6 +42,18 @@ El flujo combina **escáneres deterministas sin IA** (**Semgrep** *diff-aware*, 
 | **Template empresarial de PR y Comentario** | [.github/pull_request_template.md](.github/pull_request_template.md), [.github/CODEOWNERS](.github/CODEOWNERS) y [pr_review_comment.md](devsecops/templates/pr_review_comment.md) |
 | **Base RAG OWASP y SQL** | [devsecops/rag/owasp/](devsecops/rag/owasp/) y [devsecops/db/init.sql](devsecops/db/init.sql) |
 | **Pruebas unitarias** | [tests/test_smoke.py](tests/test_smoke.py), [tests/test_catalog_media.py](tests/test_catalog_media.py), [tests/test_evaluate_gate.py](tests/test_evaluate_gate.py) |
+
+---
+
+## Resultados verificados en vivo (5 Pull Requests reales)
+
+| PR | Escenario | Escáneres (crudo) | Hallazgos IA | Decisión Gate | Duración n8n |
+| :---: | :--- | :---: | :---: | :--- | :---: |
+| **#1** | `test/sql-injection` (OWASP A03) | 2 | 1 (`CRITICAL`) | `BLOCK` | `39.96 s` |
+| **#11** | `test/exposed-secret` (Gitleaks + A02) | 1 | 3 (`2C / 1H`, redactado) | `BLOCK` | `50.26 s` |
+| **#12** | `test/vulnerable-dependency` (`requests==2.31.0`, 3 CVEs) | 3 | 4 (`3H / 1M`) | `BLOCK` | `57.77 s` |
+| **#13** | `test/idor` (OWASP A01 — detección semántica pura) | **0** | **1 (`HIGH`)** | `BLOCK` | `26.48 s` |
+| **#2** | `test/safe-query` (ORM seguro — control negativo) | 0 | 0 (`0` FP) | `PASS_WITH_MANUAL_APPROVAL` | `16.43 s` |
 
 ---
 
