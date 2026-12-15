@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<title>Presentación Final — Revisión Automatizada de Seguridad en PRs con Agentes de IA</title>
+<title>Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA</title>
 <style>
   @page {
     size: 13.333in 7.5in;
@@ -15,7 +15,7 @@
   }
   body {
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    background: #0b1120;
+    background: #091224;
     color: #0f172a;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -27,7 +27,7 @@
     overflow: hidden;
     page-break-after: always;
     break-after: page;
-    background: #f8fafc;
+    background: #f3f6fb;
     display: flex;
     flex-direction: column;
   }
@@ -36,213 +36,266 @@
     break-after: auto;
   }
 
-  /* SLIDE 1: HERO NAVY */
-  .slide-hero {
-    background: linear-gradient(135deg, #0b132b 0%, #111c3a 58%, #0f2942 100%);
+  /* =========================================================
+     SLIDE 1 — PORTADA EJECUTIVA / ACADÉMICA
+     ========================================================= */
+  .slide-cover {
+    background: linear-gradient(135deg, #091326 0%, #0f2040 56%, #132d54 100%);
     color: #f8fafc;
-    padding: 42px 58px 38px 58px;
+    padding: 44px 64px 40px 64px;
     justify-content: space-between;
   }
-  .hero-accent {
+  .cover-top-rule {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     height: 6px;
-    background: linear-gradient(90deg, #38bdf8, #2563eb, #10b981);
+    background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 55%, #10b981 100%);
   }
-  .hero-top {
+  .cover-glow {
+    position: absolute;
+    right: -120px;
+    top: -100px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(29, 78, 216, 0.04) 55%, transparent 72%);
+    pointer-events: none;
+  }
+  .cover-inst {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 13px;
-    letter-spacing: 0.08em;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: #94a3b8;
+    padding-bottom: 16px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-    padding-bottom: 14px;
   }
-  .hero-top strong {
+  .cover-inst span strong {
     color: #e2e8f0;
+    font-weight: 700;
   }
-  .hero-center {
-    margin-top: 10px;
+  .cover-hero {
+    margin-top: 8px;
+    max-width: 1060px;
   }
-  .hero-badge {
+  .cover-eyebrow {
     display: inline-block;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.4);
     color: #7dd3fc;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 5px 14px;
+    padding: 6px 15px;
     border-radius: 999px;
-    margin-bottom: 16px;
-  }
-  .hero-title {
-    font-size: 40px;
-    font-weight: 800;
-    line-height: 1.14;
-    color: #ffffff;
-    max-width: 1080px;
-    margin-bottom: 14px;
-  }
-  .hero-question {
-    font-size: 19px;
-    color: #cbd5e1;
-    font-style: italic;
     margin-bottom: 18px;
   }
-  .hero-meta {
-    display: flex;
-    gap: 28px;
-    font-size: 15px;
+  .cover-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin-bottom: 14px;
+  }
+  .cover-subtitle {
+    font-size: 19px;
+    font-weight: 400;
+    color: #cbd5e1;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    background: rgba(15, 23, 42, 0.52);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-size: 14.5px;
     color: #cbd5e1;
   }
-  .hero-meta span b {
-    color: #ffffff;
+  .cover-meta .sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(148, 163, 184, 0.3);
   }
-  .hero-grid {
+  .cover-meta b {
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .cover-meta .editable {
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+  .cover-pillars {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 20px;
+    gap: 20px;
+    margin-top: 16px;
   }
-  .hero-card {
-    background: rgba(255, 255, 255, 0.06);
+  .pillar-card {
+    background: rgba(255, 255, 255, 0.055);
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-top: 3px solid #38bdf8;
-    border-radius: 10px;
-    padding: 18px 20px;
+    border-top: 3.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 20px 22px;
   }
-  .hero-card.teal { border-top-color: #10b981; }
-  .hero-card.amber { border-top-color: #f59e0b; }
-  .hero-card h3 {
-    font-size: 14px;
+  .pillar-card.amber { border-top-color: #f59e0b; }
+  .pillar-card.emerald { border-top-color: #10b981; }
+  .pillar-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
     color: #7dd3fc;
     margin-bottom: 8px;
   }
-  .hero-card.teal h3 { color: #6ee7b7; }
-  .hero-card.amber h3 { color: #fcd34d; }
-  .hero-card p {
+  .pillar-card.amber .pillar-label { color: #fcd34d; }
+  .pillar-card.emerald .pillar-label { color: #6ee7b7; }
+  .pillar-card p {
     font-size: 14.5px;
-    line-height: 1.45;
+    line-height: 1.5;
     color: #e2e8f0;
   }
-  .hero-footer {
+  .cover-principle {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 8px;
-    padding: 11px 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
     font-size: 14.5px;
-    color: #e2e8f0;
+    color: #94a3b8;
   }
-  .hero-footer em {
+  .cover-principle strong {
+    color: #f8fafc;
+    font-weight: 700;
+  }
+  .cover-principle em {
     color: #7dd3fc;
     font-style: normal;
     font-weight: 700;
   }
 
-  /* STANDARD EXECUTIVE SLIDE HEADER */
-  .topbar {
-    background: #0f172a;
+  /* =========================================================
+     HEADER & FOOTER ESTÁNDAR (LÁMINAS 2–5)
+     ========================================================= */
+  .header-band {
+    height: 82px;
+    background: linear-gradient(90deg, #0b162c 0%, #13274a 100%);
     color: #ffffff;
-    padding: 16px 44px;
+    padding: 0 48px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 4px solid #2563eb;
+    border-bottom: 3.5px solid #2563eb;
+    flex-shrink: 0;
   }
-  .topbar-left h1 {
+  .header-titles .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin-bottom: 3px;
+  }
+  .header-titles h1 {
     font-size: 24px;
     font-weight: 750;
     letter-spacing: -0.01em;
+    color: #ffffff;
   }
-  .topbar-left p {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-top: 2px;
-  }
-  .slide-num {
-    font-size: 13px;
+  .page-badge {
+    font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #7dd3fc;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    padding: 5px 12px;
+    color: #bfdbfe;
+    background: rgba(37, 99, 235, 0.25);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    padding: 6px 14px;
     border-radius: 999px;
   }
-  .content {
+  .slide-body {
     flex: 1;
-    padding: 22px 44px 18px 44px;
+    padding: 20px 48px 14px 48px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    justify-content: space-between;
+    gap: 14px;
   }
-  .footer-bar {
-    height: 32px;
-    padding: 0 44px;
+  .slide-footer {
+    height: 30px;
+    padding: 0 48px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 11.5px;
     color: #64748b;
-    border-top: 1px solid #e2e8f0;
     background: #ffffff;
+    border-top: 1px solid #dbe3ef;
+    flex-shrink: 0;
   }
 
-  /* SLIDE 2: ARCHITECTURE */
-  .arch-compare {
-    display: grid;
-    grid-template-columns: 1fr 1.18fr;
-    gap: 18px;
-    flex: 1;
-  }
-  .arch-box {
+  /* =========================================================
+     SLIDE 2 — FLUJO ARQUITECTÓNICO (INICIAL VS. HÍBRIDO)
+     ========================================================= */
+  .arch-card {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
+    border: 1px solid #d5dfec;
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   }
-  .arch-box.final {
+  .arch-card.featured {
     border: 2px solid #2563eb;
-    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.08);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+    padding: 13px 18px;
   }
-  .arch-box-hdr {
+  .arch-hdr {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
-  .arch-box-hdr h2 {
-    font-size: 15.5px;
-    font-weight: 750;
+  .arch-hdr-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .arch-hdr h2 {
+    font-size: 15px;
+    font-weight: 800;
     color: #0f172a;
   }
-  .pill {
-    font-size: 11px;
-    font-weight: 700;
+  .tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
+    white-space: nowrap;
   }
-  .pill-gray { background: #e2e8f0; color: #334155; }
-  .pill-blue { background: #dbeafe; color: #1d4ed8; }
-  .pill-green { background: #d1fae5; color: #047857; }
-  .pill-red { background: #fee2e2; color: #b91c1c; }
-  .pill-purple { background: #ede9fe; color: #6d28d9; }
-
+  .tag-slate { background: #e2e8f0; color: #334155; }
+  .tag-blue { background: #dbeafe; color: #1d4ed8; }
+  .arch-note {
+    font-size: 11.8px;
+    color: #64748b;
+    white-space: nowrap;
+  }
+  .arch-note strong {
+    color: #b45309;
+  }
+  .arch-note.good strong {
+    color: #1d4ed8;
+  }
   .evo-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -250,843 +303,905 @@
   }
   .evo-item {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d5dfec;
     border-left: 4px solid #2563eb;
-    border-radius: 8px;
-    padding: 11px 14px;
+    border-radius: 10px;
+    padding: 10px 14px;
   }
-  .evo-item.teal { border-left-color: #0d9488; }
-  .evo-item.purple { border-left-color: #7c3aed; }
-  .evo-item h4 {
-    font-size: 13.5px;
-    font-weight: 750;
+  .evo-item.teal { border-left-color: #059669; }
+  .evo-item.indigo { border-left-color: #4f46e5; }
+  .evo-item h3 {
+    font-size: 13px;
+    font-weight: 800;
     color: #0f172a;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .evo-item p {
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.38;
-    color: #334155;
+    color: #475569;
   }
 
-  /* SLIDE 3: 4 DELIVERABLES */
-  .grid-2x2 {
+  /* =========================================================
+     SLIDE 3 — 4 PILARES DE INGENIERÍA Y GOBERNANZA
+     ========================================================= */
+  .pillars-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    gap: 16px;
+    gap: 18px;
     flex: 1;
   }
-  .card-deliv {
+  .eng-card {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #d5dfec;
     border-top: 4px solid #2563eb;
-    border-radius: 10px;
-    padding: 18px 20px;
+    border-radius: 12px;
+    padding: 20px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
   }
-  .card-deliv.c2 { border-top-color: #0d9488; }
-  .card-deliv.c3 { border-top-color: #7c3aed; }
-  .card-deliv.c4 { border-top-color: #d97706; }
-  .card-deliv-head {
+  .eng-card.emerald { border-top-color: #059669; }
+  .eng-card.indigo { border-top-color: #4f46e5; }
+  .eng-card.amber { border-top-color: #d97706; }
+  .eng-card-hdr {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 12px;
   }
-  .card-deliv h2 {
-    font-size: 17px;
-    font-weight: 750;
+  .num-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .eng-card.emerald .num-circle { background: #ecfdf5; color: #047857; }
+  .eng-card.indigo .num-circle { background: #eef2ff; color: #4338ca; }
+  .eng-card.amber .num-circle { background: #fffbeb; color: #b45309; }
+  .eng-card-hdr h2 {
+    font-size: 17.5px;
+    font-weight: 800;
     color: #0f172a;
   }
-  .card-deliv ul {
+  .clean-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 11px;
+    flex: 1;
   }
-  .card-deliv li {
-    font-size: 13.8px;
-    line-height: 1.42;
-    color: #1e293b;
-    padding-left: 16px;
+  .clean-list li {
     position: relative;
+    padding-left: 16px;
+    font-size: 14px;
+    line-height: 1.46;
+    color: #334155;
   }
-  .card-deliv li::before {
+  .clean-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2563eb;
+  }
+  .eng-card.emerald .clean-list li::before { background: #059669; }
+  .eng-card.indigo .clean-list li::before { background: #4f46e5; }
+  .eng-card.amber .clean-list li::before { background: #d97706; }
+  .clean-list li strong {
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     SLIDE 4 — DIRECCIÓN HUMANA Y DECISIONES DE INTEGRACIÓN
+     ========================================================= */
+  .collab-layout {
+    display: grid;
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: 20px;
+    flex: 1;
+  }
+  .roles-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .role-box {
+    background: #ffffff;
+    border: 1px solid #d5dfec;
+    border-left: 5px solid #059669;
+    border-radius: 12px;
+    padding: 18px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+  }
+  .role-box.agent {
+    border-left-color: #4f46e5;
+  }
+  .role-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #059669;
+    margin-bottom: 4px;
+  }
+  .role-box.agent .role-eyebrow {
+    color: #4f46e5;
+  }
+  .role-box h2 {
+    font-size: 17.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  .role-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .role-list li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13.8px;
+    line-height: 1.44;
+    color: #334155;
+  }
+  .role-list li::before {
     content: "";
     position: absolute;
     left: 0;
     top: 7px;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: #2563eb;
+    background: #059669;
   }
-  .card-deliv.c2 li::before { background: #0d9488; }
-  .card-deliv.c3 li::before { background: #7c3aed; }
-  .card-deliv.c4 li::before { background: #d97706; }
-  .code-tag {
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 12.2px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+  .role-box.agent .role-list li::before {
+    background: #4f46e5;
+  }
+  .role-list li strong {
     color: #0f172a;
-    padding: 1px 5px;
-    border-radius: 4px;
   }
-  .card-foot {
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px dashed #e2e8f0;
-    font-size: 12px;
-    color: #475569;
-    font-weight: 600;
-  }
-
-  /* SLIDE 4: AI DEV LOG */
-  .log-layout {
-    display: grid;
-    grid-template-columns: 0.92fr 1.28fr;
-    gap: 18px;
-    flex: 1;
-  }
-  .role-col {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .role-card {
+  .decisions-panel {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-left: 5px solid #059669;
-    border-radius: 10px;
-    padding: 16px 18px;
-    flex: 1;
-  }
-  .role-card.agent {
-    border-left-color: #7c3aed;
-  }
-  .role-card h2 {
-    font-size: 16px;
-    font-weight: 750;
-    color: #0f172a;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .role-card ul {
-    list-style: none;
+    border: 1px solid #d5dfec;
+    border-radius: 12px;
+    padding: 18px 22px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-  }
-  .role-card li {
-    font-size: 13.4px;
-    line-height: 1.4;
-    color: #334155;
-    padding-left: 14px;
-    position: relative;
-  }
-  .role-card li::before {
-    content: "▸";
-    position: absolute;
-    left: 0;
-    color: #059669;
-    font-weight: 700;
-  }
-  .role-card.agent li::before { color: #7c3aed; }
-
-  .trace-strip {
-    background: #0f172a;
-    color: #e2e8f0;
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 12.5px;
-    line-height: 1.45;
-  }
-  .trace-strip strong { color: #7dd3fc; }
-
-  .challenges-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-  }
-  .challenges-card h2 {
-    font-size: 16px;
-    font-weight: 750;
-    color: #0f172a;
-    margin-bottom: 10px;
-    display: flex;
     justify-content: space-between;
-    align-items: center;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
   }
-  .ch-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    flex: 1;
-  }
-  .ch-table th {
-    background: #f1f5f9;
-    color: #334155;
-    text-align: left;
-    padding: 8px 10px;
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 2px solid #cbd5e1;
-  }
-  .ch-table td {
-    padding: 9px 10px;
+  .decisions-panel h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    padding-bottom: 10px;
     border-bottom: 1px solid #e2e8f0;
-    vertical-align: top;
-    line-height: 1.38;
-    color: #1e293b;
   }
-  .ch-table tr:last-child td { border-bottom: none; }
-  .ch-prob { font-weight: 700; color: #0f172a; }
+  .decision-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 10px;
+    flex: 1;
+    justify-content: space-around;
+  }
+  .decision-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 9px;
+    padding: 11px 15px;
+  }
+  .decision-item h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .decision-item p {
+    font-size: 13px;
+    line-height: 1.42;
+    color: #475569;
+  }
+  .decision-item p strong {
+    color: #1e3a8a;
+  }
 
-  /* SLIDE 5: RESULTS + DEMO */
+  /* =========================================================
+     SLIDE 5 — VALIDACIÓN EXPERIMENTAL Y DEMOSTRACIÓN
+     ========================================================= */
   .kpi-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
-  .kpi-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-top: 4px solid #2563eb;
-    border-radius: 10px;
-    padding: 12px 16px;
-  }
-  .kpi-card.green { border-top-color: #059669; }
-  .kpi-card.purple { border-top-color: #7c3aed; }
-  .kpi-card.red { border-top-color: #dc2626; }
-  .kpi-val {
-    font-size: 30px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.1;
-  }
-  .kpi-card.green .kpi-val { color: #059669; }
-  .kpi-card.red .kpi-val { color: #dc2626; }
-  .kpi-lbl {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #475569;
-    margin-top: 4px;
-  }
-
-  .res-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 12px 16px;
-    flex: 1;
-  }
-  .res-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .res-table th {
-    background: #f1f5f9;
-    color: #334155;
-    padding: 8px 9px;
-    text-align: left;
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 2px solid #cbd5e1;
-  }
-  .res-table td {
-    padding: 8.5px 9px;
-    border-bottom: 1px solid #e2e8f0;
-    color: #1e293b;
-  }
-  .res-table tr:last-child td { border-bottom: none; }
-  .res-table tr.highlight { background: #eff6ff; }
-  .num-c { text-align: center; font-weight: 700; }
-
-  .demo-bar {
-    background: linear-gradient(90deg, #0f172a 0%, #1e3a5f 100%);
-    color: #ffffff;
-    border-radius: 10px;
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: 16px;
   }
-  .demo-title {
-    font-size: 15px;
+  .kpi-box {
+    background: #ffffff;
+    border: 1px solid #d5dfec;
+    border-top: 4px solid #2563eb;
+    border-radius: 11px;
+    padding: 14px 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .kpi-box.crimson { border-top-color: #dc2626; }
+  .kpi-box.emerald { border-top-color: #059669; }
+  .kpi-box.indigo { border-top-color: #4f46e5; }
+  .kpi-val {
+    font-size: 29px;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .kpi-box.crimson .kpi-val { color: #dc2626; }
+  .kpi-box.emerald .kpi-val { color: #059669; }
+  .kpi-box.indigo .kpi-val { color: #4338ca; }
+  .kpi-lbl {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #475569;
+    font-weight: 500;
+  }
+
+  .table-card {
+    background: #ffffff;
+    border: 1px solid #d5dfec;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+  }
+  table.results-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.2px;
+  }
+  table.results-tbl th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
     font-weight: 800;
-    color: #7dd3fc;
-    text-transform: uppercase;
     letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 11px 15px;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  table.results-tbl td {
+    padding: 11.5px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    vertical-align: middle;
+  }
+  table.results-tbl tr:last-child td {
+    border-bottom: none;
+  }
+  table.results-tbl tr.highlight-row td {
+    background: #eff6ff;
+  }
+  .status-pill {
+    display: inline-block;
+    font-size: 10.8px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3.5px 10px;
+    border-radius: 999px;
     white-space: nowrap;
   }
-  .demo-steps {
+  .status-block {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .status-pass {
+    background: #d1fae5;
+    color: #047857;
+  }
+
+  .demo-bar {
+    background: linear-gradient(90deg, #0b162c 0%, #162a4f 100%);
+    border-radius: 12px;
+    padding: 13px 20px;
+    color: #f8fafc;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    flex: 1;
+    grid-template-columns: 165px repeat(4, 1fr);
+    gap: 14px;
+    align-items: center;
+  }
+  .demo-title-col .eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #38bdf8;
+  }
+  .demo-title-col .main {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 2px;
   }
   .demo-step {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    border-radius: 7px;
-    padding: 8px 10px;
-    font-size: 12px;
-    line-height: 1.35;
-    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 8px;
+    padding: 8px 12px;
   }
-  .demo-step strong {
+  .demo-step b {
     display: block;
-    color: #ffffff;
     font-size: 12.5px;
+    color: #7dd3fc;
     margin-bottom: 2px;
+  }
+  .demo-step span {
+    font-size: 11.8px;
+    color: #e2e8f0;
+    line-height: 1.3;
+    display: block;
   }
 </style>
 </head>
 <body>
 
-<!-- ==================== LÁMINA 1: PORTADA + PROBLEMA + OUTCOME ==================== -->
-<section class="slide slide-hero" id="slide-1">
-  <div class="hero-accent"></div>
-  <div class="hero-top">
-    <span><strong>Universidad Tecnológica de Panamá</strong> · F.I.S.C. · Tópicos Especiales II (1GS-241 II 2026)</span>
-    <span><strong>Docente:</strong> Prof. Regis Rivera · 16 Dic 2026</span>
+<!-- =====================================================================
+     LÁMINA 1 — PORTADA Y PROPUESTA DE VALOR
+     ===================================================================== -->
+<section class="slide slide-cover" id="slide-1">
+  <div class="cover-top-rule"></div>
+  <div class="cover-glow"></div>
+
+  <div class="cover-inst">
+    <span><strong>Universidad Tecnológica de Panamá</strong> &nbsp;·&nbsp; Facultad de Ingeniería de Sistemas Computacionales</span>
+    <span>Tópicos Especiales II &nbsp;·&nbsp; Semestral 2026</span>
   </div>
 
-  <div class="hero-center">
-    <div class="hero-badge">Proyecto Final · DevSecOps + Multiagentes IA</div>
-    <h1 class="hero-title">Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA</h1>
-    <p class="hero-question">“¿Cómo utilizar IA con multiagentes para acelerar el ciclo completo de desarrollo de software sin sacrificar calidad?”</p>
-    <div class="hero-meta">
-      <span><b>Estudiante:</b> [Tu Nombre y Cédula]</span>
-      <span><b>Repositorio:</b> github.com/Chrisvlj/TOPICOS</span>
-      <span><b>App objetivo:</b> VulnStore (Flask / SQLite)</span>
-    </div>
-  </div>
+  <div class="cover-hero">
+    <div class="cover-eyebrow">Ingeniería de Software Asistida por IA &nbsp;·&nbsp; DevSecOps</div>
+    <h1 class="cover-title">Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA</h1>
+    <p class="cover-subtitle">Cómo acelerar el ciclo de desarrollo con sistemas multiagente sin comprometer la calidad ni el control humano</p>
 
-  <div class="hero-grid">
-    <div class="hero-card amber">
-      <h3>01 · Problema</h3>
-      <p>La IA acelera la escritura de código, pero vulnerabilidades <b>OWASP</b>, <b>secretos</b> hardcodeados y <b>dependencias con CVE</b> llegan a <span style="color:#fcd34d;font-family:Consolas;">main</span> cuando la revisión manual es lenta o inconsistente.</p>
-    </div>
-    <div class="hero-card">
-      <h3>02 · Solución (Outcome)</h3>
-      <p>Flujo automatizado en <b>n8n + GitHub Actions</b> con escáneres deterministas y <b>3 agentes IA</b> (Skills + RAG OWASP + GitHub MCP) que detecta, explica, propone código seguro y <b>bloquea el merge</b>.</p>
-    </div>
-    <div class="hero-card teal">
-      <h3>03 · Alcance Controlado</h3>
-      <p>Cubre OWASP, secretos y dependencias sobre VulnStore, con auditoría persistente en PostgreSQL y <b>aprobación humana obligatoria</b>. Sin pentesting ni despliegue a producción.</p>
+    <div class="cover-meta" id="cover-meta-bar">
+      <span id="student-placeholder"><b>Autor:</b> <span class="editable">[Tu Nombre y Cédula]</span></span>
+      <span class="sep"></span>
+      <span><b>Docente:</b> Prof. Regis Rivera</span>
+      <span class="sep"></span>
+      <span><b>Caso de Estudio:</b> Aplicación Web VulnStore</span>
     </div>
   </div>
 
-  <div class="hero-footer">
-    <span>Principio rector: <em>el agente propone, las herramientas verifican y la persona decide.</em></span>
-    <span>01 / 05</span>
+  <div class="cover-pillars">
+    <div class="pillar-card amber">
+      <div class="pillar-label">El Desafío</div>
+      <p>La generación asistida de código acelera las entregas, pero permite que fallos OWASP, credenciales filtradas y librerías vulnerables lleguen a producción cuando la revisión manual es inconsistente.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-label">La Propuesta</div>
+      <p>Un flujo híbrido que combina análisis estático determinista con tres agentes especializados de IA para auditar cada cambio, explicar el impacto técnico y proponer código seguro.</p>
+    </div>
+    <div class="pillar-card emerald">
+      <div class="pillar-label">Gobernanza y Alcance</div>
+      <p>Cobertura acotada a código, secretos y dependencias con trazabilidad en base de datos, bloqueo preventivo automático y aprobación humana obligatoria antes de integrar.</p>
+    </div>
+  </div>
+
+  <div class="cover-principle">
+    <span>Principio de diseño: <em>el agente propone, las herramientas verifican y la persona decide.</em></span>
+    <span><strong>01 / 05</strong></span>
   </div>
 </section>
 
-<!-- ==================== LÁMINA 2: ARQUITECTURA ORIGINAL VS FINAL ==================== -->
+<!-- =====================================================================
+     LÁMINA 2 — DEL CONCEPTO INICIAL A UN PIPELINE HÍBRIDO DE SEGURIDAD
+     ===================================================================== -->
 <section class="slide" id="slide-2">
-  <div class="topbar">
-    <div class="topbar-left">
-      <h1>Arquitectura de Alto Nivel: Original vs. Final Implementada</h1>
-      <p>Evolución basada en pruebas reales en Windows, Docker Desktop, GitHub Actions y OpenRouter</p>
+  <header class="header-band">
+    <div class="header-titles">
+      <div class="kicker">Evolución Arquitectónica</div>
+      <h1>Del Concepto Inicial a un Pipeline Híbrido de Seguridad</h1>
     </div>
-    <div class="slide-num">02 / 05</div>
-  </div>
+    <div class="page-badge">02 / 05</div>
+  </header>
 
-  <div class="content">
-    <div class="arch-compare">
-      <!-- ORIGINAL -->
-      <div class="arch-box">
-        <div class="arch-box-hdr">
-          <h2>Arquitectura Original</h2>
-          <span class="pill pill-gray">arquitectura_original.drawio</span>
+  <div class="slide-body">
+    <!-- DIAGRAMA SUPERIOR: DISEÑO INICIAL -->
+    <div class="arch-card">
+      <div class="arch-hdr">
+        <div class="arch-hdr-left">
+          <span class="tag tag-slate">Diseño Inicial</span>
+          <h2>Flujo Lineal Centralizado en el Orquestador Local</h2>
         </div>
-        <svg viewBox="0 0 520 355" width="100%" height="340" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
-            </marker>
-          </defs>
-          <!-- Swimlane boxes -->
-          <rect x="4" y="6" width="112" height="160" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
-          <text x="60" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">1. GitHub</text>
-          <rect x="14" y="38" width="92" height="44" rx="6" fill="#fff" stroke="#60a5fa"/>
-          <text x="60" y="57" text-anchor="middle" font-size="10" fill="#0f172a">Desarrollador</text>
-          <text x="60" y="71" text-anchor="middle" font-size="9.5" fill="#475569">(código con IA)</text>
-          <rect x="14" y="102" width="92" height="44" rx="6" fill="#fff" stroke="#60a5fa"/>
-          <text x="60" y="122" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">Pull Request</text>
-          <text x="60" y="136" text-anchor="middle" font-size="9.5" fill="#475569">en GitHub</text>
-          <line x1="60" y1="82" x2="60" y2="100" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1)"/>
-
-          <rect x="132" y="6" width="122" height="160" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
-          <text x="193" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">2. n8n (Directo)</text>
-          <rect x="142" y="38" width="102" height="44" rx="6" fill="#fff" stroke="#fb923c"/>
-          <text x="193" y="57" text-anchor="middle" font-size="10" fill="#0f172a">Webhook PR</text>
-          <text x="193" y="71" text-anchor="middle" font-size="9.5" fill="#475569">obtiene diff/deps</text>
-          <rect x="142" y="102" width="102" height="44" rx="6" fill="#fff" stroke="#fb923c" stroke-dasharray="4,3"/>
-          <text x="193" y="121" text-anchor="middle" font-size="10" fill="#0f172a">MCP GitHub</text>
-          <text x="193" y="135" text-anchor="middle" font-size="9" fill="#475569">(lee y comenta)</text>
-          <line x1="106" y1="124" x2="140" y2="60" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1)"/>
-          <line x1="193" y1="102" x2="193" y2="84" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr1)"/>
-
-          <rect x="270" y="6" width="116" height="160" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.4"/>
-          <text x="328" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">3. Escáneres</text>
-          <rect x="280" y="36" width="96" height="32" rx="5" fill="#fff" stroke="#eab308"/>
-          <text x="328" y="56" text-anchor="middle" font-size="10" fill="#0f172a">Semgrep</text>
-          <rect x="280" y="76" width="96" height="32" rx="5" fill="#fff" stroke="#eab308"/>
-          <text x="328" y="96" text-anchor="middle" font-size="10" fill="#0f172a">Gitleaks</text>
-          <rect x="280" y="116" width="96" height="34" rx="5" fill="#fff" stroke="#eab308"/>
-          <text x="328" y="137" text-anchor="middle" font-size="9.5" fill="#0f172a">npm / pip-audit</text>
-          <line x1="244" y1="60" x2="278" y2="52" stroke="#475569" stroke-width="1.5" marker-end="url(#arr1)"/>
-          <line x1="244" y1="60" x2="278" y2="92" stroke="#475569" stroke-width="1.5" marker-end="url(#arr1)"/>
-          <line x1="244" y1="60" x2="278" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#arr1)"/>
-
-          <rect x="400" y="6" width="116" height="160" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
-          <text x="458" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">4. Agentes IA</text>
-          <rect x="409" y="36" width="98" height="32" rx="5" fill="#fff" stroke="#a78bfa"/>
-          <text x="458" y="55" text-anchor="middle" font-size="9.5" fill="#0f172a">Vulnerabilidades</text>
-          <rect x="409" y="76" width="98" height="32" rx="5" fill="#fff" stroke="#a78bfa"/>
-          <text x="458" y="95" text-anchor="middle" font-size="9.5" fill="#0f172a">Secretos y Deps</text>
-          <rect x="409" y="116" width="98" height="34" rx="5" fill="#fff" stroke="#a78bfa"/>
-          <text x="458" y="137" text-anchor="middle" font-size="9.5" fill="#0f172a">Remediación</text>
-          <line x1="376" y1="52" x2="407" y2="52" stroke="#475569" stroke-width="1.5" marker-end="url(#arr1)"/>
-          <line x1="376" y1="92" x2="407" y2="92" stroke="#475569" stroke-width="1.5" marker-end="url(#arr1)"/>
-
-          <!-- Bottom row original -->
-          <rect x="4" y="188" width="166" height="152" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4" stroke-dasharray="5,3"/>
-          <text x="87" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Servicios de Apoyo</text>
-          <rect x="18" y="224" width="138" height="44" rx="6" fill="#fff" stroke="#a78bfa"/>
-          <text x="87" y="244" text-anchor="middle" font-size="10" fill="#0f172a">RAG Guías OWASP</text>
-          <text x="87" y="258" text-anchor="middle" font-size="9" fill="#475569">(Base vectorial + LLM)</text>
-          <rect x="18" y="280" width="138" height="44" rx="6" fill="#fff" stroke="#94a3b8"/>
-          <text x="87" y="300" text-anchor="middle" font-size="10" fill="#0f172a">Registro / Logs</text>
-          <text x="87" y="314" text-anchor="middle" font-size="9" fill="#475569">(BD o archivo local)</text>
-
-          <rect x="186" y="188" width="158" height="152" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
-          <text x="265" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">5. Control de Calidad</text>
-          <rect x="198" y="224" width="134" height="44" rx="6" fill="#fff" stroke="#f87171"/>
-          <text x="265" y="244" text-anchor="middle" font-size="10" fill="#0f172a">Validación JSON</text>
-          <text x="265" y="258" text-anchor="middle" font-size="9" fill="#475569">(con schema)</text>
-          <rect x="198" y="280" width="134" height="44" rx="6" fill="#fff" stroke="#f87171"/>
-          <text x="265" y="300" text-anchor="middle" font-size="10" fill="#0f172a">Quality Gate</text>
-          <text x="265" y="314" text-anchor="middle" font-size="9" fill="#475569">(GitHub Actions)</text>
-          <line x1="265" y1="268" x2="265" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#arr1)"/>
-
-          <rect x="360" y="188" width="156" height="152" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
-          <text x="438" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">6. Decisión Humana</text>
-          <rect x="372" y="224" width="132" height="44" rx="6" fill="#fff" stroke="#4ade80"/>
-          <text x="438" y="244" text-anchor="middle" font-size="10" fill="#0f172a">Revisión Manual</text>
-          <text x="438" y="258" text-anchor="middle" font-size="9" fill="#475569">en Pull Request</text>
-          <rect x="372" y="280" width="132" height="44" rx="6" fill="#fff" stroke="#4ade80"/>
-          <text x="438" y="300" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Merge / Rechazo</text>
-          <text x="438" y="314" text-anchor="middle" font-size="9" fill="#475569">persona decide</text>
-          <line x1="438" y1="268" x2="438" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#arr1)"/>
-          <line x1="332" y1="302" x2="370" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#arr1)"/>
-        </svg>
+        <div class="arch-note"><strong>Limitación detectada:</strong> escáneres acoplados al sistema local y alertas sobre archivos ajenos al cambio</div>
       </div>
 
-      <!-- FINAL -->
-      <div class="arch-box final">
-        <div class="arch-box-hdr">
-          <h2>Arquitectura Final Implementada</h2>
-          <span class="pill pill-blue">arquitectura_final.drawio</span>
-        </div>
-        <svg viewBox="0 0 620 355" width="100%" height="340" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-            </marker>
-            <marker id="arr2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
-            </marker>
-          </defs>
+      <svg id="svg-arch-original" viewBox="0 0 1140 94" width="100%" height="90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+          </marker>
+        </defs>
 
-          <!-- Top Row: GitHub + GitHub Actions CI + Cloudflare/n8n -->
-          <rect x="4" y="6" width="142" height="162" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-          <text x="75" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">1. GitHub (SHA-256)</text>
-          <rect x="14" y="34" width="122" height="44" rx="6" fill="#fff" stroke="#60a5fa"/>
-          <text x="75" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">PR + Template</text>
-          <text x="75" y="66" text-anchor="middle" font-size="9" fill="#475569">CODEOWNERS + Labels</text>
-          <rect x="14" y="92" width="122" height="62" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-dasharray="4,2"/>
-          <text x="75" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Branch Protection</text>
-          <text x="75" y="126" text-anchor="middle" font-size="9" fill="#1e40af">2 checks + 1 review</text>
-          <text x="75" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">enforce_admins: true</text>
+        <!-- Paso 1 -->
+        <rect x="6" y="14" width="188" height="66" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="100" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">1. Pull Request</text>
+        <text x="100" y="61" text-anchor="middle" font-size="11.5" fill="#475569">Evento directo desde GitHub</text>
 
-          <rect x="162" y="6" width="212" height="162" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
-          <text x="268" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">2. GitHub Actions (Ubuntu CI)</text>
-          <rect x="172" y="34" width="192" height="34" rx="5" fill="#fff" stroke="#eab308"/>
-          <text x="268" y="55" text-anchor="middle" font-size="10" fill="#0f172a">git clone SHA-256 + pytest (Unit Tests)</text>
-          <rect x="172" y="75" width="192" height="40" rx="5" fill="#fff" stroke="#eab308"/>
-          <text x="268" y="92" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">Semgrep (diff-aware) · Gitleaks · pip-audit</text>
-          <text x="268" y="106" text-anchor="middle" font-size="8.8" fill="#475569">Evidencia determinista + artifacts 30d</text>
-          <rect x="172" y="122" width="192" height="36" rx="5" fill="#fef2f2" stroke="#dc2626"/>
-          <text x="268" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">evaluate_gate.py (Fail-Closed)</text>
-          <text x="268" y="151" text-anchor="middle" font-size="9" fill="#7f1d1d">Redacta secretos · Valida JSON · Comenta PR</text>
+        <line x1="194" y1="47" x2="232" y2="47" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-          <rect x="390" y="6" width="224" height="162" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.6"/>
-          <text x="502" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">3. Docker Local (Red + n8n v3.5.8)</text>
-          <rect x="402" y="34" width="200" height="36" rx="5" fill="#fff" stroke="#fb923c"/>
-          <text x="502" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Cloudflare Quick Tunnel ($0)</text>
-          <text x="502" y="63" text-anchor="middle" font-size="9" fill="#475569">*.trycloudflare.com HTTPS → n8n:5678</text>
-          <rect x="402" y="78" width="200" height="36" rx="5" fill="#fff" stroke="#fb923c"/>
-          <text x="502" y="94" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f172a">Webhook + X-Webhook-Secret (401)</text>
-          <text x="502" y="107" text-anchor="middle" font-size="8.4" fill="#475569">/data/skills/*.md + &lt;UNTRUSTED_PR_DATA&gt;</text>
-          <rect x="402" y="122" width="200" height="36" rx="5" fill="#fff" stroke="#ea580c" stroke-dasharray="4,2"/>
-          <text x="502" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">GitHub Remote MCP Oficial</text>
-          <text x="502" y="151" text-anchor="middle" font-size="9" fill="#475569">api.githubcopilot.com/mcp/ (PAT mínimo)</text>
+        <!-- Paso 2 -->
+        <rect x="236" y="14" width="196" height="66" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="334" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a3412">2. Orquestador Local</text>
+        <text x="334" y="61" text-anchor="middle" font-size="11.5" fill="#7c2d12">n8n descarga cambios</text>
 
-          <!-- Arrows Top -->
-          <line x1="136" y1="54" x2="170" y2="54" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr2)"/>
-          <line x1="364" y1="138" x2="400" y2="54" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr2)"/>
+        <line x1="432" y1="47" x2="470" y2="47" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-          <!-- Bottom Row: 3 Agents + Postgres pgvector + Human Decision -->
-          <rect x="4" y="186" width="246" height="162" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
-          <text x="127" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">4. Agentes IA Secuenciales (n8n)</text>
-          <rect x="14" y="214" width="226" height="27" rx="5" fill="#fff" stroke="#8b5cf6"/>
-          <text x="127" y="232" text-anchor="middle" font-size="10" fill="#0f172a">1) Agente OWASP (secure-code-review)</text>
-          <rect x="14" y="247" width="226" height="27" rx="5" fill="#fff" stroke="#8b5cf6"/>
-          <text x="127" y="265" text-anchor="middle" font-size="10" fill="#0f172a">2) Secretos y Deps (secrets-and-deps)</text>
-          <rect x="14" y="280" width="226" height="27" rx="5" fill="#fff" stroke="#8b5cf6"/>
-          <text x="127" y="298" text-anchor="middle" font-size="10" fill="#0f172a">3) Remediación JSON (fix-proposal)</text>
-          <rect x="14" y="313" width="226" height="26" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-dasharray="3,2"/>
-          <text x="127" y="330" text-anchor="middle" font-size="8.8" font-weight="700" fill="#5b21b6">OpenRouter ($0): Nemotron Lightning + Embed</text>
+        <!-- Paso 3 -->
+        <rect x="474" y="14" width="206" height="66" rx="9" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+        <text x="577" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#854d0e">3. Escáneres en Host</text>
+        <text x="577" y="61" text-anchor="middle" font-size="11.5" fill="#713f12">Código, secretos y librerías</text>
 
-          <rect x="266" y="186" width="194" height="162" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
-          <text x="363" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">5. PostgreSQL 16 + pgvector</text>
-          <rect x="276" y="214" width="174" height="40" rx="5" fill="#fff" stroke="#f87171"/>
-          <text x="363" y="231" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">RAG: owasp_rag_documents</text>
-          <text x="363" y="245" text-anchor="middle" font-size="9" fill="#475569">5 guías OWASP · 16 chunks · 2048d</text>
-          <rect x="276" y="261" width="174" height="40" rx="5" fill="#fff" stroke="#f87171"/>
-          <text x="363" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Auditoría: pr_review_runs</text>
-          <text x="363" y="292" text-anchor="middle" font-size="9" fill="#475569">Vista v_pr_review_metrics (KPIs)</text>
-          <rect x="276" y="308" width="174" height="31" rx="5" fill="#fee2e2" stroke="#dc2626"/>
-          <text x="363" y="328" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Validación JSON Schema + HTTP 200</text>
+        <line x1="680" y1="47" x2="718" y2="47" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-          <rect x="476" y="186" width="138" height="162" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
-          <text x="545" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">6. Decisión Humana</text>
-          <rect x="486" y="216" width="118" height="50" rx="6" fill="#fff" stroke="#4ade80"/>
-          <text x="545" y="235" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Comentario PR</text>
-          <text x="545" y="249" text-anchor="middle" font-size="9" fill="#475569">Empresarial sin emojis</text>
-          <text x="545" y="260" text-anchor="middle" font-size="9" fill="#475569">+ evidencia + fix</text>
-          <rect x="486" y="278" width="118" height="58" rx="6" fill="#dcfce7" stroke="#16a34a"/>
-          <text x="545" y="297" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Aprobación Manual</text>
-          <text x="545" y="311" text-anchor="middle" font-size="9" fill="#14532d">BLOCK → corregir</text>
-          <text x="545" y="324" text-anchor="middle" font-size="9" fill="#14532d">PASS → review → merge</text>
+        <!-- Paso 4 -->
+        <rect x="722" y="14" width="194" height="66" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+        <text x="819" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">4. Agentes IA + RAG</text>
+        <text x="819" y="61" text-anchor="middle" font-size="11.5" fill="#6d28d9">Análisis OWASP y parches</text>
 
-          <!-- Cross connectors -->
-          <line x1="240" y1="292" x2="274" y2="322" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr2)"/>
-          <line x1="276" y1="234" x2="242" y2="234" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arr2g)"/>
-          <line x1="450" y1="322" x2="484" y2="245" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr2)"/>
-        </svg>
-      </div>
+        <line x1="916" y1="47" x2="954" y2="47" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+        <!-- Paso 5 -->
+        <rect x="958" y="14" width="176" height="66" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="1046" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">5. Revisión Manual</text>
+        <text x="1046" y="61" text-anchor="middle" font-size="11.5" fill="#047857">Comentario y aprobación</text>
+      </svg>
     </div>
 
+    <!-- DIAGRAMA PRINCIPAL: ARQUITECTURA HÍBRIDA IMPLEMENTADA -->
+    <div class="arch-card featured">
+      <div class="arch-hdr">
+        <div class="arch-hdr-left">
+          <span class="tag tag-blue">Arquitectura Implementada</span>
+          <h2>Pipeline Híbrido: Escaneo en CI y Orquestación Multiagente Contextual</h2>
+        </div>
+        <div class="arch-note good"><strong>Flujo activo:</strong> verificación estática, razonamiento IA y decisión humana</div>
+      </div>
+
+      <svg id="svg-arch-final" viewBox="0 0 1140 262" width="100%" height="252" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4f46e5"/>
+          </marker>
+          <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/>
+          </marker>
+          <marker id="arr-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+          </marker>
+          <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+          </marker>
+        </defs>
+
+        <!-- FILA SUPERIOR (IZQUIERDA -> DERECHA): INGESTA, ESCANEO CI, TÚNEL Y ORQUESTACIÓN N8N -->
+        <!-- 1. Pull Request -->
+        <rect x="8" y="14" width="168" height="88" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="92" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">Pull Request</text>
+        <text x="92" y="62" text-anchor="middle" font-size="11.5" fill="#334155">Cambio propuesto</text>
+        <text x="92" y="79" text-anchor="middle" font-size="11.5" fill="#334155">en GitHub</text>
+
+        <line x1="176" y1="58" x2="210" y2="58" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+        <!-- 2. Escaneo Determinista en CI -->
+        <rect x="214" y="14" width="204" height="88" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="316" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">Escaneo en CI</text>
+        <text x="316" y="60" text-anchor="middle" font-size="11.5" fill="#475569">Pruebas + Semgrep en diff</text>
+        <text x="316" y="78" text-anchor="middle" font-size="11.5" fill="#475569">Gitleaks + pip-audit</text>
+
+        <line x1="418" y1="58" x2="452" y2="58" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+        <!-- 3. Túnel HTTPS -->
+        <rect x="456" y="14" width="154" height="88" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+        <text x="533" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">Túnel HTTPS</text>
+        <text x="533" y="62" text-anchor="middle" font-size="11.5" fill="#334155">Canal cifrado</text>
+        <text x="533" y="79" text-anchor="middle" font-size="11.5" fill="#334155">y autenticado</text>
+
+        <line x1="610" y1="58" x2="644" y2="58" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+        <!-- 4. Orquestador n8n: Cadena Secuencial de 3 Agentes -->
+        <rect x="648" y="10" width="484" height="96" rx="11" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="890" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#312e81">Orquestación Multiagente Secuencial (n8n)</text>
+
+        <rect x="664" y="44" width="134" height="50" rx="8" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+        <text x="731" y="65" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e1b4b">1. Agente OWASP</text>
+        <text x="731" y="82" text-anchor="middle" font-size="10.8" fill="#4338ca">Código y lógica</text>
+
+        <line x1="798" y1="69" x2="819" y2="69" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+        <rect x="823" y="44" width="134" height="50" rx="8" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+        <text x="890" y="65" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e1b4b">2. Secretos y CVEs</text>
+        <text x="890" y="82" text-anchor="middle" font-size="10.8" fill="#4338ca">Llaves y librerías</text>
+
+        <line x1="957" y1="69" x2="978" y2="69" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+        <rect x="982" y="44" width="134" height="50" rx="8" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+        <text x="1049" y="65" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e1b4b">3. Remediación</text>
+        <text x="1049" y="82" text-anchor="middle" font-size="10.8" fill="#4338ca">Parche y JSON</text>
+
+        <!-- FILA INFERIOR IZQUIERDA (RETORNO A GITHUB ACTIONS Y DECISIÓN HUMANA — CERO CRUCES) -->
+        <!-- Retorno desde Túnel HTTPS hacia Quality Gate -->
+        <path d="M 506 102 L 506 207 L 484 207" fill="none" stroke="#dc2626" stroke-width="2.1" marker-end="url(#arr-crimson)"/>
+        <rect x="463" y="124" width="86" height="20" rx="5" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+        <text x="506" y="138" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991b1b">JSON validado</text>
+
+        <!-- Quality Gate Fail-Closed -->
+        <rect x="266" y="166" width="214" height="82" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="373" y="192" text-anchor="middle" font-size="13.2" font-weight="800" fill="#991b1b">Quality Gate (Fail-Closed)</text>
+        <text x="373" y="212" text-anchor="middle" font-size="11.3" fill="#334155">Valida contrato y redacta secretos</text>
+        <text x="373" y="229" text-anchor="middle" font-size="11.3" font-weight="700" fill="#b91c1c">Calcula bloqueo determinista</text>
+
+        <line x1="266" y1="207" x2="234" y2="207" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+
+        <!-- Decisión Humana en GitHub -->
+        <rect x="8" y="166" width="222" height="82" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="119" y="192" text-anchor="middle" font-size="13.2" font-weight="800" fill="#065f46">Decisión Humana</text>
+        <text x="119" y="212" text-anchor="middle" font-size="11.3" fill="#334155">Dictamen formal en el PR</text>
+        <text x="119" y="229" text-anchor="middle" font-size="11.3" font-weight="700" fill="#047857">Aprobación manual obligatoria</text>
+
+        <!-- FILA INFERIOR DERECHA: 4 SERVICIOS CONECTADOS EN BUS LIMPIO BAJO N8N (CERO CRUCES) -->
+        <line x1="770.5" y1="106" x2="770.5" y2="138" stroke="#4f46e5" stroke-width="1.8"/>
+        <line x1="623.5" y1="138" x2="917.5" y2="138" stroke="#4f46e5" stroke-width="1.8"/>
+        <line x1="623.5" y1="138" x2="623.5" y2="162" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+        <line x1="770.5" y1="138" x2="770.5" y2="162" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+        <line x1="917.5" y1="138" x2="917.5" y2="162" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+        <!-- Conector directo independiente hacia Auditoría PostgreSQL -->
+        <line x1="1064.5" y1="106" x2="1064.5" y2="162" stroke="#0d9488" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+
+        <rect x="556" y="166" width="135" height="82" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+        <text x="623.5" y="194" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0f172a">GitHub MCP</text>
+        <text x="623.5" y="213" text-anchor="middle" font-size="10.8" fill="#475569">Lectura contextual</text>
+        <text x="623.5" y="229" text-anchor="middle" font-size="10.8" fill="#475569">del repositorio</text>
+
+        <rect x="703" y="166" width="135" height="82" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="770.5" y="194" text-anchor="middle" font-size="12.2" font-weight="800" fill="#4c1d95">RAG OWASP</text>
+        <text x="770.5" y="213" text-anchor="middle" font-size="10.8" fill="#475569">Guías vectorizadas</text>
+        <text x="770.5" y="229" text-anchor="middle" font-size="10.8" fill="#475569">en pgvector</text>
+
+        <rect x="850" y="166" width="135" height="82" rx="9" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="917.5" y="194" text-anchor="middle" font-size="12.2" font-weight="800" fill="#075985">LLM + Skills</text>
+        <text x="917.5" y="213" text-anchor="middle" font-size="10.8" fill="#475569">Inferencia guiada</text>
+        <text x="917.5" y="229" text-anchor="middle" font-size="10.8" fill="#475569">por rol técnico</text>
+
+        <rect x="997" y="166" width="135" height="82" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="1064.5" y="194" text-anchor="middle" font-size="12.2" font-weight="800" fill="#115e59">Auditoría SQL</text>
+        <text x="1064.5" y="213" text-anchor="middle" font-size="10.8" fill="#475569">Trazabilidad de</text>
+        <text x="1064.5" y="229" text-anchor="middle" font-size="10.8" fill="#475569">corridas y tiempos</text>
+      </svg>
+    </div>
+
+    <!-- 3 DECISIONES DE EVOLUCIÓN -->
     <div class="evo-strip">
       <div class="evo-item">
-        <h4>1. Escáneres en GitHub Actions (diff-aware)</h4>
-        <p>Semgrep, Gitleaks y <b>pip-audit</b> corren en Ubuntu CI solo sobre archivos modificados: elimina incompatibilidad en Windows y baja el ruido a <b>0 FP</b> en PRs seguros.</p>
+        <h3>1. Escaneo aislado sobre el cambio</h3>
+        <p>Ejecutar los escáneres en integración continua solo sobre líneas modificadas eliminó fallos locales y falsas alertas en código antiguo.</p>
       </div>
       <div class="evo-item teal">
-        <h4>2. Cloudflare Quick Tunnel ($0) + Git SHA-256</h4>
-        <p>Túnel HTTPS gratuito en Docker (<span class="code-tag">*.trycloudflare.com</span>) sin dominio propio + <span class="code-tag">git clone</span> nativo compatible con repositorios SHA-256.</p>
+        <h3>2. Conectividad híbrida sin exposición</h3>
+        <p>El túnel cifrado conecta los eventos de GitHub con el entorno local de contenedores sin abrir puertos ni requerir dominio dedicado.</p>
       </div>
-      <div class="evo-item purple">
-        <h4>3. PostgreSQL + pgvector + GitHub Remote MCP</h4>
-        <p>Un solo contenedor unifica n8n, RAG OWASP (16 chunks, 2048d) y auditoría <span class="code-tag">pr_review_runs</span>, conectado al endpoint oficial MCP de GitHub.</p>
+      <div class="evo-item indigo">
+        <h3>3. Memoria y auditoría consolidadas</h3>
+        <p>Una sola instancia PostgreSQL integra las guías vectorizadas OWASP y la bitácora de corridas junto con lectura contextual vía MCP.</p>
       </div>
     </div>
   </div>
 
-  <div class="footer-bar">
-    <span>VulnStore DevSecOps · UTP FISC · Tópicos Especiales II</span>
-    <span>github.com/Chrisvlj/TOPICOS · docs/diagrams/</span>
-  </div>
+  <footer class="slide-footer">
+    <span>Universidad Tecnológica de Panamá &nbsp;·&nbsp; Tópicos Especiales II</span>
+    <span>VulnStore DevSecOps</span>
+  </footer>
 </section>
 
-<!-- ==================== LÁMINA 3: 4 ENTREGABLES CLAVE ==================== -->
+<!-- =====================================================================
+     LÁMINA 3 — DEFENSA EN PROFUNDIDAD: REGLAS, DATOS Y GOBERNANZA
+     ===================================================================== -->
 <section class="slide" id="slide-3">
-  <div class="topbar">
-    <div class="topbar-left">
-      <h1>4 Entregables Clave de Ingeniería (Sección “Entregar”)</h1>
-      <p>Especificaciones formales, modelo de datos dual, trazabilidad Humano/Agente y calidad automatizada</p>
+  <header class="header-band">
+    <div class="header-titles">
+      <div class="kicker">Diseño e Ingeniería del Sistema</div>
+      <h1>Defensa en Profundidad: Reglas, Memoria Vectorial y Gobernanza</h1>
     </div>
-    <div class="slide-num">03 / 05</div>
-  </div>
+    <div class="page-badge">03 / 05</div>
+  </header>
 
-  <div class="content">
-    <div class="grid-2x2">
-      <div class="card-deliv">
+  <div class="slide-body">
+    <div class="pillars-grid">
+      <!-- Pilar 1 -->
+      <div class="eng-card">
         <div>
-          <div class="card-deliv-head">
-            <h2>1. Specs y Reglas de Seguridad</h2>
-            <span class="pill pill-blue">specs/</span>
+          <div class="eng-card-hdr">
+            <div class="num-circle">01</div>
+            <h2>Especificaciones y Reglas Deterministas</h2>
           </div>
-          <ul>
-            <li><b>6 especificaciones completas:</b> <span class="code-tag">outcome.md</span>, <span class="code-tag">architecture.md</span>, <span class="code-tag">business-rules.md</span>, <span class="code-tag">api.md</span>, <span class="code-tag">acceptance-criteria.md</span> y <span class="code-tag">ai-log.md</span>.</li>
-            <li><b>Política Fail-Closed:</b> ante timeout, error <span class="code-tag">429/500</span> o JSON inválido, el gate bloquea automáticamente el PR y muestra resultados deterministas.</li>
-            <li><b>Defensa Prompt Injection:</b> todo diff/PR se aísla en <span class="code-tag">&lt;UNTRUSTED_PR_DATA&gt;</span> y el bloqueo lo calcula código determinista, nunca el LLM.</li>
+          <ul class="clean-list">
+            <li><strong>Política Fail-Closed:</strong> ante caída del servicio, tiempo agotado o respuesta malformada, el flujo bloquea preventivamente la fusión.</li>
+            <li><strong>Blindaje contra Prompt Injection:</strong> el contenido del Pull Request viaja encapsulado como dato no confiable sin autoridad sobre el veredicto.</li>
+            <li><strong>Veredicto verificable:</strong> el modelo clasifica y explica hallazgos, pero una regla determinista calcula el bloqueo final.</li>
           </ul>
         </div>
-        <div class="card-foot">Contrato validado con JSON Schema Draft 2020-12 (review_output.schema.json)</div>
       </div>
 
-      <div class="card-deliv c2">
+      <!-- Pilar 2 -->
+      <div class="eng-card emerald">
         <div>
-          <div class="card-deliv-head">
-            <h2>2. Modelo de Datos Dual (SQLite + PostgreSQL)</h2>
-            <span class="pill pill-green">specs/data-model.md</span>
+          <div class="eng-card-hdr">
+            <div class="num-circle">02</div>
+            <h2>Arquitectura de Datos Dual</h2>
           </div>
-          <ul>
-            <li><b>App VulnStore (SQLite / SQLAlchemy):</b> 5 tablas relacionales (<span class="code-tag">user</span>, <span class="code-tag">product</span>, <span class="code-tag">order</span>, <span class="code-tag">order_item</span>, <span class="code-tag">comment</span>) con contraseñas hasheadas y RBAC.</li>
-            <li><b>RAG OWASP (PostgreSQL 16 + pgvector):</b> tabla <span class="code-tag">owasp_rag_documents</span> con <b>5 guías OWASP</b> fragmentadas en <b>16 chunks</b> (vectores 2048d sin dimensión rígida).</li>
-            <li><b>Auditoría persistente:</b> tabla <span class="code-tag">pr_review_runs</span> + vista <span class="code-tag">v_pr_review_metrics</span> guardando entradas, salidas de los 3 agentes, decisión y latencia.</li>
+          <ul class="clean-list">
+            <li><strong>Dominio de la aplicación:</strong> modelo relacional para usuarios, catálogo, órdenes y control de acceso del comercio electrónico evaluado.</li>
+            <li><strong>Base de conocimiento OWASP:</strong> índice vectorial en PostgreSQL que nutre a los agentes con criterios de codificación segura.</li>
+            <li><strong>Bitácora auditable:</strong> registro estructurado por corrida con conteo de hallazgos, decisión aplicada y tiempo de respuesta.</li>
           </ul>
         </div>
-        <div class="card-foot">Esquema inicializado automáticamente en devsecops/db/init.sql</div>
       </div>
 
-      <div class="card-deliv c3">
+      <!-- Pilar 3 -->
+      <div class="eng-card indigo">
         <div>
-          <div class="card-deliv-head">
-            <h2>3. Skills, Issues, PRs y Commits Identificables</h2>
-            <span class="pill pill-purple">skills/ + GitHub</span>
+          <div class="eng-card-hdr">
+            <div class="num-circle">03</div>
+            <h2>Gobernanza y Trazabilidad Humano-IA</h2>
           </div>
-          <ul>
-            <li><b>Skills como código:</b> 3 <span class="code-tag">SKILL.md</span> versionados (<span class="code-tag">secure-code-review</span>, <span class="code-tag">secrets-and-deps</span>, <span class="code-tag">fix-proposal</span>) montados en solo lectura en n8n.</li>
-            <li><b>Autoría transparente:</b> etiquetas <span class="code-tag">author:human</span>, <span class="code-tag">author:agent</span> y <span class="code-tag">author:human+agent</span> en 8 Issues (#3–#10) y 5 PRs; commits con prefijo y <span class="code-tag">Co-authored-by</span>.</li>
-            <li><b>Estándar empresarial:</b> <span class="code-tag">pull_request_template.md</span> (superficie de riesgo OWASP), <span class="code-tag">CODEOWNERS</span> y reporte de revisión limpio sin emojis.</li>
+          <ul class="clean-list">
+            <li><strong>Roles codificados (Skills):</strong> instrucciones versionadas para revisión de vulnerabilidades, auditoría de secretos y propuesta de parches.</li>
+            <li><strong>Autoría identificable:</strong> tareas, entregas y confirmaciones etiquetadas según participación humana, de agente o colaborativa.</li>
+            <li><strong>Comunicación ejecutiva:</strong> plantilla formal de cambio y dictamen técnico conciso con evidencia y remediación accionable.</li>
           </ul>
         </div>
-        <div class="card-foot">Historial documentado en CHANGELOG.md (v0.1.0 → v0.6.0)</div>
       </div>
 
-      <div class="card-deliv c4">
+      <!-- Pilar 4 -->
+      <div class="eng-card amber">
         <div>
-          <div class="card-deliv-head">
-            <h2>4. Pruebas Automatizadas y Quality Gate</h2>
-            <span class="pill pill-red">CI/CD + Branch Protection</span>
+          <div class="eng-card-hdr">
+            <div class="num-circle">04</div>
+            <h2>Verificación Continua y Protección de Rama</h2>
           </div>
-          <ul>
-            <li><b>Pruebas unitarias:</b> <span class="code-tag">test_smoke.py</span>, <span class="code-tag">test_catalog_media.py</span> y <b>6 pruebas unitarias</b> del gate (<span class="code-tag">test_evaluate_gate.py</span>: schema, redacción, deduplicación, sin emojis).</li>
-            <li><b>Pipeline CI:</b> <span class="code-tag">security-quality-gate.yml</span> ejecuta pruebas, Semgrep, Gitleaks, <span class="code-tag">pip-audit</span>, agentes n8n y sube artifacts por 30 días.</li>
-            <li><b>Protección real en main:</b> 2 status checks obligatorios + 1 aprobación manual + <span class="code-tag">enforce_admins: true</span> (0 merges vulnerables).</li>
+          <ul class="clean-list">
+            <li><strong>Pruebas automatizadas:</strong> validación funcional de la aplicación y pruebas unitarias sobre esquema, deduplicación y enmascarado de secretos.</li>
+            <li><strong>Cobertura complementaria:</strong> combinación de firmas estáticas con análisis semántico para detectar fallas de lógica de negocio.</li>
+            <li><strong>Rama principal protegida:</strong> exigencia estricta de controles en verde y revisión humana antes de autorizar cualquier integración.</li>
           </ul>
         </div>
-        <div class="card-foot">5/5 escenarios de benchmark verificados en vivo con schema_valid = true</div>
       </div>
     </div>
   </div>
 
-  <div class="footer-bar">
-    <span>Cumplimiento integral de la sección “Entregar” (40 % de la calificación)</span>
-    <span>github.com/Chrisvlj/TOPICOS</span>
-  </div>
+  <footer class="slide-footer">
+    <span>Universidad Tecnológica de Panamá &nbsp;·&nbsp; Tópicos Especiales II</span>
+    <span>VulnStore DevSecOps</span>
+  </footer>
 </section>
 
-<!-- ==================== LÁMINA 4: AI DEVELOPMENT LOG ==================== -->
+<!-- =====================================================================
+     LÁMINA 4 — DIRECCIÓN HUMANA Y DECISIONES EN ENTORNO REAL
+     ===================================================================== -->
 <section class="slide" id="slide-4">
-  <div class="topbar">
-    <div class="topbar-left">
-      <h1>AI Development Log: Dirección Humana, Multiagentes y Retos Resueltos</h1>
-      <p>Registro honesto de colaboración Humano + IA y problemas reales de ingeniería solucionados en vivo</p>
+  <header class="header-band">
+    <div class="header-titles">
+      <div class="kicker">Colaboración Humano-Agente</div>
+      <h1>Dirección Humana sobre Agentes y Decisiones en Entorno Real</h1>
     </div>
-    <div class="slide-num">04 / 05</div>
-  </div>
+    <div class="page-badge">04 / 05</div>
+  </header>
 
-  <div class="content">
-    <div class="log-layout">
-      <div class="role-col">
-        <div class="role-card">
-          <h2>Director del Proyecto (Humano) <span class="pill pill-green">author:human</span></h2>
-          <ul>
-            <li>Definió problema, alcance (sin pentest/despliegue), arquitectura inicial y escenarios de prueba.</li>
-            <li>Eligió stack 100 % gratuito (Docker, PostgreSQL/pgvector, OpenRouter free, Cloudflare Quick Tunnel).</li>
-            <li>Creó y administró credenciales mínimas (Fine-Grained PAT, OpenRouter key) y activó los flujos en n8n.</li>
-            <li>Dirigió mejoras de calidad: orden visual del lienzo n8n, PR template empresarial y reporte sin emojis.</li>
+  <div class="slide-body">
+    <div class="collab-layout">
+      <!-- COLUMNA IZQUIERDA: ROLES -->
+      <div class="roles-col">
+        <div class="role-box">
+          <div class="role-eyebrow">Liderazgo y Criterio</div>
+          <h2>Dirección de Ingeniería (Humano)</h2>
+          <ul class="role-list">
+            <li>Definición del problema, alcance controlado y política de aprobación manual obligatoria.</li>
+            <li>Selección de infraestructura híbrida sin costo comercial y administración de accesos de privilegio mínimo.</li>
+            <li>Rediseño visual del flujo en el orquestador y adopción de formatos empresariales de reporte.</li>
           </ul>
         </div>
-        <div class="role-card agent">
-          <h2>Agentes de IA (Desarrollo + n8n) <span class="pill pill-purple">author:agent</span></h2>
-          <ul>
-            <li><b>Asistente de ingeniería:</b> construyó workflows n8n, GitHub Actions, validador fail-closed, 3 <span class="code-tag">SKILL.md</span>, 5 guías OWASP, tests y <span class="code-tag">specs/</span>.</li>
-            <li><b>3 agentes en ejecución (n8n):</b> análisis OWASP + filtro de falsos positivos, auditoría de secretos/CVEs y propuesta de código seguro en JSON.</li>
+
+        <div class="role-box agent">
+          <div class="role-eyebrow">Automatización y Análisis</div>
+          <h2>Ejecución Asistida (Agentes de IA)</h2>
+          <ul class="role-list">
+            <li><strong>Construcción:</strong> instrumentación del pipeline CI, esquemas de contrato, corpus documental OWASP y pruebas unitarias.</li>
+            <li><strong>Operación:</strong> tres agentes secuenciales que correlacionan alertas, descartan ruido y redactan parches seguros.</li>
           </ul>
-        </div>
-        <div class="trace-strip">
-          <strong>Trazabilidad en Git:</strong> Issues y PRs etiquetados (<span style="color:#86efac;">author:human</span> / <span style="color:#c4b5fd;">author:agent</span> / <span style="color:#7dd3fc;">author:human+agent</span>) + commits con prefijo y trailer <span style="font-family:Consolas;">Co-authored-by</span>.
         </div>
       </div>
 
-      <div class="challenges-card">
-        <h2>Retos Técnicos Reales Resueltos Durante la Integración <span class="pill pill-blue">specs/ai-log.md</span></h2>
-        <table class="ch-table">
-          <thead>
-            <tr>
-              <th style="width:27%;">Problema en vivo</th>
-              <th style="width:31%;">Causa raíz diagnosticada</th>
-              <th style="width:42%;">Solución implementada</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="ch-prob">1. Checkout CI fallaba (<span class="code-tag">exit 128</span>)</td>
-              <td>El repo usa hashes <b>Git SHA-256</b> (64 chars) y <span class="code-tag">actions/checkout@v4</span> inicializaba SHA-1.</td>
-              <td>Reemplazo por <span class="code-tag">git clone</span> nativo compatible con SHA-256 + limpieza inmediata del token en <span class="code-tag">.git/config</span>.</td>
-            </tr>
-            <tr>
-              <td class="ch-prob">2. Webhook <span class="code-tag">HTTP 500</span> en n8n v3.5.8</td>
-              <td>El <i>JS Task Runner</i> de n8n v3 bloquea <span class="code-tag">process.env</span> y <span class="code-tag">Buffer</span> en nodos Code.</td>
-              <td>Migrado a <span class="code-tag">$env.*</span> + comparación de secreto en tiempo constante en JS puro (<span class="code-tag">HTTP 401</span> verificado).</td>
-            </tr>
-            <tr>
-              <td class="ch-prob">3. <span class="code-tag">HTTP 429</span> y Timeout <span class="code-tag">524</span> (&gt;100 s)</td>
-              <td>Pool compartido de Gemma 4 saturado y modelo 550B excedía el límite de 100 s de Cloudflare.</td>
-              <td>Agentes secuenciales con 3 reintentos + <span class="code-tag">nemotron-3.5-lightning:free</span> + embeddings gratis (<b>16–57 s</b>).</td>
-            </tr>
-            <tr>
-              <td class="ch-prob">4. Ruido Semgrep + CVE en <span class="code-tag">pytest</span></td>
-              <td>13 alertas en archivos no tocados y <span class="code-tag">CVE-2025-71176</span> en <span class="code-tag">pytest==8.4.2</span> bloqueaban PRs limpios.</td>
-              <td>Semgrep <b>diff-aware</b> sobre archivos del PR + <span class="code-tag">pytest&gt;=9.0.3</span> → <b>0 FP</b> en PR seguro.</td>
-            </tr>
-            <tr>
-              <td class="ch-prob">5. Regex Markdown rompía JSON válido</td>
-              <td>Bloques <span class="code-tag">```python</span> dentro de <span class="code-tag">suggested_fix</span> confundían al extractor; <b>fail-closed</b> bloqueó el PR.</td>
-              <td>Priorizar <span class="code-tag">JSON.parse(raw)</span> directo antes de recortar fences externos → <b>5/5</b> PRs con <span class="code-tag">schema_valid=true</span>.</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- COLUMNA DERECHA: LECCIONES DE INTEGRACIÓN REAL -->
+      <div class="decisions-panel">
+        <h2>Decisiones Técnicas ante Retos Reales de Integración</h2>
+
+        <div class="decision-list">
+          <div class="decision-item">
+            <h3>1. Compatibilidad con repositorios Git SHA-256</h3>
+            <p>Ante el fallo de las acciones estándar de descarga en la nube, se implementó clonado nativo autenticado con limpieza inmediata de credenciales temporales.</p>
+          </div>
+
+          <div class="decision-item">
+            <h3>2. Aislamiento del entorno de ejecución en el orquestador</h3>
+            <p>Las restricciones de seguridad sobre variables del sistema se resolvieron migrando a configuración controlada y validación criptográfica en tiempo constante.</p>
+          </div>
+
+          <div class="decision-item">
+            <h3>3. Control de latencia y límites de tasa en inferencia gratuita</h3>
+            <p>Las llamadas en paralelo saturaban el proveedor y superaban los 100 s; encadenar los agentes con reintentos estabilizó la auditoría entre <strong>16 y 58 segundos</strong>.</p>
+          </div>
+
+          <div class="decision-item">
+            <h3>4. Contención Fail-Closed frente a bloques de código anidados</h3>
+            <p>Cuando fragmentos de código sugerido alteraron la extracción JSON, el bloqueo preventivo impidió un falso aprobado hasta incorporar análisis estructural directo.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="footer-bar">
-    <span>Bitácora completa en specs/ai-log.md · Decisiones documentadas con evidencia real de logs</span>
-    <span>04 / 05</span>
-  </div>
+  <footer class="slide-footer">
+    <span>Universidad Tecnológica de Panamá &nbsp;·&nbsp; Tópicos Especiales II</span>
+    <span>VulnStore DevSecOps</span>
+  </footer>
 </section>
 
-<!-- ==================== LÁMINA 5: RESULTADOS + DEMO EN VIVO ==================== -->
+<!-- =====================================================================
+     LÁMINA 5 — DETECCIÓN SEMÁNTICA COMPROBADA SIN FALSOS POSITIVOS
+     ===================================================================== -->
 <section class="slide" id="slide-5">
-  <div class="topbar">
-    <div class="topbar-left">
-      <h1>Resultados Medidos (PostgreSQL) y DEMO en Vivo</h1>
-      <p>Evidencia reproducible sobre los 3 tipos de hallazgo (OWASP, Secretos, Dependencias), caso semántico IDOR y control negativo</p>
+  <header class="header-band">
+    <div class="header-titles">
+      <div class="kicker">Evaluación Experimental y Demostración</div>
+      <h1>Detección Semántica Comprobada sin Falsos Positivos</h1>
     </div>
-    <div class="slide-num">05 / 05</div>
-  </div>
+    <div class="page-badge">05 / 05</div>
+  </header>
 
-  <div class="content">
+  <div class="slide-body">
+    <!-- KPIs -->
     <div class="kpi-row">
-      <div class="kpi-card red">
-        <div class="kpi-val">4 / 4 (100%)</div>
-        <div class="kpi-lbl">PRs vulnerables detectados y bloqueados</div>
+      <div class="kpi-box crimson">
+        <div class="kpi-val">100 % (4/4)</div>
+        <div class="kpi-lbl">Cambios vulnerables contenidos antes de llegar a la rama principal</div>
       </div>
-      <div class="kpi-card green">
-        <div class="kpi-val">0 FP</div>
-        <div class="kpi-lbl">Falsos positivos en PR seguro (test/safe-query)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-val">38.2 s</div>
-        <div class="kpi-lbl">Tiempo promedio en n8n (vs. 15–30 min manual)</div>
-      </div>
-      <div class="kpi-card purple">
+      <div class="kpi-box emerald">
         <div class="kpi-val">0</div>
-        <div class="kpi-lbl">PRs críticos integrados sin aprobación manual</div>
+        <div class="kpi-lbl">Falsos positivos al auditar consultas seguras parametrizadas</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">38.2 s</div>
+        <div class="kpi-lbl">Tiempo promedio de revisión completa frente a 15–30 min manual</div>
+      </div>
+      <div class="kpi-box indigo">
+        <div class="kpi-val">0 &rarr; 1 Alto</div>
+        <div class="kpi-lbl">Falla lógica de autorización detectada donde el escáner estático dio cero</div>
       </div>
     </div>
 
-    <div class="res-card">
-      <table class="res-table">
+    <!-- TABLA DE RESULTADOS -->
+    <div class="table-card">
+      <table class="results-tbl">
         <thead>
           <tr>
-            <th style="width:6%;">PR</th>
-            <th style="width:23%;">Rama / Escenario</th>
-            <th style="width:11%;text-align:center;">Escáneres</th>
-            <th style="width:11%;text-align:center;">IA Conf.</th>
-            <th style="width:15%;text-align:center;">Decisión Gate</th>
-            <th style="width:9%;text-align:center;">Tiempo</th>
-            <th style="width:25%;">Aporte comprobado</th>
+            <th>Escenario Evaluado</th>
+            <th>Categoría</th>
+            <th>Escáneres</th>
+            <th>Agentes IA</th>
+            <th>Veredicto</th>
+            <th>Tiempo</th>
+            <th>Aporte Comprobado del Sistema</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="num-c">#1</td>
-            <td><b>test/sql-injection</b> <span class="code-tag">V01</span></td>
-            <td class="num-c">2</td>
-            <td class="num-c">1 CRIT</td>
-            <td class="num-c"><span class="pill pill-red">BLOCK</span></td>
-            <td class="num-c">39.96 s</td>
-            <td>Consolida Semgrep + fix ORM SQLAlchemy (OWASP A03)</td>
+            <td><strong>PR #1 · Inyección SQL</strong></td>
+            <td>OWASP A03</td>
+            <td>2 alertas</td>
+            <td>1 Crítico</td>
+            <td><span class="status-pill status-block">BLOQUEADO</span></td>
+            <td><strong>40.0 s</strong></td>
+            <td>Consolida hallazgos redundantes y propone consulta segura con ORM.</td>
           </tr>
           <tr>
-            <td class="num-c">#11</td>
-            <td><b>test/exposed-secret</b> <span class="code-tag">V05</span></td>
-            <td class="num-c">1</td>
-            <td class="num-c">2C / 1H</td>
-            <td class="num-c"><span class="pill pill-red">BLOCK</span></td>
-            <td class="num-c">50.26 s</td>
-            <td>Gitleaks redacta <span class="code-tag">AKIA****1X</span> + IA detecta 2ª clave custom</td>
+            <td><strong>PR #11 · Credenciales Expuestas</strong></td>
+            <td>Secretos / A02</td>
+            <td>1 alerta</td>
+            <td>2 Crít · 1 Alto</td>
+            <td><span class="status-pill status-block">BLOQUEADO</span></td>
+            <td><strong>50.3 s</strong></td>
+            <td>Enmascara la llave filtrada y descubre una segunda credencial interna.</td>
           </tr>
           <tr>
-            <td class="num-c">#12</td>
-            <td><b>test/vulnerable-dependency</b> <span class="code-tag">V06</span></td>
-            <td class="num-c">3</td>
-            <td class="num-c">3H / 1M</td>
-            <td class="num-c"><span class="pill pill-red">BLOCK</span></td>
-            <td class="num-c">57.77 s</td>
-            <td><span class="code-tag">pip-audit</span> detecta 3 CVEs en <span class="code-tag">requests==2.31.0</span> + fix <span class="code-tag">&gt;=2.33.0</span></td>
+            <td><strong>PR #12 · Librería Vulnerable</strong></td>
+            <td>Dependencias / A06</td>
+            <td>3 alertas</td>
+            <td>3 Altos · 1 Medio</td>
+            <td><span class="status-pill status-block">BLOQUEADO</span></td>
+            <td><strong>57.8 s</strong></td>
+            <td>Prioriza impacto de CVEs activos e indica la versión exacta de actualización.</td>
           </tr>
-          <tr class="highlight">
-            <td class="num-c">#13</td>
-            <td><b>test/idor</b> <span class="code-tag">V03</span></td>
-            <td class="num-c" style="color:#2563eb;">0</td>
-            <td class="num-c" style="color:#b91c1c;">1 HIGH</td>
-            <td class="num-c"><span class="pill pill-red">BLOCK</span></td>
-            <td class="num-c">26.48 s</td>
-            <td><b>Semgrep = 0</b> → Agente OWASP + RAG detecta IDOR lógico (A01)</td>
+          <tr class="highlight-row">
+            <td><strong>PR #13 · Acceso Indebido (IDOR)</strong></td>
+            <td><strong>OWASP A01</strong></td>
+            <td><strong style="color:#1d4ed8;">0 alertas</strong></td>
+            <td><strong style="color:#b91c1c;">1 Alto</strong></td>
+            <td><span class="status-pill status-block">BLOQUEADO</span></td>
+            <td><strong>26.5 s</strong></td>
+            <td><strong>Detección semántica pura de los agentes + RAG donde el análisis estático dio cero.</strong></td>
           </tr>
           <tr>
-            <td class="num-c">#2</td>
-            <td><b>test/safe-query</b> <span class="code-tag">N01</span></td>
-            <td class="num-c">0</td>
-            <td class="num-c">0</td>
-            <td class="num-c"><span class="pill pill-green">PASS · REV</span></td>
-            <td class="num-c">16.43 s</td>
-            <td>Código seguro ORM: <b>0 FP</b>, exige aprobación manual humana</td>
+            <td><strong>PR #2 · Búsqueda Segura</strong></td>
+            <td>Control Legítimo</td>
+            <td>0 alertas</td>
+            <td>0 hallazgos</td>
+            <td><span class="status-pill status-pass">REVISIÓN HUMANA</span></td>
+            <td><strong>16.4 s</strong></td>
+            <td>Aprueba controles automáticos sin ruido y exige autorización manual final.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <!-- BARRA DE DEMO EN VIVO -->
     <div class="demo-bar">
-      <div class="demo-title">DEMO EN VIVO<br/><span style="font-size:11px;color:#cbd5e1;font-weight:500;">~80 segundos</span></div>
-      <div class="demo-steps">
-        <div class="demo-step"><strong>1. Lienzo n8n</strong>3 agentes + Skills + RAG pgvector + GitHub MCP</div>
-        <div class="demo-step"><strong>2. PRs Bloqueados</strong>#1 SQLi, #11 Secreto, #12 CVE y #13 IDOR (Semgrep=0)</div>
-        <div class="demo-step"><strong>3. PR Seguro #2</strong>Checks en verde (16.4 s) + Review manual obligatoria</div>
-        <div class="demo-step"><strong>4. PostgreSQL</strong><span style="font-family:Consolas;font-size:11px;">SELECT * FROM v_pr_review_metrics;</span></div>
+      <div class="demo-title-col">
+        <div class="eyebrow">Recorrido en Vivo</div>
+        <div class="main">Demostración (~80 s)</div>
+      </div>
+      <div class="demo-step">
+        <b>1. Orquestador n8n</b>
+        <span>Flujo activo de 3 agentes con RAG vectorial y MCP.</span>
+      </div>
+      <div class="demo-step">
+        <b>2. Bloqueo Preventivo</b>
+        <span>Dictamen técnico formal e integración detenida en GitHub.</span>
+      </div>
+      <div class="demo-step">
+        <b>3. Control Humano</b>
+        <span>Cambio seguro verificado en espera de aprobación manual.</span>
+      </div>
+      <div class="demo-step">
+        <b>4. Evidencia Auditable</b>
+        <span>Consulta en vivo de métricas persistidas en PostgreSQL.</span>
       </div>
     </div>
   </div>
 
-  <div class="footer-bar">
-    <span>Todos los PRs verificados con schema_valid = true · Vista PostgreSQL: v_pr_review_metrics</span>
-    <span>github.com/Chrisvlj/TOPICOS</span>
-  </div>
+  <footer class="slide-footer">
+    <span>Universidad Tecnológica de Panamá &nbsp;·&nbsp; Tópicos Especiales II</span>
+    <span>VulnStore DevSecOps</span>
+  </footer>
 </section>
 
 </body>

@@ -12,53 +12,45 @@
 
 > **Regla de oro visual:** poco texto por lámina (máximo 4–5 viñetas cortas), letra grande (`>= 18 pt`) y apoyo visual con tus diagramas `.drawio` exportados a PNG desde [app.diagrams.net](https://app.diagrams.net/).
 
-### Lámina 1 — Portada, Problema y Outcome (`0:00 – 0:30` | 30 s)
-- **Título:** Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA
-- **Subtítulo:** Tópicos Especiales II — U.T.P. F.I.S.C. | *(Tu nombre y cédula)* | Prof. Regis Rivera
-- **Contenido visual (3 bloques cortos):**
-  - **Pregunta del curso:** *¿Cómo acelerar el ciclo de desarrollo con IA sin sacrificar calidad?*
-  - **Problema:** La IA genera código rápido, pero vulnerabilidades OWASP, secretos expuestos y dependencias con CVE llegan a `main` si la revisión es manual o inconsistente.
-  - **Solución:** Flujo DevSecOps sobre **VulnStore** (Flask/SQLite) que analiza cada PR con escáneres deterministas + **3 agentes de IA** (Skills + RAG OWASP + GitHub MCP), propone correcciones y **bloquea el merge hasta aprobación manual**.
-- **Frase destacada abajo:** *"El agente propone, las herramientas verifican y la persona decide."*
+### Lámina 1 — Revisión Automatizada de Seguridad en Pull Requests mediante Agentes de IA (`0:00 – 0:30` | 30 s)
+- **Subtítulo:** *Cómo acelerar el ciclo de desarrollo con sistemas multiagente sin comprometer la calidad ni el control humano*
+- **Metadatos:** Autor *(editable en PowerPoint)* | Docente: Prof. Regis Rivera | Caso de Estudio: Aplicación Web VulnStore
+- **3 pilares ejecutivos:**
+  - **El Desafío:** La generación asistida de código acelera entregas, pero expone la rama principal a fallos OWASP, credenciales filtradas y librerías vulnerables si la revisión manual es inconsistente.
+  - **La Propuesta:** Flujo híbrido que combina análisis estático determinista con tres agentes especializados de IA para auditar cada cambio, explicar el impacto técnico y proponer código seguro.
+  - **Gobernanza y Alcance:** Cobertura acotada a código, secretos y dependencias con trazabilidad en base de datos, bloqueo preventivo automático y aprobación humana obligatoria.
+- **Principio de diseño:** *"El agente propone, las herramientas verifican y la persona decide."*
 
-### Lámina 2 — Arquitectura: Original vs. Final (`0:30 – 1:15` | 45 s)
-- **Layout:** Dos columnas con ambos diagramas exportados en PNG:
-  - **Izquierda (Original):** `docs/diagrams/arquitectura_original.drawio`
-  - **Derecha (Final implementada):** `docs/diagrams/arquitectura_final.drawio`
-- **Recuadro inferior — 3 evoluciones técnicas clave (y por qué cambiaron):**
-  1. **Escáneres en GitHub Actions (Ubuntu, *diff-aware*)** en vez de n8n local → evita límites de Semgrep en Windows y elimina ruido de archivos no modificados.
-  2. **Cloudflare Quick Tunnel (`*.trycloudflare.com`, \$0)** + **checkout nativo Git SHA-256** → conexión HTTPS segura hacia n8n local sin comprar dominio propio.
-  3. **PostgreSQL 16 + `pgvector` unificado** (RAG 16 chunks OWASP + auditoría `pr_review_runs`) + **GitHub Remote MCP** oficial (`api.githubcopilot.com/mcp/`).
+### Lámina 2 — Del Concepto Inicial a un Pipeline Híbrido de Seguridad (`0:30 – 1:15` | 45 s)
+- **Comparativa visual limpia (sin ruido de rutas ni puertos):**
+  - **Arriba (Diseño Inicial):** Flujo lineal centralizado en el orquestador local (*Pull Request → Orquestador Local → Escáneres en Host → Agentes IA + RAG → Revisión Manual*).
+  - **Centro (Arquitectura Implementada):** Pipeline híbrido (*Pull Request → Escaneo en CI → Túnel HTTPS → Orquestación Multiagente Secuencial en n8n [1. Agente OWASP → 2. Secretos y CVEs → 3. Remediación]* conectado sin cruces a *GitHub MCP*, *RAG OWASP*, *LLM + Skills* y *Auditoría SQL*, con retorno *JSON validado → Quality Gate Fail-Closed → Decisión Humana*).
+- **3 decisiones de evolución:**
+  1. **Escaneo aislado sobre el cambio:** Semgrep sobre el diff, Gitleaks y `pip-audit` en integración continua eliminaron límites locales y ruido en archivos antiguos.
+  2. **Conectividad híbrida sin exposición:** Túnel HTTPS cifrado y autenticado hacia contenedores locales sin abrir puertos ni requerir dominio propio.
+  3. **Memoria y auditoría consolidadas:** Una sola instancia PostgreSQL integra guías vectorizadas OWASP (`pgvector`) y bitácora de corridas junto con lectura contextual vía MCP.
 
-### Lámina 3 — 4 Entregables Clave de Ingeniería (`1:15 – 2:00` | 45 s)
-*(Cumple explícitamente: "4 de los elementos mencionados en la sección Entregar")*
-- **Layout:** Cuadrícula 2×2 limpia:
-  1. **Specs y Reglas de Negocio (`specs/`):** `outcome`, `architecture`, `business-rules` (política *fail-closed*, defensa `<UNTRUSTED_PR_DATA>` contra *prompt injection*), `api` y `acceptance-criteria`.
-  2. **Modelo de Datos (`specs/data-model.md`):** SQLite `VulnStore` (5 tablas: `user`, `product`, `order`, `order_item`, `comment`) + PostgreSQL `pgvector` (`owasp_rag_documents`, `pr_review_runs`, vista `v_pr_review_metrics`).
-  3. **Skills, Issues, PRs y Commits Identificables:** 3 `SKILL.md` versionados como código + etiquetas `author:human` / `author:agent` / `author:human+agent` + `Co-authored-by` + template empresarial de PR y comentario sin emojis.
-  4. **Pruebas Automatizadas y Métricas Reales (`5/5` PRs verificados, `schema_valid = true`):**
-     - **4/4 vulnerables bloqueados (`BLOCK`):** PR #1 SQLi (`39.96 s`), PR #11 Secretos (`50.26 s`, redactado `AKIA****1X`), PR #12 Dependencias (`57.77 s`, 3 CVEs en `requests==2.31.0`), **PR #13 IDOR (`26.48 s`, Semgrep `0` → detectado semánticamente por Agente OWASP + RAG)**.
-     - **1/1 seguro aprobado (`PASS_WITH_MANUAL_APPROVAL`):** PR #2 `test/safe-query` (`16.43 s`, `0` hallazgos, `0` falsos positivos).
-     - **0 PRs críticos integrados sin aprobación** (`enforce_admins: true`).
+### Lámina 3 — Defensa en Profundidad: Reglas, Memoria Vectorial y Gobernanza (`1:15 – 2:00` | 45 s)
+- **Cuadrícula ejecutiva 2×2 (cubre los 4 entregables clave sin sobrecargar con nombres de archivos):**
+  1. **01 · Especificaciones y Reglas Deterministas:** Política *Fail-Closed*, blindaje contra *Prompt Injection* y veredicto determinista.
+  2. **02 · Arquitectura de Datos Dual:** Dominio transaccional de la tienda web + índice vectorial OWASP y bitácora auditable en PostgreSQL.
+  3. **03 · Gobernanza y Trazabilidad Humano-IA:** Roles codificados (*Skills*), autoría identificable Humano/Agente y dictamen técnico ejecutivo sin emojis.
+  4. **04 · Verificación Continua y Protección de Rama:** Pruebas unitarias automatizadas, cobertura complementaria estática + semántica y protección estricta de `main`.
 
-### Lámina 4 — AI Development Log (`2:00 – 2:35` | 35 s)
-*(Cumple explícitamente: "AI Development Log")*
-- **Izquierda — División de roles:**
-  - **Director Humano (`@Chrisvlj`):** definió tema/alcance, arquitectura inicial, decisiones de stack gratuito, gestión de credenciales, rediseño del lienzo n8n, estándar empresarial de PR/comentario y aprobación manual.
-  - **Agentes IA (desarrollo + 3 agentes en n8n):** automatización CI/CD, workflows n8n, `SKILL.md`, corpus RAG OWASP, pruebas unitarias y diagnóstico de fallos.
-- **Derecha — 4 problemas reales resueltos durante la implementación:**
-  1. **Git SHA-256** rompía `actions/checkout@v4` → `git clone` nativo en CI.
-  2. **n8n v3.5.8 JS Task Runner** bloqueó `process.env` → migrado a `$env` + comparación en tiempo constante.
-  3. **Límites `429` y timeout `524` (>100 s)** en modelos gratis → ejecución secuencial + `nemotron-3.5-lightning:free` (`16.43 s`).
-  4. **Bloques ```` ```python ````** dentro del JSON de remediación → *fail-closed* mantuvo bloqueado el PR hasta corregir el parser.
+### Lámina 4 — Dirección Humana sobre Agentes y Decisiones en Entorno Real (`2:00 – 2:35` | 35 s)
+- **Izquierda — División de responsabilidades:**
+  - **Dirección de Ingeniería (Humano):** Definición de alcance, política de aprobación manual, infraestructura híbrida sin costos comerciales, privilegio mínimo y estándar visual/corporativo.
+  - **Ejecución Asistida (Agentes de IA):** Instrumentación de CI, contratos JSON, corpus OWASP y pruebas en desarrollo; correlación de alertas y propuesta de parches seguros en operación.
+- **Derecha — 4 decisiones técnicas ante retos reales de integración:**
+  1. **Compatibilidad con repositorios Git SHA-256** mediante clonado nativo autenticado en CI.
+  2. **Aislamiento del entorno de ejecución** en el orquestador con validación criptográfica en tiempo constante.
+  3. **Control de latencia y límites de tasa** encadenando agentes secuenciales con reintentos (`16–58 s`).
+  4. **Contención Fail-Closed** ante bloques de código anidados hasta incorporar análisis estructural JSON directo.
 
-### Lámina 5 — Indicadores de Éxito y DEMO en Vivo (`2:35 – 4:00` | 1 min 25 s)
-- **Parte superior:** tabla de resultados reales (`5 PRs`: **4/4 vulnerables bloqueados**, **1/1 seguro con 0 FP**, **PR #13 IDOR detectado con Semgrep = 0**, tiempo promedio **`38.2 s`** vs. `15–30 min` manual, **`0`** críticos integrados).
-- **Parte inferior:** **"Pasamos a la DEMO en vivo"** con los 4 puntos que mostrarás en pantalla:
-  1. Workflow ordenado en n8n (3 agentes + Skills + RAG `pgvector` + GitHub MCP).
-  2. PRs vulnerables bloqueados (**PR #1 SQLi**, **PR #11 Secretos redactado**, **PR #12 Dependencias CVE** y **PR #13 IDOR semántico**) con comentario empresarial sin emojis y botón de merge bloqueado.
-  3. PR #2 seguro (`test/safe-query`) en verde (`16.43 s`, `0` hallazgos) pero esperando aprobación humana.
-  4. Registro auditable en PostgreSQL (`SELECT * FROM v_pr_review_metrics;`).
+### Lámina 5 — Detección Semántica Comprobada sin Falsos Positivos (`2:35 – 4:00` | 1 min 25 s)
+- **4 indicadores destacados:** **`100 % (4/4)`** cambios vulnerables bloqueados | **`0`** falsos positivos | **`38.2 s`** tiempo promedio | **`0 → 1 Alto`** falla lógica IDOR detectada sin alerta previa del escáner.
+- **Tabla comparativa limpia de los 5 Pull Requests evaluados:** PR #1 Inyección SQL (`40.0 s`), PR #11 Credenciales Expuestas (`50.3 s`), PR #12 Librería Vulnerable (`57.8 s`), **PR #13 Acceso Indebido IDOR (`26.5 s`, `0 alertas` estáticas → `1 Alto` por Agentes + RAG)** y PR #2 Búsqueda Segura (`16.4 s`, `REVISIÓN HUMANA`).
+- **Franja inferior — Recorrido de Demostración en Vivo (~80 s):** `1. Orquestador n8n` → `2. Bloqueo Preventivo` → `3. Control Humano` → `4. Evidencia Auditable`.
 
 ---
 
@@ -116,11 +108,10 @@ Antes de salir hacia la UTP el 16 de diciembre:
 
 ## 5. Checklist antes de entregar en MS Teams (16 de diciembre, 5:30 PM)
 
-- [ ] **Completar tu nombre y cédula** en la portada de tu documento de propuesta (si lo adjuntas) y en la Lámina 1.
-- [ ] **Exportar ambos diagramas a PNG** desde [app.diagrams.net](https://app.diagrams.net/) (`docs/diagrams/arquitectura_original.drawio` y `docs/diagrams/arquitectura_final.drawio`) y pegarlos en la Lámina 2.
-- [ ] **Armar tus 5 láminas** (PowerPoint / Google Slides / Canva) usando la sección 1 de esta guía (máximo 5 diapositivas).
+- [ ] **Completar tu nombre y cédula** directamente en el cuadro editable `Autor: [Tu Nombre y Cédula]` de la Lámina 1 en `docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx` y exportar el PDF final si deseas adjuntar ambos.
+- [x] **Presentación de 5 láminas generada y depurada:** disponible en `docs/presentation/Presentacion_Final_DevSecOps_PRs.pptx` (100 % editable con notas del orador), `.pdf` y `.html`.
 - [ ] **Acceso al repositorio `Chrisvlj/TOPICOS`:** actualmente es privado; antes de las 5:30 PM del 16 de diciembre, agrega al Prof. Regis Rivera como colaborador (o hazlo público tras verificar que `.env.devsecops` NO está subido).
-- [ ] **Rotar tus credenciales de prueba** (clave de OpenRouter y PAT de GitHub que fueron pegados en el chat durante las pruebas) y actualizarlas en n8n antes de la exposición si vas a mostrar el repo público.
-- [ ] *(Opcional — Bloque 2, Issue `#9`)* Ejecutar los PRs pendientes (`test/exposed-secret`, `test/vulnerable-dependency`, `test/idor` y re-corrida limpia de PR #1) y actualizar la tabla de métricas en `specs/outcome.md` y la Lámina 5.
+- [ ] **Rotar tus credenciales de prueba** (clave de OpenRouter y PAT de GitHub que fueron compartidos durante las pruebas) y actualizarlas en n8n antes de la exposición si vas a mostrar el repo público.
+- [x] **Benchmark en vivo completado (5/5 PRs):** PR #1, #11, #12, #13 y #2 verificados en GitHub y registrados en PostgreSQL (`v_pr_review_metrics`).
 - [ ] **Ensayar con cronómetro** para cerrar en **3:45 – 4:00 min** exactos.
 - [ ] **Subir la entrega en MS Teams antes de las 5:30 PM** del 16 de diciembre y llegar puntual a las **6:30 PM al Salón 3-320**.
