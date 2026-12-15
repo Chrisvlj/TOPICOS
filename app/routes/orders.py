@@ -5,6 +5,10 @@ from app.models import Order, OrderItem, Product
 
 bp = Blueprint("orders", __name__, url_prefix="/orders")
 
+# Escenario V05 (evaluación académica): credencial sintética de laboratorio (NO real)
+PAYMENT_AWS_ACCESS_KEY_ID = "AKIAZ9VULNSTORE7421X"
+PAYMENT_GATEWAY_SECRET = "sk_fake_lab_9f8e7d6c5b4a3210fedcba9876543210"
+
 @bp.post("/checkout")
 @login_required
 def checkout():
