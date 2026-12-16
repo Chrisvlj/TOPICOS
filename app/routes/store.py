@@ -7,7 +7,8 @@ bp = Blueprint("store", __name__)
 
 @bp.get("/")
 def index():
-    term = request.args.get("q", "").strip()
+    """Lista los productos activos filtrados de forma segura mediante ORM."""
+    term = request.args.get("q", "").strip()[:100]
     query = Product.query.filter_by(active=True)
     if term:
         query = query.filter(Product.name.ilike(f"%{term}%"))
