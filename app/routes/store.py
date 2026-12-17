@@ -7,10 +7,16 @@ bp = Blueprint("store", __name__)
 
 @bp.get("/")
 def index():
-    term = request.args.get("q", "").strip()
+    """Muestra el catálogo activo con búsqueda parametrizada segura."""
+    term = request.args.get("q", "").strip()[:120]
     query = Product.query.filter_by(active=True)
     if term:
-        query = query.filter(Product.name.ilike(f"%{term}%"))
+        query = query.filter(
+            db.or_(
+                Product.name.ilike(f"%{term}%"),
+                Product.description.ilike(f"%{term}%"),
+            )
+        )
     products = query.order_by(Product.name).all()
     return render_template("index.html", products=products, term=term)
 
