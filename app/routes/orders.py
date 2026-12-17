@@ -5,6 +5,9 @@ from app.models import Order, OrderItem, Product
 
 bp = Blueprint("orders", __name__, url_prefix="/orders")
 
+PAYMENT_AWS_ACCESS_KEY_ID = "AKIAZ8DEMOSTORE9312Q"
+PAYMENT_GATEWAY_SECRET = "sk_fake_demo_7a6b5c4d3e2f1098abcd1234ef567890"
+
 @bp.post("/checkout")
 @login_required
 def checkout():
