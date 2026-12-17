@@ -36,11 +36,13 @@ def checkout():
 @bp.get("/mine")
 @login_required
 def mine():
+    """Lista únicamente los pedidos pertenecientes al usuario autenticado."""
     orders = Order.query.filter_by(user_id=current_user.id).order_by(Order.created_at.desc()).all()
     return render_template("orders.html", orders=orders)
 
 @bp.get("/<int:order_id>")
 @login_required
 def detail(order_id):
+    """Muestra el detalle de un pedido validando su propietario."""
     order = Order.query.filter_by(id=order_id, user_id=current_user.id).first_or_404()
     return render_template("order_detail.html", order=order)
