@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from flask_login import current_user, login_required
+from sqlalchemy import text
 from app import db
 from app.models import Product, Comment
 
@@ -8,10 +9,12 @@ bp = Blueprint("store", __name__)
 @bp.get("/")
 def index():
     term = request.args.get("q", "").strip()
-    query = Product.query.filter_by(active=True)
     if term:
-        query = query.filter(Product.name.ilike(f"%{term}%"))
-    products = query.order_by(Product.name).all()
+        raw_sql = f"SELECT id FROM product WHERE active = 1 AND name LIKE '%{term}%'"
+        ids = [row[0] for row in db.session.execute(text(raw_sql)).fetchall()]
+        products = Product.query.filter(Product.id.in_(ids)).order_by(Product.name).all() if ids else []
+    else:
+        products = Product.query.filter_by(active=True).order_by(Product.name).all()
     return render_template("index.html", products=products, term=term)
 
 @bp.get("/products/<int:product_id>")
